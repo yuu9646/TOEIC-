@@ -1213,6 +1213,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // 2. APPLICATION STATE & FIREBASE SETUP
     // =========================================================================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'toeic-400-sync';
+    const LOCAL_STORAGE_KEY = `toeic_400_sync_${appId}`;
     let app = null;
     let auth = null;
     let db = null;
@@ -1220,6 +1221,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     let unsubscribeSnapshot = null;
     let saveTimer = null;
     let isRemoteUpdating = false;
+    let cloudSyncEnabled = true;
     let hasShownResumeBanner = false;
     let pendingResumeData = null;
 
@@ -1317,6 +1319,32 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // =========================================================================
     // 4. FIREBASE CLOUD SYNC ENGINE (STRICT RULES 1, 2, 3)
     // =========================================================================
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.statuses) store.statuses = data.statuses;
+        if (data.counts) store.counts = data.counts;
+        if (data.favorites) store.favorites = data.favorites;
+        if (data.stats) store.stats = { ...store.stats, ...data.stats };
+        if (Array.isArray(data.customWords)) store.customWords = data.customWords;
+        if (data.settings) store.settings = { ...store.settings, ...data.settings };
+        if (data.resume) store.resume = { ...store.resume, ...data.resume };
+        updateStreakIfNeeded();
+      } catch (e) {
+        // Ignore storage read errors in restricted contexts
+      }
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        // Ignore storage write errors in restricted contexts
+      }
+    }
+
     function setSyncBadge(state, text) {
       const dot = document.getElementById('sync-dot');
       const label = document.getElementById('sync-label');
@@ -1347,14 +1375,15 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     function scheduleCloudSave() {
       if (isRemoteUpdating) return;
       store.resume.updatedAt = Date.now();
-      if (!db || !currentUser) {
-        setSyncBadge('local', '一時保存中');
+      saveToLocalStorage();
+      if (!cloudSyncEnabled || !db || !currentUser) {
+        setSyncBadge('local', 'ローカル保存');
         return;
       }
       setSyncBadge('syncing', '同期中...');
       clearTimeout(saveTimer);
       saveTimer = setTimeout(async () => {
-        if (!currentUser || !db) return;
+        if (!cloudSyncEnabled || !currentUser || !db) return;
         try {
           const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'toeic_sync', 'profile');
           await setDoc(ref, {
@@ -1369,8 +1398,12 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
           }, { merge: true });
           setSyncBadge('synced', '同期済み');
         } catch (err) {
-          console.error('Firestore save error:', err);
-          setSyncBadge('local', '同期エラー');
+          if (err && err.code === 'permission-denied') {
+            cloudSyncEnabled = false;
+            setSyncBadge('local', 'ローカル保存');
+          } else {
+            setSyncBadge('local', 'ローカル保存');
+          }
         }
       }, 350);
     }
@@ -1380,7 +1413,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         unsubscribeSnapshot();
         unsubscribeSnapshot = null;
       }
-      if (!db || !user) return;
+      if (!cloudSyncEnabled || !db || !user) return;
       const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'toeic_sync', 'profile');
       unsubscribeSnapshot = onSnapshot(
         ref,
@@ -1403,6 +1436,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
               }
             }
             updateStreakIfNeeded();
+            saveToLocalStorage();
             buildVocabulary();
             applySettingsToUI();
             populateCategoryFilter();
@@ -1416,8 +1450,16 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
           setSyncBadge('synced', '同期済み');
         },
         (error) => {
-          console.error('Firestore onSnapshot error:', error);
-          setSyncBadge('local', 'オフライン');
+          if (unsubscribeSnapshot) {
+            unsubscribeSnapshot();
+            unsubscribeSnapshot = null;
+          }
+          if (error && error.code === 'permission-denied') {
+            cloudSyncEnabled = false;
+            setSyncBadge('local', 'ローカル保存');
+          } else {
+            setSyncBadge('local', 'オフライン');
+          }
         }
       );
     }
@@ -1425,7 +1467,8 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     async function initFirebase() {
       try {
         if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          setSyncBadge('local', 'ローカルモード');
+          cloudSyncEnabled = false;
+          setSyncBadge('local', 'ローカル保存');
           return;
         }
         const firebaseConfig = JSON.parse(__firebase_config);
@@ -1443,13 +1486,13 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         onAuthStateChanged(auth, (user) => {
           currentUser = user;
           updateAccountUI(user);
-          if (user) {
+          if (user && cloudSyncEnabled) {
             attachUserSnapshot(user);
           }
         });
       } catch (err) {
-        console.error('Firebase init error:', err);
-        setSyncBadge('local', 'ローカルモード');
+        cloudSyncEnabled = false;
+        setSyncBadge('local', 'ローカル保存');
       }
     }
 
@@ -1489,6 +1532,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       try {
         const provider = new GoogleAuthProvider();
         await signInWithPopup(auth, provider);
+        cloudSyncEnabled = true;
         hasShownResumeBanner = false;
         showToast('Googleアカウントでログインしました！', 'success');
         closeModals();
@@ -2178,6 +2222,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // 13. INITIALIZATION & EVENT LISTENERS
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
+      loadFromLocalStorage();
       buildVocabulary();
       applySettingsToUI();
       populateCategoryFilter();
