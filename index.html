@@ -100,7 +100,7 @@
                 <span id="sync-label">接続中...</span>
               </span>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+            <p id="header-subtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
               名詞200＋動詞200（計400語・80語例文付き）｜複数端末Sync対応
             </p>
           </div>
@@ -594,6 +594,9 @@
           <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">現在の同期アカウント</div>
           <div id="settings-account-name" class="text-sm font-extrabold text-slate-900 dark:text-white break-all">匿名ユーザー</div>
           <div id="settings-account-uid" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 break-all">UID: ---</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+            ※Googleログイン状態はこのブラウザに自動保存され、手動でログアウトするまで維持されます。
+          </div>
           <div class="mt-3 flex gap-2">
             <button id="btn-settings-google" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Googleでログイン</button>
             <button id="btn-settings-logout" class="hidden flex-1 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-xs font-bold transition">ログアウト</button>
@@ -622,11 +625,27 @@
           </div>
         </div>
 
+        <!-- GitHub Shared CSV Sync -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400">🌐 GitHub共有CSV（全ユーザー自動反映）</div>
+            <span id="gh-csv-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300">未確認</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">
+            リポジトリ（<span id="gh-csv-repo" class="font-mono font-bold">yuu9646/TOEIC-</span>）直下や <span class="font-mono">csv/</span>・<span class="font-mono">words/</span> フォルダに <span class="font-mono">.csv</span> ファイルを追加すると全ユーザーに自動反映されます。重複した単語は後から追加された方を自動除外します。
+          </p>
+          <div id="gh-csv-summary" class="text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-2">確認中...</div>
+          <div id="gh-csv-file-list" class="hidden flex flex-wrap gap-1 mb-2"></div>
+          <button id="btn-refresh-gh-csv" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            🔄 今すぐGitHub CSVを再読み込み
+          </button>
+        </div>
+
         <!-- Duplicate Word Check -->
         <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
           <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">重複単語チェック（追加分を自動削除）</div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">
-            同じ「品詞＋英単語」が重複している場合、元の単語を残して後から追加された方を削除します。
+            同じ「品詞＋英単語」が重複している場合、基本400語 → GitHub共有CSV（ファイル名順・行順）→ 個人追加単語の順で元の単語を残し、後から追加された方を削除します。
           </p>
           <button id="btn-dedup-now" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">
             🧹 今すぐ重複をチェック・削除
@@ -686,7 +705,7 @@
     <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-xl">
       <h3 class="text-lg font-extrabold mb-2">CSVインポート</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
-        統合6列CSV、Anki 3列CSV、Ankilot 2列CSVに対応しています。取り込んだ単語も自動でクラウド同期されます。
+        統合6列CSV（例文付き9列も可）、Anki 3列CSV、Ankilot 2列CSVに対応しています。ここからの読込はあなたのアカウントのみ反映されます（全ユーザーに反映したい場合は GitHub リポジトリに <span class="font-mono">.csv</span> を追加してください）。
       </p>
       <input id="csv-file-input" type="file" accept=".csv,text/csv" class="block w-full text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-indigo-950 dark:file:text-indigo-300 mb-4" />
       <div class="flex justify-end gap-2">
@@ -731,7 +750,9 @@
       GoogleAuthProvider,
       signInWithPopup,
       signOut,
-      onAuthStateChanged
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
@@ -1237,10 +1258,22 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // =========================================================================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'toeic-400-sync';
     const LOCAL_STORAGE_KEY = `toeic_400_sync_${appId}`;
+    const GITHUB_DEFAULT_OWNER = 'yuu9646';
+    const GITHUB_DEFAULT_REPO = 'TOEIC-';
+    const GITHUB_CSV_CACHE_KEY = `toeic_400_gh_csv_cache_v1_${appId}`;
+    const GITHUB_CSV_CACHE_TTL_MS = 60 * 1000; // 1分キャッシュ（手動ボタンで即時更新可）
+    let githubWords = [];
+    let githubFileStats = {};
+    let githubCsvStatus = { state: 'idle', repoLabel: `${GITHUB_DEFAULT_OWNER}/${GITHUB_DEFAULT_REPO}`, files: [], fetchedAt: 0, errorMsg: '' };
+    let lastGithubSignature = '';
+    let isFetchingGithubCsv = false;
     let app = null;
     let auth = null;
     let db = null;
     let currentUser = null;
+    let lastAuthUid = null;
+    let isSigningInAnonymously = false;
+    let isLoggingOut = false;
     let unsubscribeSnapshot = null;
     let saveTimer = null;
     let isRemoteUpdating = false;
@@ -1294,12 +1327,45 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // =========================================================================
     // 3. BUILD 400 VOCABULARY WITH DISTINCT IDs (n_1..n_200, v_201..v_400)
     // =========================================================================
-    let lastDedupInfo = { builtInRemoved: 0, customRemoved: 0, removedWords: [] };
+    let lastDedupInfo = { builtInRemoved: 0, githubRemoved: 0, customRemoved: 0, removedWords: [] };
 
     function normalizeWordKey(pos, word) {
       const cleanPos = String(pos || '').trim();
       const cleanWord = String(word || '').trim().toLowerCase().replace(/\s+/g, ' ');
       return `${cleanPos}|${cleanWord}`;
+    }
+
+    function normalizePos(rawPos) {
+      const p = String(rawPos || '').trim();
+      const low = p.toLowerCase();
+      if (!p) return '名詞';
+      if (['名詞', 'noun', 'n', 'n.', '名'].includes(low)) return '名詞';
+      if (['動詞', 'verb', 'v', 'v.', '動'].includes(low)) return '動詞';
+      return p;
+    }
+
+    function hashStringHex(str) {
+      // Deterministic FNV-1a 32-bit hash so GitHub CSV IDs stay stable across reorders/renames
+      let hash = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 0x01000193);
+      }
+      return (hash >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function makeGithubWordId(pos, word) {
+      const cleanPos = normalizePos(pos);
+      const key = normalizeWordKey(cleanPos, word);
+      const posCode = cleanPos === '動詞' ? 'v' : (cleanPos === '名詞' ? 'n' : 'o');
+      const slug = String(word || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 24);
+      const hash = hashStringHex(key);
+      return slug ? `gh_${posCode}_${slug}_${hash}` : `gh_${posCode}_${hash}`;
     }
 
     function buildVocabulary() {
@@ -1351,12 +1417,16 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         };
       });
 
-      // Keep the earlier (original) word and remove later (added) duplicates
+      // Deduplication priority: Built-in 400 -> GitHub CSV (path/row order) -> Personal customWords
       const seenKeys = new Set();
+      const keptKeyToId = new Map();
       const keptIds = new Set();
       const uniqueBuiltIn = [];
+      const uniqueGithub = [];
       const removedWords = [];
       let builtInRemoved = 0;
+      let githubRemoved = 0;
+      githubFileStats = {};
 
       [...nouns, ...verbs].forEach((w) => {
         if (!w.word) return;
@@ -1366,8 +1436,41 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
           removedWords.push(`${w.word}(${w.pos})`);
         } else {
           seenKeys.add(key);
+          keptKeyToId.set(key, w.id);
           keptIds.add(w.id);
           uniqueBuiltIn.push(w);
+        }
+      });
+
+      (githubWords || []).forEach((gw) => {
+        if (!gw || !gw.word) return;
+        const cleanPos = normalizePos(gw.pos);
+        const cleanWord = String(gw.word || '').trim();
+        const key = normalizeWordKey(cleanPos, cleanWord);
+        const fileKey = gw.sourceFile || 'GitHub CSV';
+        if (!githubFileStats[fileKey]) {
+          githubFileStats[fileKey] = { total: 0, added: 0, skipped: 0 };
+        }
+        githubFileStats[fileKey].total++;
+
+        if (seenKeys.has(key)) {
+          githubRemoved++;
+          githubFileStats[fileKey].skipped++;
+          removedWords.push(`${cleanWord}(${cleanPos})`);
+        } else {
+          const stableId = gw.id || makeGithubWordId(cleanPos, cleanWord);
+          seenKeys.add(key);
+          keptKeyToId.set(key, stableId);
+          keptIds.add(stableId);
+          githubFileStats[fileKey].added++;
+          uniqueGithub.push({
+            ...gw,
+            id: stableId,
+            no: uniqueBuiltIn.length + uniqueGithub.length + 1,
+            pos: cleanPos,
+            word: cleanWord,
+            source: 'github',
+          });
         }
       });
 
@@ -1375,28 +1478,43 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       let customRemoved = 0;
       (store.customWords || []).forEach((cw) => {
         if (!cw || !cw.word) return;
-        const cleanPos = String(cw.pos || '名詞').trim();
+        const cleanPos = normalizePos(cw.pos);
         const cleanWord = String(cw.word || '').trim();
         const key = normalizeWordKey(cleanPos, cleanWord);
         if (seenKeys.has(key)) {
           customRemoved++;
           removedWords.push(`${cleanWord}(${cleanPos})`);
-          // Delete orphaned history only if the duplicate ID isn't kept elsewhere
+          const keptId = keptKeyToId.get(key);
+          // Delete orphaned duplicate ID while preserving learning progress if kept word is unstudied
           if (cw.id && String(cw.id).startsWith('c_') && !keptIds.has(cw.id)) {
+            if (keptId) {
+              if (!store.statuses[keptId] && store.statuses[cw.id]) {
+                store.statuses[keptId] = store.statuses[cw.id];
+              }
+              if (!store.counts[keptId] && store.counts[cw.id]) {
+                store.counts[keptId] = store.counts[cw.id];
+              }
+              if (!store.favorites[keptId] && store.favorites[cw.id]) {
+                store.favorites[keptId] = true;
+              }
+            }
             delete store.statuses[cw.id];
             delete store.counts[cw.id];
             delete store.favorites[cw.id];
           }
         } else {
           seenKeys.add(key);
-          if (cw.id) keptIds.add(cw.id);
+          if (cw.id) {
+            keptKeyToId.set(key, cw.id);
+            keptIds.add(cw.id);
+          }
           uniqueCustom.push({ ...cw, pos: cleanPos, word: cleanWord });
         }
       });
 
       store.customWords = uniqueCustom;
-      lastDedupInfo = { builtInRemoved, customRemoved, removedWords };
-      allWords = [...uniqueBuiltIn, ...uniqueCustom];
+      lastDedupInfo = { builtInRemoved, githubRemoved, customRemoved, removedWords };
+      allWords = [...uniqueBuiltIn, ...uniqueGithub, ...uniqueCustom];
     }
 
     // =========================================================================
@@ -1551,6 +1669,19 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       );
     }
 
+    async function ensureAnonymousSignIn() {
+      if (!auth || isSigningInAnonymously || auth.currentUser || isLoggingOut) return;
+      isSigningInAnonymously = true;
+      try {
+        await signInAnonymously(auth);
+      } catch (err) {
+        cloudSyncEnabled = false;
+        setSyncBadge('local', 'ローカル保存');
+      } finally {
+        isSigningInAnonymously = false;
+      }
+    }
+
     async function initFirebase() {
       try {
         if (typeof __firebase_config === 'undefined' || !__firebase_config) {
@@ -1563,17 +1694,39 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         auth = getAuth(app);
         db = getFirestore(app);
 
+        // Persist Google / anonymous login across reloads and browser restarts
+        try {
+          await setPersistence(auth, browserLocalPersistence);
+        } catch (e) {
+          // Fallback to default persistence if restricted by browser
+        }
+
         // RULE 3: Authenticate FIRST before any Firestore queries
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
         }
 
+        // Keep existing Google login; only fall back to anonymous when signed out
         onAuthStateChanged(auth, (user) => {
+          if (!user) {
+            currentUser = null;
+            lastAuthUid = null;
+            updateAccountUI(null);
+            if (!isLoggingOut) {
+              ensureAnonymousSignIn();
+            }
+            return;
+          }
+          const uidChanged = lastAuthUid !== user.uid;
+          lastAuthUid = user.uid;
           currentUser = user;
           updateAccountUI(user);
-          if (user && cloudSyncEnabled) {
+          if (uidChanged) {
+            hasShownResumeBanner = false;
+            pendingResumeData = null;
+            document.getElementById('resume-banner').classList.add('hidden');
+          }
+          if (cloudSyncEnabled && (uidChanged || !unsubscribeSnapshot)) {
             attachUserSnapshot(user);
           }
         });
@@ -1617,10 +1770,14 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         return;
       }
       try {
+        try {
+          await setPersistence(auth, browserLocalPersistence);
+        } catch (e) {
+          // Fallback if restricted by browser
+        }
+        cloudSyncEnabled = true;
         const provider = new GoogleAuthProvider();
         await signInWithPopup(auth, provider);
-        cloudSyncEnabled = true;
-        hasShownResumeBanner = false;
         showToast('Googleアカウントでログインしました！', 'success');
         closeModals();
       } catch (err) {
@@ -1632,12 +1789,476 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     async function handleLogout() {
       if (!auth) return;
       try {
+        isLoggingOut = true;
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
         await signOut(auth);
-        await signInAnonymously(auth);
+        hasShownResumeBanner = false;
+        pendingResumeData = null;
+        isLoggingOut = false;
+        await ensureAnonymousSignIn();
         showToast('ログアウトしました（匿名モードに切替）');
         closeModals();
       } catch (err) {
+        isLoggingOut = false;
         console.error('Logout error:', err);
+      }
+    }
+
+    // =========================================================================
+    // 4.5 GITHUB SHARED CSV AUTO-LOADER (全ユーザー自動反映)
+    // =========================================================================
+    function detectGitHubRepo() {
+      const host = window.location.hostname || '';
+      const parts = (window.location.pathname || '').split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace(/\.github\.io$/, '');
+        if (owner && parts.length > 0) {
+          return { owner, repo: parts[0] };
+        }
+      }
+      return { owner: GITHUB_DEFAULT_OWNER, repo: GITHUB_DEFAULT_REPO };
+    }
+
+    function decodeCsvBuffer(buffer) {
+      // Support UTF-8 (BOM optional) and fallback to Shift_JIS for Japanese Excel CSVs
+      try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(buffer).replace(/^\uFEFF/, '');
+      } catch (e) {
+        try {
+          return new TextDecoder('shift-jis').decode(buffer).replace(/^\uFEFF/, '');
+        } catch (e2) {
+          return new TextDecoder('utf-8').decode(buffer).replace(/^\uFEFF/, '');
+        }
+      }
+    }
+
+    function extractPosFromWord(rawWord) {
+      let text = String(rawWord || '').trim();
+      let detectedPos = null;
+      const m = text.match(/\s*\[(名詞|動詞|形容詞|副詞|noun|verb|n\.?|v\.?)\]\s*$/i);
+      if (m) {
+        detectedPos = normalizePos(m[1]);
+        text = text.slice(0, m.index).trim();
+      }
+      return { word: text, detectedPos };
+    }
+
+    function detectCsvHeaderMap(cols) {
+      const norm = cols.map((c) => String(c || '').trim().toLowerCase().replace(/\s+/g, ''));
+      const map = { no: -1, pos: -1, cat: -1, word: -1, ja: -1, point: -1, level: -1, exEn: -1, exJa: -1 };
+      norm.forEach((h, i) => {
+        if (map.no === -1 && ['no.', 'no', '#', '番号', 'id'].includes(h)) map.no = i;
+        else if (map.pos === -1 && ['品詞', 'pos', 'partofspeech'].includes(h)) map.pos = i;
+        else if (map.cat === -1 && ['カテゴリ', 'カテゴリー', 'category', 'cat', 'genre', '分野'].includes(h)) map.cat = i;
+        else if (map.word === -1 && ['英単語', '単語', 'word', 'front', 'term', 'english'].includes(h)) map.word = i;
+        else if (map.exEn === -1 && ['英語例文', '例文', '例文(英)', '例文（英）', 'exen', 'example', 'exampleen'].includes(h)) map.exEn = i;
+        else if (map.exJa === -1 && ['例文訳', '日本語例文', '例文(日)', '例文（日）', 'exja', 'exampleja'].includes(h)) map.exJa = i;
+        else if (['日本語訳', '日本語', '意味', '訳', 'ja', 'japanese', 'meaning', 'back', 'translation'].includes(h)) {
+          if (map.ja === -1) map.ja = i;
+          else if (map.exEn !== -1 && map.exJa === -1 && i > map.exEn) map.exJa = i;
+        } else if (map.point === -1 && ['ポイント', '語法', '語法・ポイント', 'メモ', '解説', 'point', 'note', 'notes', 'tip'].includes(h)) map.point = i;
+        else if (map.level === -1 && ['レベル', 'level', '目標'].includes(h)) map.level = i;
+      });
+      if ((map.word !== -1 && map.ja !== -1) || (map.no !== -1 && map.word !== -1)) {
+        return map;
+      }
+      return null;
+    }
+
+    function parseCsvRowsToWords(text, defaultCategory, idFactory, extraMeta = {}) {
+      const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+      if (lines.length === 0) return [];
+
+      const firstCols = parseCsvLine(lines[0]);
+      const headerMap = detectCsvHeaderMap(firstCols);
+      const skipFirstRow = Boolean(headerMap) || ['No.', 'Front', '単語', '英単語', '品詞'].includes(firstCols[0]);
+
+      const results = [];
+      lines.forEach((line, idx) => {
+        if (idx === 0 && skipFirstRow) return;
+        const cols = parseCsvLine(line);
+        let pos = '名詞', category = defaultCategory, word = '', ja = '', point = '', level = '', exEn = '', exJa = '';
+
+        if (headerMap) {
+          const rawWord = headerMap.word >= 0 ? (cols[headerMap.word] || '') : '';
+          const parsedWord = extractPosFromWord(rawWord);
+          word = parsedWord.word;
+          pos = headerMap.pos >= 0 && cols[headerMap.pos]
+            ? normalizePos(cols[headerMap.pos])
+            : (parsedWord.detectedPos || '名詞');
+          category = headerMap.cat >= 0 && cols[headerMap.cat] ? cols[headerMap.cat].trim() : defaultCategory;
+          ja = headerMap.ja >= 0 ? (cols[headerMap.ja] || '').replace(/<[^>]+>/g, ' ').trim() : '';
+          point = headerMap.point >= 0 ? (cols[headerMap.point] || '').trim() : '';
+          level = headerMap.level >= 0 ? (cols[headerMap.level] || '').trim() : '';
+          exEn = headerMap.exEn >= 0 ? (cols[headerMap.exEn] || '').trim() : '';
+          exJa = headerMap.exJa >= 0 ? (cols[headerMap.exJa] || '').trim() : '';
+        } else if (cols.length >= 6) {
+          pos = normalizePos(cols[1] || '名詞');
+          category = (cols[2] || '').trim() || defaultCategory;
+          word = (cols[3] || '').trim();
+          ja = (cols[4] || '').replace(/<[^>]+>/g, ' ').trim();
+          point = (cols[5] || '').trim();
+          level = (cols[6] || '').trim();
+          exEn = (cols[7] || '').trim();
+          exJa = (cols[8] || '').trim();
+        } else if (cols.length >= 2) {
+          const parsedWord = extractPosFromWord(cols[0] || '');
+          word = parsedWord.word;
+          pos = parsedWord.detectedPos || '名詞';
+          ja = (cols[1] || '').replace(/<[^>]+>/g, ' ').trim();
+          point = (cols[2] || '').trim();
+        }
+
+        if (word && ja) {
+          const id = idFactory(pos, word, idx);
+          results.push({ id, pos, category, word, ja, point, level, exEn, exJa, ...extraMeta });
+        }
+      });
+      return results;
+    }
+
+    function getDefaultCategoryFromPath(filePath) {
+      const name = String(filePath || '').split('/').pop() || '';
+      const base = name.replace(/\.csv$/i, '').trim();
+      return base || '共有CSV';
+    }
+
+    function buildGithubWordsFromCacheFiles(files) {
+      const merged = [];
+      (files || [])
+        .slice()
+        .sort((a, b) => String(a.path || '').localeCompare(String(b.path || ''), 'ja'))
+        .forEach((f) => {
+          if (Array.isArray(f.words)) {
+            f.words.forEach((w) => merged.push(w));
+          }
+        });
+      return merged;
+    }
+
+    function getGithubSignature(files) {
+      return (files || [])
+        .slice()
+        .sort((a, b) => String(a.path || '').localeCompare(String(b.path || ''), 'ja'))
+        .map((f) => `${f.path}:${f.sha || ''}:${(f.words || []).length}`)
+        .join('|');
+    }
+
+    function loadGithubCsvCache() {
+      try {
+        const raw = localStorage.getItem(GITHUB_CSV_CACHE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveGithubCsvCache(repoLabel, files) {
+      try {
+        localStorage.setItem(GITHUB_CSV_CACHE_KEY, JSON.stringify({
+          repo: repoLabel,
+          checkedAt: Date.now(),
+          files,
+        }));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function updateGithubCsvUI() {
+      const badge = document.getElementById('gh-csv-badge');
+      const repoEl = document.getElementById('gh-csv-repo');
+      const summaryEl = document.getElementById('gh-csv-summary');
+      const listEl = document.getElementById('gh-csv-file-list');
+      if (!badge || !repoEl || !summaryEl || !listEl) return;
+
+      repoEl.textContent = githubCsvStatus.repoLabel;
+      const files = githubCsvStatus.files || [];
+      const ghActiveCount = allWords.filter((w) => w.source === 'github').length;
+      const ghDupCount = lastDedupInfo.githubRemoved || 0;
+
+      if (githubCsvStatus.state === 'loading') {
+        badge.textContent = '確認中...';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300';
+      } else if (githubCsvStatus.state === 'synced' || githubCsvStatus.state === 'cached') {
+        badge.textContent = githubCsvStatus.state === 'synced' ? '最新' : 'キャッシュ';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300';
+      } else if (githubCsvStatus.state === 'rate_limit') {
+        badge.textContent = 'API制限中';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300';
+      } else if (githubCsvStatus.state === 'error') {
+        badge.textContent = '取得不可';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300';
+      } else {
+        badge.textContent = '未確認';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300';
+      }
+
+      if (githubCsvStatus.errorMsg) {
+        summaryEl.textContent = `${githubCsvStatus.errorMsg}${ghActiveCount > 0 ? `（現在 ${ghActiveCount}語を表示中）` : ''}`;
+      } else if (files.length === 0) {
+        summaryEl.textContent = '検出CSV: 0件（リポジトリに .csv を追加すると自動反映されます）';
+      } else {
+        const dupText = ghDupCount > 0 ? ` / 重複除外: ${ghDupCount}語` : '';
+        summaryEl.textContent = `検出CSV: ${files.length}件（反映: +${ghActiveCount}語${dupText}）`;
+      }
+
+      if (files.length > 0) {
+        listEl.classList.remove('hidden');
+        listEl.innerHTML = files.map((f) => {
+          const st = githubFileStats[f.path] || { total: (f.words || []).length, added: 0, skipped: 0 };
+          const info = st.skipped > 0 ? `+${st.added} / 重複${st.skipped}` : `+${st.added}`;
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-mono"><span>📄 ${escapeHtml(f.path)}</span><span class="font-bold text-indigo-600 dark:text-indigo-400">(${info})</span></span>`;
+        }).join('');
+      } else {
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+      }
+    }
+
+    async function fetchCsvEntryWords(entry, forceRefresh) {
+      const encodedPath = String(entry.path || '').split('/').map(encodeURIComponent).join('/');
+      const versionTag = encodeURIComponent(entry.sha || String(Date.now()));
+      const candidates = [];
+      if (entry.download_url) {
+        const sep = entry.download_url.includes('?') ? '&' : '?';
+        candidates.push(`${entry.download_url}${sep}v=${versionTag}`);
+      }
+      if (window.location.protocol.startsWith('http')) {
+        candidates.push(`./${encodedPath}?v=${versionTag}`);
+      }
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: forceRefresh ? 'reload' : 'default' });
+          if (res.ok) {
+            const buf = await res.arrayBuffer();
+            const text = decodeCsvBuffer(buf);
+            const fallbackCat = getDefaultCategoryFromPath(entry.path);
+            return parseCsvRowsToWords(
+              text,
+              fallbackCat,
+              (pos, word) => makeGithubWordId(pos, word),
+              { source: 'github', sourceFile: entry.path }
+            );
+          }
+        } catch (e) {
+          // Try next URL candidate
+        }
+      }
+      return null;
+    }
+
+    async function tryFallbackExtraCsv() {
+      if (!window.location.protocol.startsWith('http')) return null;
+      try {
+        const res = await fetch(`./extra_words.csv?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        const buf = await res.arrayBuffer();
+        const text = decodeCsvBuffer(buf);
+        const words = parseCsvRowsToWords(
+          text,
+          'extra_words',
+          (pos, word) => makeGithubWordId(pos, word),
+          { source: 'github', sourceFile: 'extra_words.csv' }
+        );
+        return [{ path: 'extra_words.csv', sha: String(words.length), words }];
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function loadGitHubCsvWords(forceRefresh = false) {
+      if (isFetchingGithubCsv) return;
+      const { owner, repo } = detectGitHubRepo();
+      const repoLabel = `${owner}/${repo}`;
+      const cache = loadGithubCsvCache();
+      const cachedFiles = (cache && cache.repo === repoLabel && Array.isArray(cache.files)) ? cache.files : [];
+
+      if (!forceRefresh && cache && cache.repo === repoLabel && (Date.now() - (cache.checkedAt || 0)) < GITHUB_CSV_CACHE_TTL_MS) {
+        githubCsvStatus = {
+          state: 'cached',
+          repoLabel,
+          files: cachedFiles,
+          fetchedAt: cache.checkedAt || 0,
+          errorMsg: '',
+        };
+        updateGithubCsvUI();
+        return;
+      }
+
+      isFetchingGithubCsv = true;
+      const refreshBtn = document.getElementById('btn-refresh-gh-csv');
+      if (refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = '🔄 GitHubを確認中...';
+      }
+      githubCsvStatus = { ...githubCsvStatus, state: 'loading', repoLabel, errorMsg: '' };
+      updateGithubCsvUI();
+
+      try {
+        const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents`;
+        const res = await fetch(apiBase, { cache: forceRefresh ? 'reload' : 'default' });
+
+        if (!res.ok) {
+          if (cachedFiles.length === 0) {
+            const fallbackFiles = await tryFallbackExtraCsv();
+            if (fallbackFiles && fallbackFiles.length > 0) {
+              githubWords = buildGithubWordsFromCacheFiles(fallbackFiles);
+              lastGithubSignature = getGithubSignature(fallbackFiles);
+              saveGithubCsvCache(repoLabel, fallbackFiles);
+              githubCsvStatus = { state: 'synced', repoLabel, files: fallbackFiles, fetchedAt: Date.now(), errorMsg: '' };
+              buildVocabulary();
+              populateCategoryFilter();
+              updateHeaderStats();
+              applyFilters(false);
+              updateGithubCsvUI();
+              return;
+            }
+          }
+          const isRateLimit = res.status === 403;
+          githubCsvStatus = {
+            state: isRateLimit ? 'rate_limit' : 'error',
+            repoLabel,
+            files: cachedFiles,
+            fetchedAt: cache ? (cache.checkedAt || 0) : 0,
+            errorMsg: isRateLimit
+              ? 'GitHub APIの回数制限中です（しばらく待つかキャッシュを利用します）'
+              : `GitHubリポジトリからCSV一覧を取得できませんでした (HTTP ${res.status})`,
+          };
+          updateGithubCsvUI();
+          if (forceRefresh) {
+            showToast(githubCsvStatus.errorMsg, 'error');
+          }
+          return;
+        }
+
+        const rootEntries = await res.json();
+        if (!Array.isArray(rootEntries)) {
+          throw new Error('Unexpected GitHub API response');
+        }
+
+        const csvEntries = rootEntries.filter(
+          (item) => item && item.type === 'file' && /\.csv$/i.test(item.name)
+        );
+        // Also scan optional csv/ and words/ folders if they exist
+        const subDirs = rootEntries.filter(
+          (item) => item && item.type === 'dir' && ['csv', 'words'].includes(String(item.name).toLowerCase())
+        );
+        for (const dir of subDirs) {
+          try {
+            const dirPath = String(dir.path || '').split('/').map(encodeURIComponent).join('/');
+            const dirRes = await fetch(`${apiBase}/${dirPath}`, { cache: forceRefresh ? 'reload' : 'default' });
+            if (dirRes.ok) {
+              const dirEntries = await dirRes.json();
+              if (Array.isArray(dirEntries)) {
+                dirEntries
+                  .filter((item) => item && item.type === 'file' && /\.csv$/i.test(item.name))
+                  .forEach((item) => csvEntries.push(item));
+              }
+            }
+          } catch (e) {
+            // Skip subfolder on error
+          }
+        }
+
+        csvEntries.sort((a, b) => String(a.path || '').localeCompare(String(b.path || ''), 'ja'));
+        const prevMap = new Map(cachedFiles.map((f) => [f.path, f]));
+        const nextFiles = [];
+
+        for (const entry of csvEntries) {
+          const prev = prevMap.get(entry.path);
+          if (!forceRefresh && prev && prev.sha === entry.sha && Array.isArray(prev.words)) {
+            nextFiles.push(prev);
+            continue;
+          }
+          const parsedWords = await fetchCsvEntryWords(entry, forceRefresh);
+          if (parsedWords !== null) {
+            nextFiles.push({ path: entry.path, sha: entry.sha, words: parsedWords });
+          } else if (prev && Array.isArray(prev.words)) {
+            nextFiles.push(prev);
+          }
+        }
+
+        saveGithubCsvCache(repoLabel, nextFiles);
+        const newSig = getGithubSignature(nextFiles);
+        const sigChanged = newSig !== lastGithubSignature;
+        lastGithubSignature = newSig;
+        githubWords = buildGithubWordsFromCacheFiles(nextFiles);
+        githubCsvStatus = {
+          state: 'synced',
+          repoLabel,
+          files: nextFiles,
+          fetchedAt: Date.now(),
+          errorMsg: '',
+        };
+
+        if (sigChanged || forceRefresh) {
+          const currentFcId = fcState.deck[fcState.index] ? fcState.deck[fcState.index].id : null;
+          const currentTypingId = typingState.deck[typingState.index] ? typingState.deck[typingState.index].id : null;
+          buildVocabulary();
+          populateCategoryFilter();
+          updateHeaderStats();
+          applyFilters(false);
+          if (currentFcId && !forceRefresh) {
+            const restoredFcIdx = fcState.deck.findIndex((w) => w.id === currentFcId);
+            if (restoredFcIdx >= 0) {
+              fcState.index = restoredFcIdx;
+              renderFlashcard();
+            }
+          }
+          if (currentTypingId && !forceRefresh) {
+            const restoredTypingIdx = typingState.deck.findIndex((w) => w.id === currentTypingId);
+            if (restoredTypingIdx >= 0) {
+              typingState.index = restoredTypingIdx;
+              renderTyping();
+            }
+          }
+          if (lastDedupInfo.customRemoved > 0) {
+            scheduleCloudSave();
+          }
+        }
+
+        updateGithubCsvUI();
+
+        const ghActiveCount = allWords.filter((w) => w.source === 'github').length;
+        const totalDupSkipped = (lastDedupInfo.githubRemoved || 0) + (lastDedupInfo.customRemoved || 0);
+        if (forceRefresh) {
+          if (nextFiles.length === 0) {
+            showToast('リポジトリにCSVファイルが見つかりませんでした');
+          } else if (totalDupSkipped > 0) {
+            showToast(`GitHub CSV(${nextFiles.length}件)を反映：+${ghActiveCount}語（重複${totalDupSkipped}語を除外）`, 'success');
+          } else {
+            showToast(`GitHub CSV(${nextFiles.length}件)から+${ghActiveCount}語を反映しました`, 'success');
+          }
+        } else if (sigChanged && nextFiles.length > 0 && (ghActiveCount > 0 || totalDupSkipped > 0)) {
+          if (totalDupSkipped > 0) {
+            showToast(`共有CSV(${nextFiles.length}件)から+${ghActiveCount}語を反映（重複${totalDupSkipped}語を除外）`);
+          } else {
+            showToast(`共有CSV(${nextFiles.length}件)から+${ghActiveCount}語を反映しました`);
+          }
+        }
+      } catch (err) {
+        githubCsvStatus = {
+          state: cachedFiles.length > 0 ? 'cached' : 'error',
+          repoLabel,
+          files: cachedFiles,
+          fetchedAt: cache ? (cache.checkedAt || 0) : 0,
+          errorMsg: 'GitHub CSVの読み込み中に通信エラーが発生しました',
+        };
+        updateGithubCsvUI();
+        if (forceRefresh) {
+          showToast(githubCsvStatus.errorMsg, 'error');
+        }
+      } finally {
+        isFetchingGithubCsv = false;
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = '🔄 今すぐGitHub CSVを再読み込み';
+        }
       }
     }
 
@@ -1765,7 +2386,9 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     function renderBadgesHtml(item) {
       const posColor = item.pos === '名詞'
         ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
-        : 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300';
+        : item.pos === '動詞'
+          ? 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300'
+          : 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300';
       let html = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${posColor}">${escapeHtml(item.pos)}</span>`;
       if (item.level) {
         const lvlColor = item.level === '730点目標'
@@ -1774,6 +2397,9 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         html += `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${lvlColor}">${escapeHtml(item.level)}</span>`;
       }
       html += `<span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(item.category)}</span>`;
+      if (item.source === 'github') {
+        html += `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">共有CSV</span>`;
+      }
       return html;
     }
 
@@ -1807,29 +2433,58 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       document.getElementById('stat-total').textContent = store.stats.totalAnswered || 0;
       document.getElementById('stat-streak').textContent = store.stats.streak || 1;
       document.getElementById('badge-weak-btn').textContent = weak;
+
+      const ghActiveCount = allWords.filter((w) => w.source === 'github').length;
+      const customActiveCount = allWords.filter((w) => String(w.id).startsWith('c_')).length;
+      const baseCount = total - ghActiveCount - customActiveCount;
+      const subtitleEl = document.getElementById('header-subtitle');
+      if (subtitleEl) {
+        if (ghActiveCount > 0 || customActiveCount > 0) {
+          const parts = [`基本${baseCount}語`];
+          if (ghActiveCount > 0) parts.push(`共有CSV ${ghActiveCount}語`);
+          if (customActiveCount > 0) parts.push(`追加 ${customActiveCount}語`);
+          subtitleEl.textContent = `${parts.join('＋')}（計${total}語）｜複数端末Sync対応`;
+        } else {
+          subtitleEl.textContent = '名詞200＋動詞200（計400語・80語例文付き）｜複数端末Sync対応';
+        }
+      }
     }
 
     function populateCategoryFilter() {
       const sel = document.getElementById('filter-category');
-      const current = sel.value;
-      const cats = [...new Set(allWords.map((w) => w.category))];
-      sel.innerHTML = `<option value="all">すべて</option>` + cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      if (cats.includes(current)) sel.value = current;
+      if (!sel) return;
+      const prevVal = sel.value || 'all';
+      const cats = [];
+      const seen = new Set();
+      allWords.forEach((w) => {
+        const c = String(w.category || '').trim();
+        if (c && !seen.has(c)) {
+          seen.add(c);
+          cats.push(c);
+        }
+      });
+      sel.innerHTML =
+        '<option value="all">すべて</option>' +
+        cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      sel.value = seen.has(prevVal) ? prevVal : 'all';
     }
 
-    function applyFilters(saveResume = true) {
+    function applyFilters(saveResume = false) {
       const pos = document.getElementById('filter-pos').value;
-      const lvl = document.getElementById('filter-level').value;
-      const cat = document.getElementById('filter-category').value;
-      const st = document.getElementById('filter-status').value;
+      const level = document.getElementById('filter-level').value;
+      const category = document.getElementById('filter-category').value;
+      const status = document.getElementById('filter-status').value;
 
       filteredWords = allWords.filter((w) => {
         if (pos !== 'all' && w.pos !== pos) return false;
-        if (lvl !== 'all' && w.level !== lvl) return false;
-        if (cat !== 'all' && w.category !== cat) return false;
-        if (st === 'favorite' && !store.favorites[w.id]) return false;
-        if (st === 'not_mastered' && getStatus(w.id) === 'mastered') return false;
-        if (st !== 'all' && st !== 'favorite' && st !== 'not_mastered' && getStatus(w.id) !== st) return false;
+        if (level !== 'all' && w.level !== level) return false;
+        if (category !== 'all' && w.category !== category) return false;
+        if (status !== 'all') {
+          const st = getStatus(w.id);
+          if (status === 'favorite' && !store.favorites[w.id]) return false;
+          else if (status === 'not_mastered' && st === 'mastered') return false;
+          else if (status !== 'favorite' && status !== 'not_mastered' && st !== status) return false;
+        }
         return true;
       });
 
@@ -1839,7 +2494,10 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       initFlashcardDeck();
       initTypingDeck();
       renderWordList();
-      if (saveResume) recordResumeState();
+
+      if (saveResume) {
+        recordResumeState();
+      }
     }
 
     function resetFilters() {
@@ -1848,14 +2506,13 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       document.getElementById('filter-category').value = 'all';
       document.getElementById('filter-status').value = 'all';
       applyFilters(true);
-      showToast('フィルタをリセットしました');
     }
 
     // =========================================================================
-    // 8. MODE 1: FLASHCARD (0.03s Flip & Instant Next)
+    // 8. MODE 1: FLASHCARD (0.03s Flip)
     // =========================================================================
     function initFlashcardDeck() {
-      let deck = [...filteredWords];
+      const deck = [...filteredWords];
       if (fcState.shuffle) {
         for (let i = deck.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -1871,50 +2528,59 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     function renderFlashcard() {
       const emptyEl = document.getElementById('fc-empty');
       const stageEl = document.getElementById('fc-stage');
+      const counterEl = document.getElementById('fc-counter');
+      const barEl = document.getElementById('fc-deck-bar');
+
       if (fcState.deck.length === 0) {
         emptyEl.classList.remove('hidden');
         stageEl.classList.add('hidden');
-        document.getElementById('fc-counter').textContent = '0 / 0';
-        document.getElementById('fc-deck-bar').style.width = '0%';
+        counterEl.textContent = '0 / 0';
+        barEl.style.width = '0%';
         return;
       }
+
       emptyEl.classList.add('hidden');
       stageEl.classList.remove('hidden');
 
+      if (fcState.index >= fcState.deck.length) fcState.index = 0;
+      if (fcState.index < 0) fcState.index = fcState.deck.length - 1;
+
       const item = fcState.deck[fcState.index];
-      document.getElementById('fc-counter').textContent = `${fcState.index + 1} / ${fcState.deck.length}`;
-      document.getElementById('fc-deck-bar').style.width = `${((fcState.index + 1) / fcState.deck.length) * 100}%`;
-      document.getElementById('fc-study-count').textContent = `学習回数: ${store.counts[item.id] || 0}回`;
-
-      const cardInner = document.getElementById('fc-card-inner');
-      cardInner.classList.toggle('rotate-y-180', fcState.flipped);
-
       const stInfo = getStatusBadgeInfo(getStatus(item.id));
-      const fullBadges = renderBadgesHtml(item) + `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${stInfo.cls}">${stInfo.label}</span>`;
-      document.getElementById('fc-front-badges').innerHTML = fullBadges;
-      document.getElementById('fc-back-badges').innerHTML = fullBadges;
-
       const isFav = !!store.favorites[item.id];
-      ['fc-fav-btn-front', 'fc-fav-btn-back'].forEach((btnId) => {
-        const b = document.getElementById(btnId);
-        b.textContent = isFav ? '★' : '☆';
-        b.className = `p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-2xl transition ${isFav ? 'text-amber-400' : 'text-slate-400'}`;
+      const badgesHtml =
+        renderBadgesHtml(item) +
+        `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${stInfo.cls}">${stInfo.label}</span>`;
+
+      counterEl.textContent = `${fcState.index + 1} / ${fcState.deck.length}`;
+      barEl.style.width = `${((fcState.index + 1) / fcState.deck.length) * 100}%`;
+
+      document.getElementById('fc-card-inner').classList.toggle('rotate-y-180', fcState.flipped);
+      document.getElementById('fc-front-badges').innerHTML = badgesHtml;
+      document.getElementById('fc-back-badges').innerHTML = badgesHtml;
+
+      ['fc-fav-btn-front', 'fc-fav-btn-back'].forEach((id) => {
+        const btn = document.getElementById(id);
+        btn.textContent = isFav ? '★' : '☆';
+        btn.className = `p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-2xl transition ${isFav ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'}`;
       });
 
+      const speakBtn = document.getElementById('fc-speak-word-btn');
       if (fcState.direction === 'en2ja') {
         document.getElementById('fc-front-main').textContent = item.word;
-        document.getElementById('fc-front-sub').textContent = '';
-        document.getElementById('fc-speak-word-btn').classList.remove('hidden');
+        document.getElementById('fc-front-sub').textContent = item.pos;
+        speakBtn.classList.remove('hidden');
         document.getElementById('fc-back-word-ref').textContent = item.word;
         document.getElementById('fc-back-main').textContent = item.ja;
       } else {
         document.getElementById('fc-front-main').textContent = item.ja;
-        document.getElementById('fc-front-sub').textContent = 'この意味の英単語は？';
-        document.getElementById('fc-speak-word-btn').classList.add('hidden');
+        document.getElementById('fc-front-sub').textContent = item.pos;
+        speakBtn.classList.add('hidden');
         document.getElementById('fc-back-word-ref').textContent = item.ja;
         document.getElementById('fc-back-main').textContent = item.word;
       }
 
+      document.getElementById('fc-study-count').textContent = `学習回数: ${store.counts[item.id] || 0}回`;
       document.getElementById('fc-back-point').textContent = item.point || '（語法ポイントなし）';
 
       const exBox = document.getElementById('fc-back-example-box');
@@ -1924,10 +2590,6 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         document.getElementById('fc-back-ex-ja').textContent = item.exJa;
       } else {
         exBox.classList.add('hidden');
-      }
-
-      if (store.settings.autoSpeak && !fcState.flipped && fcState.direction === 'en2ja' && currentTab === 'flashcard') {
-        speakText(item.word);
       }
     }
 
@@ -1945,6 +2607,9 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       fcState.index = (fcState.index + delta + fcState.deck.length) % fcState.deck.length;
       fcState.flipped = false;
       renderFlashcard();
+      if (store.settings.autoSpeak && fcState.direction === 'en2ja') {
+        speakText(fcState.deck[fcState.index].word);
+      }
       recordResumeState();
     }
 
@@ -2310,9 +2975,23 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       loadFromLocalStorage();
+      const { owner: initOwner, repo: initRepo } = detectGitHubRepo();
+      const initRepoLabel = `${initOwner}/${initRepo}`;
+      const initGhCache = loadGithubCsvCache();
+      if (initGhCache && initGhCache.repo === initRepoLabel && Array.isArray(initGhCache.files)) {
+        githubWords = buildGithubWordsFromCacheFiles(initGhCache.files);
+        lastGithubSignature = getGithubSignature(initGhCache.files);
+        githubCsvStatus = {
+          state: 'cached',
+          repoLabel: initRepoLabel,
+          files: initGhCache.files,
+          fetchedAt: initGhCache.checkedAt || 0,
+          errorMsg: '',
+        };
+      }
       buildVocabulary();
-      if (lastDedupInfo.builtInRemoved > 0 || lastDedupInfo.customRemoved > 0) {
-        const totalRemoved = lastDedupInfo.builtInRemoved + lastDedupInfo.customRemoved;
+      if (lastDedupInfo.builtInRemoved > 0 || lastDedupInfo.githubRemoved > 0 || lastDedupInfo.customRemoved > 0) {
+        const totalRemoved = lastDedupInfo.builtInRemoved + lastDedupInfo.githubRemoved + lastDedupInfo.customRemoved;
         const sample = lastDedupInfo.removedWords.slice(0, 3).join('、');
         const suffix = totalRemoved > 3 ? ' ほか' : '';
         showToast(`重複していた${totalRemoved}語（${sample}${suffix}）を自動で除外しました`);
@@ -2324,15 +3003,15 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       populateCategoryFilter();
       updateHeaderStats();
       applyFilters(false);
+      updateGithubCsvUI();
       initFirebase();
+      loadGitHubCsvWords(false);
 
-      // Resume Banner
+      // Header & Resume Banner Events
       document.getElementById('btn-resume-now').addEventListener('click', applyResumeState);
       document.getElementById('btn-resume-dismiss').addEventListener('click', () => {
         document.getElementById('resume-banner').classList.add('hidden');
       });
-
-      // Header Buttons
       document.getElementById('btn-auth-action').addEventListener('click', () => {
         if (currentUser && !currentUser.isAnonymous) {
           document.getElementById('modal-settings').classList.remove('hidden');
@@ -2600,7 +3279,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
             if (Array.isArray(parsed.customWords)) {
               parsed.customWords.forEach((cw) => {
                 if (!cw || !cw.word) return;
-                const pos = String(cw.pos || '名詞').trim();
+                const pos = normalizePos(cw.pos || '名詞');
                 const word = String(cw.word || '').trim();
                 const key = normalizeWordKey(pos, word);
                 if (seenKeys.has(key)) {
@@ -2621,15 +3300,19 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
             scheduleCloudSave();
             closeModals();
             const msg = skipped > 0
-              ? `JSONを読み込みました（新規+${added}語／重複${skipped}語を除外）`
-              : `JSONバックアップを読み込みました！（新規+${added}語）`;
+              ? `JSONバックアップを読み込みました（追加${added}語・重複${skipped}語を除外）`
+              : `JSONバックアップを読み込みました（追加${added}語）`;
             showToast(msg, 'success');
           } catch (err) {
             showToast('JSONファイルの形式が正しくありません', 'error');
           }
+          e.target.value = '';
         };
         reader.readAsText(file, 'UTF-8');
-        e.target.value = '';
+      });
+
+      document.getElementById('btn-refresh-gh-csv').addEventListener('click', () => {
+        loadGitHubCsvWords(true);
       });
 
       document.getElementById('btn-dedup-now').addEventListener('click', () => {
@@ -2637,12 +3320,20 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         populateCategoryFilter();
         updateHeaderStats();
         applyFilters(false);
-        const totalRemoved = lastDedupInfo.builtInRemoved + lastDedupInfo.customRemoved;
-        if (totalRemoved > 0) {
+        updateGithubCsvUI();
+        const { builtInRemoved, githubRemoved, customRemoved, removedWords } = lastDedupInfo;
+        const totalRemoved = builtInRemoved + githubRemoved + customRemoved;
+        if (customRemoved > 0) {
           scheduleCloudSave();
-          const sample = lastDedupInfo.removedWords.slice(0, 5).join('、');
+        }
+        if (totalRemoved > 0) {
+          const sample = removedWords.slice(0, 5).join('、');
           const suffix = totalRemoved > 5 ? ' ほか' : '';
-          showToast(`重複${totalRemoved}語を削除しました（${sample}${suffix}）`, 'success');
+          const parts = [];
+          if (builtInRemoved > 0) parts.push(`基本データ内${builtInRemoved}語`);
+          if (githubRemoved > 0) parts.push(`共有CSV内${githubRemoved}語（自動除外中）`);
+          if (customRemoved > 0) parts.push(`個人追加${customRemoved}語削除`);
+          showToast(`重複${totalRemoved}語を処理しました：${parts.join('・')}（${sample}${suffix}）`, 'success');
         } else {
           showToast('重複している単語はありません', 'success');
         }
@@ -2692,34 +3383,23 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         if (!file) { showToast('CSVファイルを選択してください', 'error'); return; }
         const reader = new FileReader();
         reader.onload = (ev) => {
-          const text = ev.target.result.replace(/^\uFEFF/, '');
-          const lines = text.split(/\r?\n/).filter((l) => l.trim());
+          const text = decodeCsvBuffer(ev.target.result);
           const seenKeys = new Set(allWords.map((w) => normalizeWordKey(w.pos, w.word)));
+          const parsed = parseCsvRowsToWords(
+            text,
+            'CSVインポート',
+            (pos, word, idx) => `c_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`
+          );
           let added = 0;
           let skipped = 0;
-          lines.forEach((line, idx) => {
-            const cols = parseCsvLine(line);
-            if (idx === 0 && ['No.', 'Front', '単語'].includes(cols[0])) return;
-            let pos = '名詞', category = 'CSVインポート', word = '', ja = '', point = '';
-            if (cols.length >= 6) {
-              pos = (cols[1] || '名詞').trim(); category = (cols[2] || 'CSVインポート').trim();
-              word = (cols[3] || '').trim(); ja = (cols[4] || '').trim(); point = (cols[5] || '').trim();
-            } else if (cols.length >= 2) {
-              word = (cols[0] || '').replace(/\s*\[(名詞|動詞)\]\s*$/, '').trim();
-              if ((cols[0] || '').includes('[動詞]')) pos = '動詞';
-              ja = (cols[1] || '').replace(/<[^>]+>/g, ' ').trim();
-              point = (cols[2] || '').trim();
-            }
-            if (word && ja) {
-              const key = normalizeWordKey(pos, word);
-              if (seenKeys.has(key)) {
-                skipped++;
-              } else {
-                const id = `c_${Date.now()}_${idx}`;
-                store.customWords.push({ id, pos, category, word, ja, point, level: '', exEn: '', exJa: '' });
-                seenKeys.add(key);
-                added++;
-              }
+          parsed.forEach((item) => {
+            const key = normalizeWordKey(item.pos, item.word);
+            if (seenKeys.has(key)) {
+              skipped++;
+            } else {
+              store.customWords.push(item);
+              seenKeys.add(key);
+              added++;
             }
           });
           buildVocabulary();
@@ -2734,7 +3414,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
             : `${added}語をインポートしました`;
           showToast(msg, 'success');
         };
-        reader.readAsText(file, 'UTF-8');
+        reader.readAsArrayBuffer(file);
       });
 
       document.getElementById('btn-confirm-reset').addEventListener('click', () => {
