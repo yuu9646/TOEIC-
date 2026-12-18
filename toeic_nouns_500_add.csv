@@ -1,0 +1,501 @@
+﻿No.,品詞,カテゴリ,単語,日本語訳,TOEIC頻出表現・語法ポイント
+501,名詞,書類・連絡・メール,addendum,補遺、追補,contract addendum
+502,名詞,書類・連絡・メール,annex,別館、付属書類,annex to the agreement
+503,名詞,書類・連絡・メール,appendix,付録、添付資料,※複数形 appendices
+504,名詞,書類・連絡・メール,backlog,未処理業務、滞留,clear the backlog
+505,名詞,書類・連絡・メール,booklet,小冊子,instructional booklet
+506,名詞,書類・連絡・メール,communication,連絡、意思疎通,※不可算(連絡)／複数形(文書)
+507,名詞,書類・連絡・メール,contact,連絡先、窓口,emergency contact
+508,名詞,書類・連絡・メール,content,内容、中身,※中身・目次は contents
+509,名詞,書類・連絡・メール,detail,詳細,※複数形多／further details
+510,名詞,書類・連絡・メール,duplicate,写し、複製,in duplicate（2部）
+511,名詞,書類・連絡・メール,enclosure,同封物,手紙末尾の表記で頻出
+512,名詞,書類・連絡・メール,entry,記入項目、応募、入場,submit an entry
+513,名詞,書類・連絡・メール,error,誤り、エラー,clerical / typing error
+514,名詞,書類・連絡・メール,follow-up,追跡調査、続報,follow-up email / meeting
+515,名詞,書類・連絡・メール,guide,案内書、手引き,troubleshooting guide
+516,名詞,書類・連絡・メール,handbook,便覧、ハンドブック,employee handbook
+517,名詞,書類・連絡・メール,letterhead,社名入り便箋,company letterhead
+518,名詞,書類・連絡・メール,manual,説明書、マニュアル,instruction manual
+519,名詞,書類・連絡・メール,omission,記載漏れ、脱落,glaring omission
+520,名詞,書類・連絡・メール,outline,概要、要旨,brief outline
+521,名詞,書類・連絡・メール,overview,全体像、概観,provide an overview
+522,名詞,書類・連絡・メール,paperwork,事務手続き、書類仕事,※不可算
+523,名詞,書類・連絡・メール,printout,印刷物,hard-copy printout
+524,名詞,書類・連絡・メール,query,質問、問い合わせ,inquiryの類義語
+525,名詞,書類・連絡・メール,submission,提出、応募作,deadline for submissions
+526,名詞,事務用品・会議進行,clipboard,クリップボード,on a clipboard（Part 1）
+527,名詞,事務用品・会議進行,filing,ファイリング、提出書類,filing deadline
+528,名詞,事務用品・会議進行,heading,見出し、表題,section heading
+529,名詞,事務用品・会議進行,inbox,受信トレイ,check one's inbox
+530,名詞,事務用品・会議進行,index,索引、指数,price index
+531,名詞,事務用品・会議進行,input,意見、助言、入力,※不可算／value your input
+532,名詞,事務用品・会議進行,insert,折込チラシ、挿入物,newspaper insert
+533,名詞,事務用品・会議進行,log,記録簿、日誌,maintenance / visitor log
+534,名詞,事務用品・会議進行,mailing,郵送物、一斉送信,mailing list
+535,名詞,事務用品・会議進行,microphone,マイク,speak into a microphone
+536,名詞,事務用品・会議進行,note,メモ、注記、紙幣,take notes
+537,名詞,事務用品・会議進行,notepad,メモ帳,legal notepad
+538,名詞,事務用品・会議進行,podium,演台、教壇,behind the podium（Part 1）
+539,名詞,事務用品・会議進行,poster,ポスター、掲示物,display a poster
+540,名詞,事務用品・会議進行,projector,プロジェクター,set up a projector
+541,名詞,事務用品・会議進行,proof,証拠、校正刷り,proof of residence
+542,名詞,事務用品・会議進行,remark,発言、所見,※複数形多／opening remarks
+543,名詞,事務用品・会議進行,roster,名簿、当番表,shift roster
+544,名詞,事務用品・会議進行,shredder,シュレッダー,paper shredder
+545,名詞,事務用品・会議進行,signature,署名,authorized signature
+546,名詞,事務用品・会議進行,spreadsheet,表計算シート,update a spreadsheet
+547,名詞,事務用品・会議進行,stapler,ホッチキス,desk stapler（Part 1）
+548,名詞,事務用品・会議進行,toner,トナー（印刷用）,toner cartridge
+549,名詞,事務用品・会議進行,voicemail,留守番電話、伝言,leave a voicemail
+550,名詞,事務用品・会議進行,whiteboard,ホワイトボード,write on a whiteboard
+551,名詞,人事評価・労務・処遇,absenteeism,欠勤率、常習的欠勤,※不可算
+552,名詞,人事評価・労務・処遇,appraisal,査定、人事評価,performance appraisal
+553,名詞,人事評価・労務・処遇,conduct,行為、振る舞い,※不可算／code of conduct
+554,名詞,人事評価・労務・処遇,discrimination,差別,※不可算／prevent discrimination
+555,名詞,人事評価・労務・処遇,downsizing,人員削減、縮小,※不可算／corporate downsizing
+556,名詞,人事評価・労務・処遇,duty,職務、義務、関税,perform one's duties
+557,名詞,人事評価・労務・処遇,employer,雇用主、企業,※employeeと混同注意
+558,名詞,人事評価・労務・処遇,grievance,苦情、不平、不満,file a grievance
+559,名詞,人事評価・労務・処遇,harassment,嫌がらせ、ハラスメント,※不可算
+560,名詞,人事評価・労務・処遇,morale,士気、意欲,※不可算／boost morale
+561,名詞,人事評価・労務・処遇,onboarding,新規入社導入研修,※不可算／onboarding process
+562,名詞,人事評価・労務・処遇,outsourcing,外部委託,※不可算／outsourcing firm
+563,名詞,人事評価・労務・処遇,perk,特典、役得、手当,job perks
+564,名詞,人事評価・労務・処遇,predecessor,前任者,successorの対義語
+565,名詞,人事評価・労務・処遇,punctuality,時間厳守,※不可算
+566,名詞,人事評価・労務・処遇,relocation,転勤、移転,relocation allowance
+567,名詞,人事評価・労務・処遇,remuneration,報酬、給与,※不可算
+568,名詞,人事評価・労務・処遇,retention,定着、保持,※不可算／employee retention
+569,名詞,人事評価・労務・処遇,severance,退職金、解雇手当,severance package
+570,名詞,人事評価・労務・処遇,stipend,手当、給付金,monthly stipend
+571,名詞,人事評価・労務・処遇,subordinate,部下,manage subordinates
+572,名詞,人事評価・労務・処遇,successor,後任者、後継者,name a successor
+573,名詞,人事評価・労務・処遇,tenure,在職期間、終身在職権,during one's tenure
+574,名詞,人事評価・労務・処遇,turnover,離職率、売上高,※超重要多義語
+575,名詞,人事評価・労務・処遇,wage,賃金、時給,minimum wage
+576,名詞,採用・役職・教育・組織,administrator,管理者、事務官,system administrator
+577,名詞,採用・役職・教育・組織,advisor,顧問、助言者,financial advisor
+578,名詞,採用・役職・教育・組織,alumni,卒業生、同窓生,※複数形（単数 alumnus）
+579,名詞,採用・役職・教育・組織,analyst,分析官、アナリスト,market analyst
+580,名詞,採用・役職・教育・組織,aptitude,適性、素質,aptitude test
+581,名詞,採用・役職・教育・組織,competency,能力、適格性,core competencies
+582,名詞,採用・役職・教育・組織,coworker,同僚,colleagueの言い換え
+583,名詞,採用・役職・教育・組織,curriculum,教育課程,training curriculum
+584,名詞,採用・役職・教育・組織,degree,学位、程度,bachelor's degree
+585,名詞,採用・役職・教育・組織,diploma,卒業証書、学位記,college diploma
+586,名詞,採用・役職・教育・組織,diversity,多様性,※不可算／workplace diversity
+587,名詞,採用・役職・教育・組織,enrollment,登録者数、入学,fall enrollment
+588,名詞,採用・役職・教育・組織,faculty,教職員全体、学部,※集合名詞／faculty member
+589,名詞,採用・役職・教育・組織,internship,インターンシップ,paid internship
+590,名詞,採用・役職・教育・組織,liaison,連絡係、折衝役,act as a liaison
+591,名詞,採用・役職・教育・組織,proficiency,熟達、堪能さ,※不可算／language proficiency
+592,名詞,採用・役職・教育・組織,recruiter,採用担当者,executive recruiter
+593,名詞,採用・役職・教育・組織,scholarship,奨学金,merit-based scholarship
+594,名詞,採用・役職・教育・組織,specialist,専門家、担当者,IT / HR specialist
+595,名詞,採用・役職・教育・組織,spokesperson,広報担当者,company spokesperson
+596,名詞,採用・役職・教育・組織,trainee,研修生、新人,management trainee
+597,名詞,採用・役職・教育・組織,tuition,授業料、学費,※不可算／tuition reimbursement
+598,名詞,採用・役職・教育・組織,union,労働組合、連合,labor union
+599,名詞,採用・役職・教育・組織,workforce,全従業員、労働力,※集合名詞
+600,名詞,採用・役職・教育・組織,workplace,職場,workplace safety
+601,名詞,会計・銀行・投資・資金,accountability,説明責任,※不可算
+602,名詞,会計・銀行・投資・資金,accountant,会計士,certified public accountant
+603,名詞,会計・銀行・投資・資金,accounting,会計、経理,※不可算／accounting firm
+604,名詞,会計・銀行・投資・資金,allowance,手当、控除、許容量,housing allowance
+605,名詞,会計・銀行・投資・資金,arrears,延滞金、未払い,※複数形／in arrears
+606,名詞,会計・銀行・投資・資金,bankruptcy,倒産、破産,file for bankruptcy
+607,名詞,会計・銀行・投資・資金,beneficiary,受取人、受益者,designated beneficiary
+608,名詞,会計・銀行・投資・資金,bond,債券、絆,corporate bond
+609,名詞,会計・銀行・投資・資金,broker,仲介業者,insurance / stock broker
+610,名詞,会計・銀行・投資・資金,collateral,担保,※不可算
+611,名詞,会計・銀行・投資・資金,creditor,債権者,debtor（債務者）の対義語
+612,名詞,会計・銀行・投資・資金,depreciation,減価償却、価値低下,annual depreciation
+613,名詞,会計・銀行・投資・資金,donation,寄付、寄付金,make a donation
+614,名詞,会計・銀行・投資・資金,donor,寄付者、寄贈者,anonymous donor
+615,名詞,会計・銀行・投資・資金,equity,自己資本、株式、公平性,※不可算／brand equity
+616,名詞,会計・銀行・投資・資金,finance,財務、金融、資金,※資金は複数形 finances
+617,名詞,会計・銀行・投資・資金,fundraising,資金調達、募金,※不可算／fundraising gala
+618,名詞,会計・銀行・投資・資金,inflation,インフレ、物価上昇,※不可算
+619,名詞,会計・銀行・投資・資金,investor,投資家,attract investors
+620,名詞,会計・銀行・投資・資金,ledger,元帳、帳簿,general ledger
+621,名詞,会計・銀行・投資・資金,ratio,比率、割合,debt-to-income ratio
+622,名詞,会計・銀行・投資・資金,reserve,準備金、備蓄,※複数形多／cash reserves
+623,名詞,会計・銀行・投資・資金,taxpayer,納税者,taxpayer dollars
+624,名詞,会計・銀行・投資・資金,withdrawal,引き出し、撤退,cash withdrawal
+625,名詞,会計・銀行・投資・資金,yield,利回り、収量,dividend yield
+626,名詞,景気・取引・企業統治,auction,競売、オークション,charity auction
+627,名詞,景気・取引・企業統治,bid,入札、買収提案,submit a bid
+628,名詞,景気・取引・企業統治,commerce,商業、通商,※不可算／e-commerce
+629,名詞,景気・取引・企業統治,commodity,商品、一次産品,commodity prices
+630,名詞,景気・取引・企業統治,conglomerate,複合企業、財閥,media conglomerate
+631,名詞,景気・取引・企業統治,consolidation,統合、連結,office consolidation
+632,名詞,景気・取引・企業統治,consortium,企業連合,international consortium
+633,名詞,景気・取引・企業統治,downturn,景気後退、下降傾向,economic downturn
+634,名詞,景気・取引・企業統治,entrepreneur,起業家,successful entrepreneur
+635,名詞,景気・取引・企業統治,governance,統治、管理,※不可算／corporate governance
+636,名詞,景気・取引・企業統治,markup,値上げ幅、上乗せ,retail markup
+637,名詞,景気・取引・企業統治,monopoly,独占、専売,hold a monopoly
+638,名詞,景気・取引・企業統治,overhead,間接費、諸経費,※不可算／overhead costs
+639,名詞,景気・取引・企業統治,portfolio,資産構成、作品集,investment portfolio
+640,名詞,景気・取引・企業統治,profitability,収益性,※不可算
+641,名詞,景気・取引・企業統治,projection,予測、見積もり,sales projection
+642,名詞,景気・取引・企業統治,proprietor,所有者、経営者,sole proprietor
+643,名詞,景気・取引・企業統治,rebate,払い戻し、リベート,mail-in rebate
+644,名詞,景気・取引・企業統治,recession,不況、景気後退,economic recession
+645,名詞,景気・取引・企業統治,savings,貯蓄、節約分,※常に複数形／cost savings
+646,名詞,景気・取引・企業統治,sector,部門、産業分野,private / public sector
+647,名詞,景気・取引・企業統治,shareholder,株主,shareholders' meeting
+648,名詞,景気・取引・企業統治,stakeholder,利害関係者,key stakeholders
+649,名詞,景気・取引・企業統治,startup,新興企業,tech startup
+650,名詞,景気・取引・企業統治,transaction,取引、売買,complete a transaction
+651,名詞,法務・契約・規制,arbitration,仲裁、調停,binding arbitration
+652,名詞,法務・契約・規制,authorization,承認、許可、権限付与,written authorization
+653,名詞,法務・契約・規制,claimant,請求者、申立人,insurance claimant
+654,名詞,法務・契約・規制,concession,譲歩、利権、売店,make a concession
+655,名詞,法務・契約・規制,defendant,被告,plaintiff（原告）の対義語
+656,名詞,法務・契約・規制,disclosure,開示、公表,full disclosure
+657,名詞,法務・契約・規制,embargo,禁輸、報道解禁,trade embargo
+658,名詞,法務・契約・規制,enforcement,執行、施行,※不可算／law enforcement
+659,名詞,法務・契約・規制,entitlement,権利、受給資格,benefit entitlement
+660,名詞,法務・契約・規制,ethics,倫理、道徳規範,※通例複数形／business ethics
+661,名詞,法務・契約・規制,evidence,証拠,※不可算／compelling evidence
+662,名詞,法務・契約・規制,expiration,満了、期限切れ,expiration date
+663,名詞,法務・契約・規制,hearing,公聴会、審問,public hearing
+664,名詞,法務・契約・規制,injunction,差し止め命令,court injunction
+665,名詞,法務・契約・規制,insolvency,支払不能、倒産,face insolvency
+666,名詞,法務・契約・規制,jurisdiction,管轄権、司法権,under the jurisdiction of
+667,名詞,法務・契約・規制,litigation,訴訟,※不可算／avoid litigation
+668,名詞,法務・契約・規制,mandate,命令、権限、義務,government mandate
+669,名詞,法務・契約・規制,negligence,過失、怠慢,※不可算／gross negligence
+670,名詞,法務・契約・規制,plaintiff,原告,filed by the plaintiff
+671,名詞,法務・契約・規制,precedent,先例、判例,set a precedent
+672,名詞,法務・契約・規制,settlement,和解、決済、精算,reach a settlement
+673,名詞,法務・契約・規制,statute,法令、成文法,federal statute
+674,名詞,法務・契約・規制,subsidy,補助金、助成金,government subsidy
+675,名詞,法務・契約・規制,waiver,免除、権利放棄書,liability waiver
+676,名詞,広告・市場分析・広報,appeal,魅力、訴求力、上訴,consumer appeal
+677,名詞,広告・市場分析・広報,bestseller,ベストセラー,international bestseller
+678,名詞,広告・市場分析・広報,branding,ブランディング,※不可算／rebranding
+679,名詞,広告・市場分析・広報,circulation,発行部数、流通,daily circulation
+680,名詞,広告・市場分析・広報,credibility,信頼性,※不可算／build credibility
+681,名詞,広告・市場分析・広報,debut,初登場、デビュー,product debut
+682,名詞,広告・市場分析・広報,distributor,販売代理店、卸売業者,authorized distributor
+683,名詞,広告・市場分析・広報,giveaway,景品、無料配布,promotional giveaway
+684,名詞,広告・市場分析・広報,insight,洞察、知見,insights into ~
+685,名詞,広告・市場分析・広報,lineup,品揃え、顔ぶれ,new product lineup
+686,名詞,広告・市場分析・広報,logo,ロゴ、マーク,company logo
+687,名詞,広告・市場分析・広報,marketer,マーケティング担当者,digital marketer
+688,名詞,広告・市場分析・広報,niche,隙間市場、ニッチ,niche market
+689,名詞,広告・市場分析・広報,offering,提供商品・サービス,product offerings
+690,名詞,広告・市場分析・広報,pitch,売り込み、提案,sales pitch
+691,名詞,広告・市場分析・広報,positioning,市場での位置づけ,※不可算
+692,名詞,広告・市場分析・広報,pricing,価格設定,※不可算／competitive pricing
+693,名詞,広告・市場分析・広報,readership,読者層、読者数,※不可算
+694,名詞,広告・市場分析・広報,referral,紹介、推薦,referral program
+695,名詞,広告・市場分析・広報,renewal,更新、再開,subscription renewal
+696,名詞,広告・市場分析・広報,segment,区分、市場層,market segment
+697,名詞,広告・市場分析・広報,slogan,スローガン、標語,catchy slogan
+698,名詞,広告・市場分析・広報,sponsorship,後援、協賛,corporate sponsorship
+699,名詞,広告・市場分析・広報,testimonial,お客様の声、推薦文,customer testimonial
+700,名詞,広告・市場分析・広報,visibility,知名度、視認性,※不可算／brand visibility
+701,名詞,小売・店舗・飲食・サービス,assortment,取り合わせ、品揃え,wide assortment of ~
+702,名詞,小売・店舗・飲食・サービス,buyer,購入者、バイヤー,prospective buyer
+703,名詞,小売・店舗・飲食・サービス,cafeteria,社員食堂、カフェテリア,staff cafeteria
+704,名詞,小売・店舗・飲食・サービス,cart,カート、手押し車,shopping cart
+705,名詞,小売・店舗・飲食・サービス,compliment,褒め言葉、賛辞,compliments of（無料で）
+706,名詞,小売・店舗・飲食・サービス,decor,内装、室内装飾,※不可算／modern decor
+707,名詞,小売・店舗・飲食・サービス,durability,耐久性,※不可算
+708,名詞,小売・店舗・飲食・サービス,etiquette,礼儀作法、マナー,※不可算／business etiquette
+709,名詞,小売・店舗・飲食・サービス,flavor,風味、味,seasonal flavor
+710,名詞,小売・店舗・飲食・サービス,footwear,履物、靴類,※不可算／safety footwear
+711,名詞,小売・店舗・飲食・サービス,goods,商品、品物,※常に複数形／consumer goods
+712,名詞,小売・店舗・飲食・サービス,gourmet,美食家、グルメ,gourmet cuisine
+713,名詞,小売・店舗・飲食・サービス,merchant,商人、小売業者,local merchant
+714,名詞,小売・店舗・飲食・サービス,platter,大皿、盛り合わせ,fruit platter
+715,名詞,小売・店舗・飲食・サービス,replacement,交換品、後任,free replacement
+716,名詞,小売・店舗・飲食・サービス,retailer,小売業者,online retailer
+717,名詞,小売・店舗・飲食・サービス,sample,見本、試供品,free sample
+718,名詞,小売・店舗・飲食・サービス,seasoning,調味料,fresh seasoning
+719,名詞,小売・店舗・飲食・サービス,shopper,買い物客,holiday shoppers
+720,名詞,小売・店舗・飲食・サービス,showcase,陳列ケース、披露の場,glass showcase
+721,名詞,小売・店舗・飲食・サービス,showroom,ショールーム、展示場,furniture showroom
+722,名詞,小売・店舗・飲食・サービス,signage,看板、案内表示,※不可算／clear signage
+723,名詞,小売・店舗・飲食・サービス,storefront,店舗正面、店頭,renovate the storefront
+724,名詞,小売・店舗・飲食・サービス,subscriber,購読者、契約者,newsletter subscriber
+725,名詞,小売・店舗・飲食・サービス,waitlist,順番待ちリスト,join the waitlist
+726,名詞,製造・品質・道具・機械,apparatus,装置、機器,safety apparatus
+727,名詞,製造・品質・道具・機械,automation,自動化,※不可算
+728,名詞,製造・品質・道具・機械,barrel,樽、ドラム缶,wooden / oil barrel
+729,名詞,製造・品質・道具・機械,bundle,束、まとめ売り,software bundle
+730,名詞,製造・品質・道具・機械,carton,段ボール箱、紙パック,shipping carton
+731,名詞,製造・品質・道具・機械,chemical,化学物質、薬品,※複数形多／chemicals
+732,名詞,製造・品質・道具・機械,conveyor,ベルトコンベア,conveyor belt
+733,名詞,製造・品質・道具・機械,cylinder,円筒、シリンダー,gas cylinder
+734,名詞,製造・品質・道具・機械,diagram,図表、配線図,wiring diagram
+735,名詞,製造・品質・道具・機械,dimension,寸法、規模,※寸法は dimensions
+736,名詞,製造・品質・道具・機械,electronics,電子機器、電子工学,consumer electronics
+737,名詞,製造・品質・道具・機械,engine,エンジン、機関,search / aircraft engine
+738,名詞,製造・品質・道具・機械,fastener,留め具、ファスナー,metal fastener
+739,名詞,製造・品質・道具・機械,filter,フィルター、ろ過装置,air filter
+740,名詞,製造・品質・道具・機械,gauge,計器、測定器,pressure gauge
+741,名詞,製造・品質・道具・機械,generator,発電機,backup generator
+742,名詞,製造・品質・道具・機械,hazard,危険、危険要因,safety / fire hazard
+743,名詞,製造・品質・道具・機械,leakage,漏れ、漏洩,※不可算
+744,名詞,製造・品質・道具・機械,machinery,機械類,※不可算／heavy machinery
+745,名詞,製造・品質・道具・機械,overhaul,徹底点検、大幅見直し,complete overhaul
+746,名詞,製造・品質・道具・機械,sensor,センサー、感知器,motion sensor
+747,名詞,製造・品質・道具・機械,technician,技術者、整備士,service technician
+748,名詞,製造・品質・道具・機械,valve,弁、バルブ,safety valve
+749,名詞,製造・品質・道具・機械,wiring,配線,※不可算／electrical wiring
+750,名詞,製造・品質・道具・機械,wrench,レンチ、スパナ,adjust with a wrench
+751,名詞,物流・輸送・倉庫・貿易,carrier,運送業者、航空会社,freight carrier
+752,名詞,物流・輸送・倉庫・貿易,consignment,委託販売、積荷,on consignment
+753,名詞,物流・輸送・倉庫・貿易,dispatch,発送、急送、派遣,dispatch center
+754,名詞,物流・輸送・倉庫・貿易,dock,荷積み場、埠頭,loading dock
+755,名詞,物流・輸送・倉庫・貿易,fleet,保有車両群、船団,delivery fleet
+756,名詞,物流・輸送・倉庫・貿易,forklift,フォークリフト,operate a forklift
+757,名詞,物流・輸送・倉庫・貿易,harbor,港、港湾,busy harbor
+758,名詞,物流・輸送・倉庫・貿易,haul,長距離輸送、運搬,long-haul flight
+759,名詞,物流・輸送・倉庫・貿易,hub,中心拠点、ハブ,distribution hub
+760,名詞,物流・輸送・倉庫・貿易,load,積み荷、負荷,heavy load
+761,名詞,物流・輸送・倉庫・貿易,manifest,積荷目録、乗客名簿,shipping manifest
+762,名詞,物流・輸送・倉庫・貿易,origin,産地、起点、由来,country of origin
+763,名詞,物流・輸送・倉庫・貿易,port,港、接続端子,international / USB port
+764,名詞,物流・輸送・倉庫・貿易,procurement,調達、購買,※不可算
+765,名詞,物流・輸送・倉庫・貿易,quota,割り当て、輸入割当,import / sales quota
+766,名詞,物流・輸送・倉庫・貿易,shipping,発送、海運、送料,※不可算／free shipping
+767,名詞,物流・輸送・倉庫・貿易,stock,在庫、株式,in / out of stock
+768,名詞,物流・輸送・倉庫・貿易,strap,ひも、バンド,fasten with straps
+769,名詞,物流・輸送・倉庫・貿易,transit,輸送、乗り継ぎ,in transit（輸送中で）
+770,名詞,物流・輸送・倉庫・貿易,transport,輸送、運送機関,public transport（英）
+771,名詞,物流・輸送・倉庫・貿易,transportation,交通機関、輸送,※不可算（米）
+772,名詞,物流・輸送・倉庫・貿易,trolley,手押し車、路面電車,luggage trolley
+773,名詞,物流・輸送・倉庫・貿易,truck,トラック、貨物車,delivery truck
+774,名詞,物流・輸送・倉庫・貿易,vessel,船舶、大型容器,cargo vessel
+775,名詞,物流・輸送・倉庫・貿易,wholesale,卸売,at wholesale（retail対義）
+776,名詞,不動産・建設・改装,architect,建築家,renowned architect
+777,名詞,不動産・建設・改装,architecture,建築様式、構造,※不可算
+778,名詞,不動産・建設・改装,balcony,バルコニー,private balcony
+779,名詞,不動産・建設・改装,basement,地下室,storage basement
+780,名詞,不動産・建設・改装,condominium,分譲マンション,略称 condo
+781,名詞,不動産・建設・改装,demolition,解体、取り壊し,scheduled for demolition
+782,名詞,不動産・建設・改装,drainage,排水、排水設備,※不可算
+783,名詞,不動産・建設・改装,driveway,私道、車庫入れ通路,park in the driveway
+784,名詞,不動産・建設・改装,dwelling,住居、住宅,residential dwelling
+785,名詞,不動産・建設・改装,escalator,エスカレーター,take the escalator
+786,名詞,不動産・建設・改装,facade,建物の正面外観,historic facade
+787,名詞,不動産・建設・改装,flooring,床材、床張り,※不可算
+788,名詞,不動産・建設・改装,foundation,基礎、財団、創設,concrete foundation
+789,名詞,不動産・建設・改装,insulation,断熱材、絶縁,※不可算
+790,名詞,不動産・建設・改装,landmark,名所、目印,local landmark
+791,名詞,不動産・建設・改装,landscaping,造園、景観整備,※不可算
+792,名詞,不動産・建設・改装,lot,区画、駐車場,parking / vacant lot
+793,名詞,不動産・建設・改装,neighborhood,近隣、地区,residential neighborhood
+794,名詞,不動産・建設・改装,overpass,陸橋、高架道路,highway overpass
+795,名詞,不動産・建設・改装,remodeling,改装、リフォーム,※不可算
+796,名詞,不動産・建設・改装,scaffolding,足場,※不可算／erect scaffolding
+797,名詞,不動産・建設・改装,suburb,郊外,live in the suburbs
+798,名詞,不動産・建設・改装,terrace,テラス、段丘,rooftop terrace
+799,名詞,不動産・建設・改装,underpass,地下道、下道,pedestrian underpass
+800,名詞,不動産・建設・改装,zoning,用途地域指定,※不可算／zoning laws
+801,名詞,Part 1 情景描写頻出,awning,日よけ、ひさし,striped awning
+802,名詞,Part 1 情景描写頻出,bench,ベンチ、作業台,park bench
+803,名詞,Part 1 情景描写頻出,bookshelf,本棚,stocked bookshelf
+804,名詞,Part 1 情景描写頻出,canopy,天蓋、日よけの覆い,under a canopy
+805,名詞,Part 1 情景描写頻出,carpet,カーペット,vacuum the carpet
+806,名詞,Part 1 情景描写頻出,courtyard,中庭,shaded courtyard
+807,名詞,Part 1 情景描写頻出,crosswalk,横断歩道,at the crosswalk
+808,名詞,Part 1 情景描写頻出,curb,縁石,along the curb
+809,名詞,Part 1 情景描写頻出,cushion,クッション,sofa cushion
+810,名詞,Part 1 情景描写頻出,fence,柵、フェンス,wooden fence
+811,名詞,Part 1 情景描写頻出,fountain,噴水,water fountain
+812,名詞,Part 1 情景描写頻出,furniture,家具類,※不可算
+813,名詞,Part 1 情景描写頻出,hallway,廊下,down the hallway
+814,名詞,Part 1 情景描写頻出,handrail,手すり,hold the handrail
+815,名詞,Part 1 情景描写頻出,hedge,生け垣,trim the hedge
+816,名詞,Part 1 情景描写頻出,ladder,はしご,climb a ladder
+817,名詞,Part 1 情景描写頻出,lamppost,街灯の柱,near the lamppost
+818,名詞,Part 1 情景描写頻出,lawn,芝生,mow the lawn
+819,名詞,Part 1 情景描写頻出,patio,パティオ、露台,outdoor patio
+820,名詞,Part 1 情景描写頻出,pavement,舗装面、歩道,※不可算
+821,名詞,Part 1 情景描写頻出,pier,桟橋、埠頭,along the pier
+822,名詞,Part 1 情景描写頻出,pillar,柱、支柱,stone pillar
+823,名詞,Part 1 情景描写頻出,railing,手すり、柵,against the railing
+824,名詞,Part 1 情景描写頻出,sidewalk,歩道,sweep the sidewalk
+825,名詞,Part 1 情景描写頻出,walkway,歩道、通路,covered walkway
+826,名詞,出張・交通・宿泊・気象,avenue,大通り、手段,explore every avenue
+827,名詞,出張・交通・宿泊・気象,booking,予約,confirm a booking
+828,名詞,出張・交通・宿泊・気象,carry-on,機内持込手荷物,carry-on bag
+829,名詞,出張・交通・宿泊・気象,chauffeur,専属運転手,private chauffeur
+830,名詞,出張・交通・宿泊・気象,check-out,チェックアウト,late check-out
+831,名詞,出張・交通・宿泊・気象,concierge,コンシェルジュ,hotel concierge
+832,名詞,出張・交通・宿泊・気象,cruise,クルーズ、船旅,river cruise
+833,名詞,出張・交通・宿泊・気象,cyclist,自転車利用者,lane for cyclists
+834,名詞,出張・交通・宿泊・気象,expressway,高速道路,toll expressway
+835,名詞,出張・交通・宿泊・気象,ferry,フェリー、連絡船,ferry terminal
+836,名詞,出張・交通・宿泊・気象,foliage,木々の葉,※不可算／autumn foliage
+837,名詞,出張・交通・宿泊・気象,humidity,湿度,※不可算／high humidity
+838,名詞,出張・交通・宿泊・気象,immigration,入国審査、移民,pass immigration
+839,名詞,出張・交通・宿泊・気象,layover,乗り継ぎ待ち時間,two-hour layover
+840,名詞,出張・交通・宿泊・気象,lodging,宿泊施設、宿,※不可算
+841,名詞,出張・交通・宿泊・気象,overbooking,過剰予約,apologize for overbooking
+842,名詞,出張・交通・宿泊・気象,passport,パスポート、旅券,renew a passport
+843,名詞,出張・交通・宿泊・気象,queue,列、順番待ち,stand in a queue（英）
+844,名詞,出張・交通・宿泊・気象,runway,滑走路,on the runway
+845,名詞,出張・交通・宿泊・気象,sightseeing,観光,※不可算／go sightseeing
+846,名詞,出張・交通・宿泊・気象,stopover,途中降機、立ち寄り,overnight stopover
+847,名詞,出張・交通・宿泊・気象,timetable,時刻表、予定表,train timetable
+848,名詞,出張・交通・宿泊・気象,toll,通行料、犠牲,bridge toll
+849,名詞,出張・交通・宿泊・気象,turnstile,回転式改札口,subway turnstile
+850,名詞,出張・交通・宿泊・気象,valet,係員、駐車場係,valet parking
+851,名詞,イベント・メディア・芸術,artwork,美術品、挿絵,※不可算
+852,名詞,イベント・メディア・芸術,attraction,見どころ、観光名所,tourist attraction
+853,名詞,イベント・メディア・芸術,audition,オーディション,hold an audition
+854,名詞,イベント・メディア・芸術,author,著者、作家,bestselling author
+855,名詞,イベント・メディア・芸術,banner,横断幕、バナー,hang a banner
+856,名詞,イベント・メディア・芸術,charity,慈善団体、慈善,donate to charity
+857,名詞,イベント・メディア・芸術,commentary,解説、論評,※不可算／live commentary
+858,名詞,イベント・メディア・芸術,composer,作曲家,classical composer
+859,名詞,イベント・メディア・芸術,documentary,ドキュメンタリー,film documentary
+860,名詞,イベント・メディア・芸術,editorial,社説、論説,newspaper editorial
+861,名詞,イベント・メディア・芸術,forum,公開討論会,community forum
+862,名詞,イベント・メディア・芸術,gala,祝祭、特別行事,fundraising gala
+863,名詞,イベント・メディア・芸術,illustration,挿絵、図解、実例,detailed illustration
+864,名詞,イベント・メディア・芸術,intermission,幕間、休憩時間,during intermission
+865,名詞,イベント・メディア・芸術,journalist,記者、ジャーナリスト,freelance journalist
+866,名詞,イベント・メディア・芸術,manuscript,原稿、手稿,submit a manuscript
+867,名詞,イベント・メディア・芸術,mural,壁画,paint a mural
+868,名詞,イベント・メディア・芸術,orchestra,オーケストラ,symphony orchestra
+869,名詞,イベント・メディア・芸術,periodical,定期刊行物,subscribe to a periodical
+870,名詞,イベント・メディア・芸術,playwright,劇作家,acclaimed playwright
+871,名詞,イベント・メディア・芸術,portrait,肖像画、人物写真,family portrait
+872,名詞,イベント・メディア・芸術,premiere,初演、初公開,world premiere
+873,名詞,イベント・メディア・芸術,rehearsal,リハーサル、練習,dress rehearsal
+874,名詞,イベント・メディア・芸術,sculpture,彫刻、彫刻作品,bronze sculpture
+875,名詞,イベント・メディア・芸術,volunteer,ボランティア、志願者,event volunteer
+876,名詞,IT・セキュリティ・通信,backup,バックアップ、予備,data backup
+877,名詞,IT・セキュリティ・通信,browser,ブラウザ,update your browser
+878,名詞,IT・セキュリティ・通信,compatibility,互換性,※不可算
+879,名詞,IT・セキュリティ・通信,configuration,設定、構成,network configuration
+880,名詞,IT・セキュリティ・通信,connectivity,接続性,※不可算
+881,名詞,IT・セキュリティ・通信,cybersecurity,サイバーセキュリティ,※不可算
+882,名詞,IT・セキュリティ・通信,dashboard,管理画面、計器盤,analytics dashboard
+883,名詞,IT・セキュリティ・通信,deployment,展開、導入、配備,software deployment
+884,名詞,IT・セキュリティ・通信,encryption,暗号化,※不可算／data encryption
+885,名詞,IT・セキュリティ・通信,firewall,ファイアウォール,company firewall
+886,名詞,IT・セキュリティ・通信,integration,統合、連携,system integration
+887,名詞,IT・セキュリティ・通信,intranet,社内ネットワーク,company intranet
+888,名詞,IT・セキュリティ・通信,laptop,ノートPC,company laptop
+889,名詞,IT・セキュリティ・通信,malware,悪意のあるソフト,※不可算
+890,名詞,IT・セキュリティ・通信,migration,移行、移住,data / cloud migration
+891,名詞,IT・セキュリティ・通信,optimization,最適化,※不可算
+892,名詞,IT・セキュリティ・通信,patch,修正パッチ,security patch
+893,名詞,IT・セキュリティ・通信,printer,プリンター,shared printer
+894,名詞,IT・セキュリティ・通信,processor,処理装置、加工業者,payment processor
+895,名詞,IT・セキュリティ・通信,reboot,再起動,perform a reboot
+896,名詞,IT・セキュリティ・通信,scanner,スキャナー,barcode scanner
+897,名詞,IT・セキュリティ・通信,server,サーバー、給仕係,main server
+898,名詞,IT・セキュリティ・通信,troubleshooting,不具合対応、故障診断,※不可算
+899,名詞,IT・セキュリティ・通信,vulnerability,脆弱性、弱点,security vulnerability
+900,名詞,IT・セキュリティ・通信,workflow,業務フロー、作業手順,streamline the workflow
+901,名詞,環境・エネルギー・医療,allergy,アレルギー,food allergy
+902,名詞,環境・エネルギー・医療,checkup,健康診断、点検,annual checkup
+903,名詞,環境・エネルギー・医療,clinic,診療所、クリニック,dental clinic
+904,名詞,環境・エネルギー・医療,contamination,汚染、混入,※不可算
+905,名詞,環境・エネルギー・医療,deforestation,森林伐採,※不可算
+906,名詞,環境・エネルギー・医療,diagnosis,診断,※複数形 diagnoses
+907,名詞,環境・エネルギー・医療,dietitian,管理栄養士,registered dietitian
+908,名詞,環境・エネルギー・医療,disability,障害、無能力,disability insurance
+909,名詞,環境・エネルギー・医療,drought,干ばつ,severe drought
+910,名詞,環境・エネルギー・医療,ecosystem,生態系,marine ecosystem
+911,名詞,環境・エネルギー・医療,erosion,浸食、低下,soil erosion
+912,名詞,環境・エネルギー・医療,fatigue,疲労,※不可算／driver fatigue
+913,名詞,環境・エネルギー・医療,footprint,足跡、環境負荷,carbon footprint
+914,名詞,環境・エネルギー・医療,healthcare,医療、ヘルスケア,※不可算
+915,名詞,環境・エネルギー・医療,hygiene,衛生,※不可算／food hygiene
+916,名詞,環境・エネルギー・医療,landfill,埋め立て地,landfill waste
+917,名詞,環境・エネルギー・医療,medication,薬、薬物療法,prescription medication
+918,名詞,環境・エネルギー・医療,nutrient,栄養素,essential nutrients
+919,名詞,環境・エネルギー・医療,pharmacy,薬局,local pharmacy
+920,名詞,環境・エネルギー・医療,physician,医師,consult a physician
+921,名詞,環境・エネルギー・医療,pollutant,汚染物質,airborne pollutants
+922,名詞,環境・エネルギー・医療,recovery,回復、景気回復、回収,economic recovery
+923,名詞,環境・エネルギー・医療,sustainability,持続可能性,※不可算
+924,名詞,環境・エネルギー・医療,therapy,療法、治療,physical therapy
+925,名詞,環境・エネルギー・医療,vaccination,予防接種,proof of vaccination
+926,名詞,抽象：変化・増減・時間,adjustment,調整、修正,minor adjustment
+927,名詞,抽象：変化・増減・時間,benchmark,基準、指標,industry benchmark
+928,名詞,抽象：変化・増減・時間,breakthrough,画期的進展,major breakthrough
+929,名詞,抽象：変化・増減・時間,circumstance,状況、事情,※複数形多
+930,名詞,抽象：変化・増減・時間,decline,低下、減少、衰退,sharp decline in ~
+931,名詞,抽象：変化・増減・時間,deviation,逸脱、誤差,deviation from ~
+932,名詞,抽象：変化・増減・時間,extent,程度、範囲,to a great extent
+933,名詞,抽象：変化・増減・時間,fluctuation,変動、上下,price fluctuation
+934,名詞,抽象：変化・増減・時間,fraction,ごく一部、分数,a fraction of the cost
+935,名詞,抽象：変化・増減・時間,frequency,頻度、周波数,frequency of ~
+936,名詞,抽象：変化・増減・時間,interval,間隔、休憩時間,at regular intervals
+937,名詞,抽象：変化・増減・時間,magnitude,規模、重大さ,magnitude of ~
+938,名詞,抽象：変化・増減・時間,milestone,節目、重要出来事,reach a milestone
+939,名詞,抽象：変化・増減・時間,momentum,勢い、はずみ,※不可算／gain momentum
+940,名詞,抽象：変化・増減・時間,onset,開始、発生,at the onset of ~
+941,名詞,抽象：変化・増減・時間,pace,速度、歩調,keep pace with ~
+942,名詞,抽象：変化・増減・時間,phase,段階、局面,final phase
+943,名詞,抽象：変化・増減・時間,postponement,延期,result in postponement
+944,名詞,抽象：変化・増減・時間,proportion,割合、比率,a large proportion of
+945,名詞,抽象：変化・増減・時間,reduction,削減、減少,cost reduction
+946,名詞,抽象：変化・増減・時間,scope,範囲、余地,scope of the project
+947,名詞,抽象：変化・増減・時間,slump,不振、急落,sales slump
+948,名詞,抽象：変化・増減・時間,surge,急増、殺到,a surge in demand
+949,名詞,抽象：変化・増減・時間,threshold,基準値、境目,minimum threshold
+950,名詞,抽象：変化・増減・時間,timeline,日程表、予定表,project timeline
+951,名詞,抽象：評価・態度・判断,assumption,想定、仮定,based on the assumption
+952,名詞,抽象：評価・態度・判断,assurance,保証、確約,quality assurance
+953,名詞,抽象：評価・態度・判断,commitment,献身、約束、関与,commitment to ~
+954,名詞,抽象：評価・態度・判断,compromise,妥協、歩み寄り,reach a compromise
+955,名詞,抽象：評価・態度・判断,confusion,混乱、混同,※不可算／avoid confusion
+956,名詞,抽象：評価・態度・判断,consistency,一貫性,※不可算
+957,名詞,抽象：評価・態度・判断,constraint,制約、制限,budget constraints
+958,名詞,抽象：評価・態度・判断,controversy,論争、議論,spark controversy
+959,名詞,抽象：評価・態度・判断,cooperation,協力,※不可算／in cooperation with
+960,名詞,抽象：評価・態度・判断,correlation,相関関係,correlation between A and B
+961,名詞,抽象：評価・態度・判断,courtesy,礼儀、好意、無料,courtesy shuttle
+962,名詞,抽象：評価・態度・判断,dedication,献身、専念,※不可算
+963,名詞,抽象：評価・態度・判断,determination,決意、決定,strong determination
+964,名詞,抽象：評価・態度・判断,drawback,欠点、不利な点,major drawback
+965,名詞,抽象：評価・態度・判断,effectiveness,有効性、効果,※不可算
+966,名詞,抽象：評価・態度・判断,feasibility,実現可能性,※不可算／feasibility study
+967,名詞,抽象：評価・態度・判断,flexibility,柔軟性,※不可算
+968,名詞,抽象：評価・態度・判断,leadership,指導力、経営陣,※不可算
+969,名詞,抽象：評価・態度・判断,obstacle,障害、妨げ,overcome an obstacle
+970,名詞,抽象：評価・態度・判断,objection,反対、異議,raise an objection to
+971,名詞,抽象：評価・態度・判断,perspective,視点、見方,from a new perspective
+972,名詞,抽象：評価・態度・判断,rationale,根拠、理由,rationale behind ~
+973,名詞,抽象：評価・態度・判断,reliability,信頼性,※不可算
+974,名詞,抽象：評価・態度・判断,resolution,解決、決議,conflict resolution
+975,名詞,抽象：評価・態度・判断,setback,挫折、遅れ、後退,temporary setback
+976,名詞,高得点帯・硬質抽象名詞,ambiguity,曖昧さ,eliminate ambiguity
+977,名詞,高得点帯・硬質抽象名詞,caution,注意、慎重さ,※不可算／with caution
+978,名詞,高得点帯・硬質抽象名詞,clarity,明瞭さ、分かりやすさ,※不可算／for clarity
+979,名詞,高得点帯・硬質抽象名詞,contingency,不測の事態、予備費,contingency plan
+980,名詞,高得点帯・硬質抽象名詞,discretion,裁量、慎重さ,※不可算／at one's discretion
+981,名詞,高得点帯・硬質抽象名詞,disparity,格差、不均衡,wage disparity
+982,名詞,高得点帯・硬質抽象名詞,distinction,区別、卓越、功績,make a distinction
+983,名詞,高得点帯・硬質抽象名詞,endeavor,努力、試み,business endeavor
+984,名詞,高得点帯・硬質抽象名詞,hesitation,ためらい,without hesitation
+985,名詞,高得点帯・硬質抽象名詞,integrity,誠実さ、完全性,※不可算
+986,名詞,高得点帯・硬質抽象名詞,intervention,介入、対策,timely intervention
+987,名詞,高得点帯・硬質抽象名詞,justification,正当な理由、弁明,justification for ~
+988,名詞,高得点帯・硬質抽象名詞,likelihood,可能性、見込み,likelihood of ~
+989,名詞,高得点帯・硬質抽象名詞,oversight,見落とし、監督,※二義性の超頻出語
+990,名詞,高得点帯・硬質抽象名詞,proximity,近接、近さ,※不可算／in proximity to
+991,名詞,高得点帯・硬質抽象名詞,readiness,準備完了、意欲,operational readiness
+992,名詞,高得点帯・硬質抽象名詞,reluctance,ためらい、不承不承,reluctance to change
+993,名詞,高得点帯・硬質抽象名詞,scrutiny,精査、厳密な調査,※不可算／under scrutiny
+994,名詞,高得点帯・硬質抽象名詞,stipulation,条件、規定,contract stipulation
+995,名詞,高得点帯・硬質抽象名詞,supervision,監督、管理,※不可算／under supervision
+996,名詞,高得点帯・硬質抽象名詞,teamwork,チームワーク,※不可算
+997,名詞,高得点帯・硬質抽象名詞,transparency,透明性,※不可算
+998,名詞,高得点帯・硬質抽象名詞,undertaking,事業、企て、約束,major undertaking
+999,名詞,高得点帯・硬質抽象名詞,validity,有効性、妥当性,※不可算／confirm validity
+1000,名詞,高得点帯・硬質抽象名詞,viability,存続可能性、採算性,※不可算／financial viability
