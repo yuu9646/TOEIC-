@@ -1278,6 +1278,8 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     let saveTimer = null;
     let isRemoteUpdating = false;
     let cloudSyncEnabled = true;
+    let hasInitialCloudSnapshot = false;
+    const sentTimestamps = new Set();
     let hasShownResumeBanner = false;
     let pendingResumeData = null;
 
@@ -1366,6 +1368,21 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         .slice(0, 24);
       const hash = hashStringHex(key);
       return slug ? `gh_${posCode}_${slug}_${hash}` : `gh_${posCode}_${hash}`;
+    }
+
+    function transferWordProgress(fromId, toId) {
+      if (!fromId || !toId || fromId === toId) return;
+      const curStatus = store.statuses[toId];
+      const oldStatus = store.statuses[fromId];
+      if ((!curStatus || curStatus === 'unlearned') && oldStatus && oldStatus !== 'unlearned') {
+        store.statuses[toId] = oldStatus;
+      }
+      if (store.counts[fromId]) {
+        store.counts[toId] = Math.max(store.counts[toId] || 0, store.counts[fromId]);
+      }
+      if (!store.favorites[toId] && store.favorites[fromId]) {
+        store.favorites[toId] = true;
+      }
     }
 
     function buildVocabulary() {
@@ -1485,19 +1502,9 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
           customRemoved++;
           removedWords.push(`${cleanWord}(${cleanPos})`);
           const keptId = keptKeyToId.get(key);
-          // Delete orphaned duplicate ID while preserving learning progress if kept word is unstudied
+          // Delete orphaned duplicate ID while preserving learning progress
           if (cw.id && String(cw.id).startsWith('c_') && !keptIds.has(cw.id)) {
-            if (keptId) {
-              if (!store.statuses[keptId] && store.statuses[cw.id]) {
-                store.statuses[keptId] = store.statuses[cw.id];
-              }
-              if (!store.counts[keptId] && store.counts[cw.id]) {
-                store.counts[keptId] = store.counts[cw.id];
-              }
-              if (!store.favorites[keptId] && store.favorites[cw.id]) {
-                store.favorites[keptId] = true;
-              }
-            }
+            transferWordProgress(cw.id, keptId);
             delete store.statuses[cw.id];
             delete store.counts[cw.id];
             delete store.favorites[cw.id];
@@ -1573,6 +1580,13 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       }
     }
 
+    function recordStudyActivity() {
+      updateStreakIfNeeded();
+      store.stats.todayCount = (store.stats.todayCount || 0) + 1;
+      store.stats.totalAnswered = (store.stats.totalAnswered || 0) + 1;
+      store.stats.lastStudyDate = getTodayStr();
+    }
+
     function scheduleCloudSave() {
       if (isRemoteUpdating) return;
       store.resume.updatedAt = Date.now();
@@ -1581,12 +1595,26 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         setSyncBadge('local', 'ローカル保存');
         return;
       }
+      // Guard: Wait for initial snapshot before overwriting cloud document
+      if (!hasInitialCloudSnapshot) {
+        setSyncBadge('syncing', '接続待機中...');
+        return;
+      }
       setSyncBadge('syncing', '同期中...');
       clearTimeout(saveTimer);
       saveTimer = setTimeout(async () => {
-        if (!cloudSyncEnabled || !currentUser || !db) return;
+        if (!cloudSyncEnabled || !currentUser || !db || !hasInitialCloudSnapshot) return;
         try {
+          const writeTs = Date.now();
+          store.resume.updatedAt = writeTs;
+          sentTimestamps.add(writeTs);
+          if (sentTimestamps.size > 30) {
+            const oldest = sentTimestamps.values().next().value;
+            sentTimestamps.delete(oldest);
+          }
+          saveToLocalStorage();
           const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'toeic_sync', 'profile');
+          // Full document write (no deep merge) so deleted favorites, removed duplicate IDs, and resets persist
           await setDoc(ref, {
             statuses: store.statuses,
             counts: store.counts,
@@ -1595,8 +1623,8 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
             resume: store.resume,
             customWords: store.customWords,
             settings: store.settings,
-            updatedAt: Date.now(),
-          }, { merge: true });
+            updatedAt: writeTs,
+          });
           setSyncBadge('synced', '同期済み');
         } catch (err) {
           if (err && err.code === 'permission-denied') {
@@ -1619,8 +1647,18 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       unsubscribeSnapshot = onSnapshot(
         ref,
         (snap) => {
+          // Ignore local optimistic write echoes to prevent jumping back to card #1
+          if (snap.metadata && snap.metadata.hasPendingWrites) {
+            return;
+          }
           if (snap.exists()) {
             const data = snap.data();
+            const isSelfEcho = data.updatedAt && sentTimestamps.has(data.updatedAt);
+            hasInitialCloudSnapshot = true;
+            if (isSelfEcho) {
+              setSyncBadge('synced', '同期済み');
+              return;
+            }
             isRemoteUpdating = true;
             store.statuses = data.statuses || {};
             store.counts = data.counts || {};
@@ -1628,27 +1666,31 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
             store.stats = { ...store.stats, ...(data.stats || {}) };
             store.customWords = Array.isArray(data.customWords) ? data.customWords : [];
             store.settings = { ...store.settings, ...(data.settings || {}) };
-            if (data.resume) {
-              store.resume = { ...store.resume, ...data.resume };
-              if (!hasShownResumeBanner && data.resume.updatedAt > 0) {
-                pendingResumeData = data.resume;
-                showResumeBanner(data.resume);
-                hasShownResumeBanner = true;
-              }
+            const incomingResume = data.resume ? { ...store.resume, ...data.resume } : null;
+            if (incomingResume) {
+              store.resume = incomingResume;
             }
             updateStreakIfNeeded();
             saveToLocalStorage();
             buildVocabulary();
+            // Show resume banner AFTER buildVocabulary so custom words resolve their names
+            if (incomingResume && !hasShownResumeBanner && incomingResume.updatedAt > 0) {
+              pendingResumeData = incomingResume;
+              showResumeBanner(incomingResume);
+              hasShownResumeBanner = true;
+            }
             applySettingsToUI();
+            populatePosFilter();
             populateCategoryFilter();
             updateHeaderStats();
-            applyFilters(false);
+            applyFiltersPreserveState(true);
             isRemoteUpdating = false;
             if (lastDedupInfo.customRemoved > 0) {
               scheduleCloudSave();
               showToast(`重複していた追加単語${lastDedupInfo.customRemoved}語を自動で削除しました`);
             }
           } else {
+            hasInitialCloudSnapshot = true;
             // Initialize cloud doc with current state
             scheduleCloudSave();
           }
@@ -1711,6 +1753,9 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
           if (!user) {
             currentUser = null;
             lastAuthUid = null;
+            hasInitialCloudSnapshot = false;
+            sentTimestamps.clear();
+            clearTimeout(saveTimer);
             updateAccountUI(null);
             if (!isLoggingOut) {
               ensureAnonymousSignIn();
@@ -1722,6 +1767,9 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
           currentUser = user;
           updateAccountUI(user);
           if (uidChanged) {
+            hasInitialCloudSnapshot = false;
+            sentTimestamps.clear();
+            clearTimeout(saveTimer);
             hasShownResumeBanner = false;
             pendingResumeData = null;
             document.getElementById('resume-banner').classList.add('hidden');
@@ -1781,6 +1829,10 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         showToast('Googleアカウントでログインしました！', 'success');
         closeModals();
       } catch (err) {
+        if (err && err.code === 'auth/popup-closed-by-user') {
+          showToast('ログインをキャンセルしました');
+          return;
+        }
         console.error('Google Sign-In error:', err);
         showToast('Googleログインを完了できませんでした（ポップアップ許可を確認してください）', 'error');
       }
@@ -1790,10 +1842,13 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       if (!auth) return;
       try {
         isLoggingOut = true;
+        clearTimeout(saveTimer);
         if (unsubscribeSnapshot) {
           unsubscribeSnapshot();
           unsubscribeSnapshot = null;
         }
+        hasInitialCloudSnapshot = false;
+        sentTimestamps.clear();
         await signOut(auth);
         hasShownResumeBanner = false;
         pendingResumeData = null;
@@ -1835,6 +1890,47 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       }
     }
 
+    function parseCsvRecords(text) {
+      // RFC 4180 compliant parser (handles quoted commas, escaped quotes, and multiline cells)
+      const src = String(text || '').replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (src[i + 1] === '"') {
+              field += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(field.trim());
+          field = '';
+        } else if (ch === '\r' || ch === '\n') {
+          if (ch === '\r' && src[i + 1] === '\n') i++;
+          row.push(field.trim());
+          if (row.some((c) => c !== '')) rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += ch;
+        }
+      }
+      row.push(field.trim());
+      if (row.some((c) => c !== '')) rows.push(row);
+      return rows;
+    }
+
     function extractPosFromWord(rawWord) {
       let text = String(rawWord || '').trim();
       let detectedPos = null;
@@ -1854,8 +1950,8 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         else if (map.pos === -1 && ['品詞', 'pos', 'partofspeech'].includes(h)) map.pos = i;
         else if (map.cat === -1 && ['カテゴリ', 'カテゴリー', 'category', 'cat', 'genre', '分野'].includes(h)) map.cat = i;
         else if (map.word === -1 && ['英単語', '単語', 'word', 'front', 'term', 'english'].includes(h)) map.word = i;
-        else if (map.exEn === -1 && ['英語例文', '例文', '例文(英)', '例文（英）', 'exen', 'example', 'exampleen'].includes(h)) map.exEn = i;
-        else if (map.exJa === -1 && ['例文訳', '日本語例文', '例文(日)', '例文（日）', 'exja', 'exampleja'].includes(h)) map.exJa = i;
+        else if (map.exEn === -1 && ['英語例文', '例文', '例文(英)', '例文（英）', '例文(英語)', '例文（英語）', 'exen', 'example', 'exampleen'].includes(h)) map.exEn = i;
+        else if (map.exJa === -1 && ['例文訳', '日本語例文', '例文(日)', '例文（日）', '例文(日本語)', '例文（日本語）', 'exja', 'exampleja'].includes(h)) map.exJa = i;
         else if (['日本語訳', '日本語', '意味', '訳', 'ja', 'japanese', 'meaning', 'back', 'translation'].includes(h)) {
           if (map.ja === -1) map.ja = i;
           else if (map.exEn !== -1 && map.exJa === -1 && i > map.exEn) map.exJa = i;
@@ -1869,17 +1965,17 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     }
 
     function parseCsvRowsToWords(text, defaultCategory, idFactory, extraMeta = {}) {
-      const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
-      if (lines.length === 0) return [];
+      const rows = parseCsvRecords(text);
+      if (rows.length === 0) return [];
 
-      const firstCols = parseCsvLine(lines[0]);
+      const firstCols = rows[0];
       const headerMap = detectCsvHeaderMap(firstCols);
-      const skipFirstRow = Boolean(headerMap) || ['No.', 'Front', '単語', '英単語', '品詞'].includes(firstCols[0]);
+      const firstCellLower = String(firstCols[0] || '').trim().toLowerCase();
+      const skipFirstRow = Boolean(headerMap) || ['no.', 'front', '単語', '英単語', '品詞'].includes(firstCellLower);
 
       const results = [];
-      lines.forEach((line, idx) => {
+      rows.forEach((cols, idx) => {
         if (idx === 0 && skipFirstRow) return;
-        const cols = parseCsvLine(line);
         let pos = '名詞', category = defaultCategory, word = '', ja = '', point = '', level = '', exEn = '', exJa = '';
 
         if (headerMap) {
@@ -1896,9 +1992,10 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
           exEn = headerMap.exEn >= 0 ? (cols[headerMap.exEn] || '').trim() : '';
           exJa = headerMap.exJa >= 0 ? (cols[headerMap.exJa] || '').trim() : '';
         } else if (cols.length >= 6) {
-          pos = normalizePos(cols[1] || '名詞');
+          const parsedWord = extractPosFromWord(cols[3] || '');
+          word = parsedWord.word;
+          pos = (cols[1] || '').trim() ? normalizePos(cols[1]) : (parsedWord.detectedPos || '名詞');
           category = (cols[2] || '').trim() || defaultCategory;
-          word = (cols[3] || '').trim();
           ja = (cols[4] || '').replace(/<[^>]+>/g, ' ').trim();
           point = (cols[5] || '').trim();
           level = (cols[6] || '').trim();
@@ -2112,9 +2209,10 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
               saveGithubCsvCache(repoLabel, fallbackFiles);
               githubCsvStatus = { state: 'synced', repoLabel, files: fallbackFiles, fetchedAt: Date.now(), errorMsg: '' };
               buildVocabulary();
+              populatePosFilter();
               populateCategoryFilter();
               updateHeaderStats();
-              applyFilters(false);
+              applyFiltersPreserveState(true);
               updateGithubCsvUI();
               return;
             }
@@ -2197,26 +2295,11 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         };
 
         if (sigChanged || forceRefresh) {
-          const currentFcId = fcState.deck[fcState.index] ? fcState.deck[fcState.index].id : null;
-          const currentTypingId = typingState.deck[typingState.index] ? typingState.deck[typingState.index].id : null;
           buildVocabulary();
+          populatePosFilter();
           populateCategoryFilter();
           updateHeaderStats();
-          applyFilters(false);
-          if (currentFcId && !forceRefresh) {
-            const restoredFcIdx = fcState.deck.findIndex((w) => w.id === currentFcId);
-            if (restoredFcIdx >= 0) {
-              fcState.index = restoredFcIdx;
-              renderFlashcard();
-            }
-          }
-          if (currentTypingId && !forceRefresh) {
-            const restoredTypingIdx = typingState.deck.findIndex((w) => w.id === currentTypingId);
-            if (restoredTypingIdx >= 0) {
-              typingState.index = restoredTypingIdx;
-              renderTyping();
-            }
-          }
+          applyFiltersPreserveState(true);
           if (lastDedupInfo.customRemoved > 0) {
             scheduleCloudSave();
           }
@@ -2265,6 +2348,14 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // =========================================================================
     // 5. RESUME BANNER ("前回の続きから再開")
     // =========================================================================
+    function setSelectValueSafe(id, value, fallback = 'all') {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const target = value || fallback;
+      const exists = Array.from(el.options).some((opt) => opt.value === target);
+      el.value = exists ? target : fallback;
+    }
+
     function showResumeBanner(resume) {
       const tabNames = { flashcard: 'フラッシュカード', quiz: '4択クイズ', typing: 'タイピング', list: '一覧＆赤シート' };
       const wordObj = allWords.find((w) => w.id === resume.fcWordId);
@@ -2277,11 +2368,13 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     function applyResumeState() {
       if (!pendingResumeData) return;
       const r = pendingResumeData;
+      populatePosFilter();
+      populateCategoryFilter();
       if (r.filters) {
-        document.getElementById('filter-pos').value = r.filters.pos || 'all';
-        document.getElementById('filter-level').value = r.filters.level || 'all';
-        document.getElementById('filter-category').value = r.filters.category || 'all';
-        document.getElementById('filter-status').value = r.filters.status || 'all';
+        setSelectValueSafe('filter-pos', r.filters.pos, 'all');
+        setSelectValueSafe('filter-level', r.filters.level, 'all');
+        setSelectValueSafe('filter-category', r.filters.category, 'all');
+        setSelectValueSafe('filter-status', r.filters.status, 'all');
       }
       fcState.shuffle = !!r.fcShuffle;
       fcState.direction = r.fcDir || 'en2ja';
@@ -2369,9 +2462,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       store.statuses[id] = status;
       if (incrementStats) {
         store.counts[id] = (store.counts[id] || 0) + 1;
-        store.stats.todayCount = (store.stats.todayCount || 0) + 1;
-        store.stats.totalAnswered = (store.stats.totalAnswered || 0) + 1;
-        store.stats.lastStudyDate = getTodayStr();
+        recordStudyActivity();
       }
       updateHeaderStats();
       scheduleCloudSave();
@@ -2450,6 +2541,25 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       }
     }
 
+    function populatePosFilter() {
+      const sel = document.getElementById('filter-pos');
+      if (!sel) return;
+      const prevVal = sel.value || 'all';
+      const posList = ['名詞', '動詞'];
+      const seen = new Set(posList);
+      allWords.forEach((w) => {
+        const p = String(w.pos || '').trim();
+        if (p && !seen.has(p)) {
+          seen.add(p);
+          posList.push(p);
+        }
+      });
+      sel.innerHTML =
+        '<option value="all">すべて</option>' +
+        posList.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      sel.value = seen.has(prevVal) ? prevVal : 'all';
+    }
+
     function populateCategoryFilter() {
       const sel = document.getElementById('filter-category');
       if (!sel) return;
@@ -2469,7 +2579,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       sel.value = seen.has(prevVal) ? prevVal : 'all';
     }
 
-    function applyFilters(saveResume = false) {
+    function computeFilteredWords() {
       const pos = document.getElementById('filter-pos').value;
       const level = document.getElementById('filter-level').value;
       const category = document.getElementById('filter-category').value;
@@ -2490,7 +2600,10 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
 
       document.getElementById('filter-count-badge').textContent = `${filteredWords.length}語`;
       document.getElementById('quiz-avail-count').textContent = filteredWords.length;
+    }
 
+    function applyFilters(saveResume = false) {
+      computeFilteredWords();
       initFlashcardDeck();
       initTypingDeck();
       renderWordList();
@@ -2498,6 +2611,68 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       if (saveResume) {
         recordResumeState();
       }
+    }
+
+    function applyFiltersPreserveState(keepOrder = true) {
+      const prevFcId = fcState.deck[fcState.index] ? fcState.deck[fcState.index].id : null;
+      const prevFcFlipped = fcState.flipped;
+      const prevFcOrder = fcState.deck.map((w) => w.id);
+
+      const prevTypingId = typingState.deck[typingState.index] ? typingState.deck[typingState.index].id : null;
+      const prevTypingOrder = typingState.deck.map((w) => w.id);
+
+      computeFilteredWords();
+      const filteredMap = new Map(filteredWords.map((w) => [w.id, w]));
+
+      if (keepOrder && prevFcOrder.length > 0) {
+        const kept = [];
+        const used = new Set();
+        prevFcOrder.forEach((id) => {
+          if (filteredMap.has(id)) {
+            kept.push(filteredMap.get(id));
+            used.add(id);
+          }
+        });
+        filteredWords.forEach((w) => {
+          if (!used.has(w.id)) kept.push(w);
+        });
+        fcState.deck = kept;
+        const nextIdx = prevFcId ? kept.findIndex((w) => w.id === prevFcId) : 0;
+        fcState.index = nextIdx >= 0 ? nextIdx : 0;
+        fcState.flipped = nextIdx >= 0 ? prevFcFlipped : false;
+        renderFlashcard();
+      } else {
+        initFlashcardDeck();
+      }
+
+      if (keepOrder && prevTypingOrder.length > 0) {
+        const keptT = [];
+        const usedT = new Set();
+        prevTypingOrder.forEach((id) => {
+          if (filteredMap.has(id)) {
+            keptT.push(filteredMap.get(id));
+            usedT.add(id);
+          }
+        });
+        filteredWords.forEach((w) => {
+          if (!usedT.has(w.id)) keptT.push(w);
+        });
+        typingState.deck = keptT;
+        const nextTIdx = prevTypingId ? keptT.findIndex((w) => w.id === prevTypingId) : 0;
+        typingState.index = nextTIdx >= 0 ? nextTIdx : 0;
+        if (nextTIdx >= 0 && keptT.length > 0) {
+          document.getElementById('typing-empty').classList.add('hidden');
+          document.getElementById('typing-card').classList.remove('hidden');
+          document.getElementById('typing-counter').textContent = `${typingState.index + 1} / ${typingState.deck.length}`;
+          document.getElementById('typing-badges').innerHTML = renderBadgesHtml(keptT[typingState.index]);
+        } else {
+          renderTyping();
+        }
+      } else {
+        initTypingDeck();
+      }
+
+      renderWordList();
     }
 
     function resetFilters() {
@@ -2624,16 +2799,22 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // 9. MODE 2: 4-CHOICE QUIZ
     // =========================================================================
     function startQuiz(customPool = null) {
-      const pool = customPool || [...filteredWords];
-      if (pool.length < 4) {
-        showToast('クイズには4語以上が必要です', 'error');
+      const pool = customPool ? [...customPool] : [...filteredWords];
+      if (pool.length === 0) {
+        showToast('出題できる単語がありません', 'error');
+        return;
+      }
+      if (allWords.length < 4) {
+        showToast('4択クイズには全体で4語以上が必要です', 'error');
         return;
       }
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      const limit = quizState.count === 'all' ? pool.length : Math.min(Number(quizState.count), pool.length);
+      const limit = (customPool || quizState.count === 'all')
+        ? pool.length
+        : Math.min(Number(quizState.count), pool.length);
       quizState.questions = pool.slice(0, limit);
       quizState.index = 0;
       quizState.score = 0;
@@ -2661,12 +2842,25 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       const samePos = allWords.filter((w) => w.id !== q.id && w.pos === q.pos);
       const source = samePos.length >= 3 ? samePos : allWords.filter((w) => w.id !== q.id);
       const distractors = [];
+      const getDisplay = (w) => String(quizState.dir === 'en2ja' ? w.ja : w.word).trim().toLowerCase();
       const used = new Set([q.id]);
-      while (distractors.length < 3 && used.size < source.length + 1) {
+      const usedText = new Set([getDisplay(q)]);
+
+      for (let tries = 0; distractors.length < 3 && tries < source.length * 4; tries++) {
         const cand = source[Math.floor(Math.random() * source.length)];
-        if (!used.has(cand.id)) {
+        if (!used.has(cand.id) && !usedText.has(getDisplay(cand))) {
           used.add(cand.id);
+          usedText.add(getDisplay(cand));
           distractors.push(cand);
+        }
+      }
+      if (distractors.length < 3) {
+        for (const cand of source) {
+          if (distractors.length >= 3) break;
+          if (!used.has(cand.id)) {
+            used.add(cand.id);
+            distractors.push(cand);
+          }
         }
       }
 
@@ -2702,21 +2896,19 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
 
       const fb = document.getElementById('quiz-feedback');
       const fbTitle = document.getElementById('quiz-fb-title');
-      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-950/30', 'dark:border-emerald-800', 'bg-rose-50', 'border-rose-200', 'dark:bg-rose-950/30', 'dark:border-rose-800');
 
       if (isCorrect) {
         quizState.score++;
-        fb.classList.add('bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-950/30', 'dark:border-emerald-800');
+        fb.className = 'mt-5 p-4 rounded-2xl border bg-emerald-50 border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800';
         fbTitle.textContent = `⭕ 正解！ (${q.word} = ${q.ja})`;
         fbTitle.className = 'font-extrabold text-base text-emerald-700 dark:text-emerald-300';
         store.counts[q.id] = (store.counts[q.id] || 0) + 1;
-        store.stats.todayCount = (store.stats.todayCount || 0) + 1;
-        store.stats.totalAnswered = (store.stats.totalAnswered || 0) + 1;
+        recordStudyActivity();
         updateHeaderStats();
         scheduleCloudSave();
       } else {
         quizState.wrongIds.push(q.id);
-        fb.classList.add('bg-rose-50', 'border-rose-200', 'dark:bg-rose-950/30', 'dark:border-rose-800');
+        fb.className = 'mt-5 p-4 rounded-2xl border bg-rose-50 border-rose-200 dark:bg-rose-950/30 dark:border-rose-800';
         fbTitle.textContent = `❌ 不正解… 正解は「${q.word}：${q.ja}」`;
         fbTitle.className = 'font-extrabold text-base text-rose-700 dark:text-rose-300';
         if (document.getElementById('quiz-auto-weak').checked) {
@@ -2780,7 +2972,9 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     function maskTargetWord(text, word) {
       if (!text || !word) return text || '';
       const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return text.replace(new RegExp(`\\b${escaped}[a-z]*\\b`, 'gi'), '____');
+      const useBoundary = /^[a-z0-9]/i.test(word) && /[a-z0-9]$/i.test(word);
+      const pattern = useBoundary ? `\\b${escaped}[a-z]*\\b` : escaped;
+      return text.replace(new RegExp(pattern, 'gi'), '____');
     }
 
     function renderTyping() {
@@ -2808,7 +3002,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       const input = document.getElementById('typing-input');
       input.value = '';
       input.className = 'flex-1 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-lg font-bold focus:outline-none focus:border-indigo-500 transition';
-      document.getElementById('typing-feedback').classList.add('hidden');
+      document.getElementById('typing-feedback').className = 'hidden p-3.5 rounded-xl text-sm font-bold mb-4';
       if (currentTab === 'typing') input.focus();
     }
 
@@ -2826,20 +3020,18 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       typingState.answered = true;
 
       const fb = document.getElementById('typing-feedback');
-      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'dark:bg-emerald-950/50', 'dark:text-emerald-300', 'bg-rose-50', 'text-rose-700', 'dark:bg-rose-950/50', 'dark:text-rose-300');
 
       if (val === item.word.toLowerCase()) {
-        fb.classList.add('bg-emerald-50', 'text-emerald-700', 'dark:bg-emerald-950/50', 'dark:text-emerald-300');
+        fb.className = 'p-3.5 rounded-xl text-sm font-bold mb-4 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300';
         fb.textContent = `⭕ 正解！ ${item.word} （Enterで次へ）`;
         input.classList.add('border-emerald-500');
         store.counts[item.id] = (store.counts[item.id] || 0) + 1;
-        store.stats.todayCount = (store.stats.todayCount || 0) + 1;
-        store.stats.totalAnswered = (store.stats.totalAnswered || 0) + 1;
+        recordStudyActivity();
         updateHeaderStats();
         scheduleCloudSave();
         speakText(item.word);
       } else {
-        fb.classList.add('bg-rose-50', 'text-rose-700', 'dark:bg-rose-950/50', 'dark:text-rose-300');
+        fb.className = 'p-3.5 rounded-xl text-sm font-bold mb-4 bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300';
         fb.textContent = `❌ 不正解… 正解は「${item.word}」 （Enterで次へ）`;
         input.classList.add('border-rose-500');
       }
@@ -2907,33 +3099,25 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     }
 
     // =========================================================================
-    // 12. CSV & JSON BACKUP HELPERS
+    // 12. JSON BACKUP & MODAL HELPERS
     // =========================================================================
-    function parseCsvLine(line) {
-      const res = [];
-      let cur = '', inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
-          else inQuotes = !inQuotes;
-        } else if (ch === ',' && !inQuotes) {
-          res.push(cur.trim()); cur = '';
-        } else cur += ch;
-      }
-      res.push(cur.trim());
-      return res;
-    }
-
     function exportJsonBackup() {
       const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `toeic400_backup_${getTodayStr()}.json`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('JSONバックアップを書き出しました', 'success');
+    }
+
+    function hasAnyModalOpen() {
+      return ['modal-settings', 'modal-add', 'modal-csv', 'modal-reset'].some(
+        (id) => !document.getElementById(id).classList.contains('hidden')
+      );
     }
 
     function closeModals() {
@@ -2946,7 +3130,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       document.documentElement.classList.toggle('dark', !!store.settings.darkMode);
       document.getElementById('icon-dark-mode').textContent = store.settings.darkMode ? '☀️' : '🌙';
       document.getElementById('fc-accent-select').value = store.settings.accent || 'en-US';
-      document.getElementById('settings-speed-select').value = String(store.settings.speechRate || 1.0);
+      setSelectValueSafe('settings-speed-select', String(store.settings.speechRate || 1.0), '1.0');
       document.getElementById('fc-autospeak-btn').textContent = `🔊 自動再生: ${store.settings.autoSpeak ? 'ON' : 'OFF'}`;
     }
 
@@ -2966,7 +3150,9 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       });
       document.querySelectorAll('.mode-panel').forEach((p) => p.classList.add('hidden'));
       document.getElementById(`panel-${tab}`).classList.remove('hidden');
-      if (tab === 'typing') document.getElementById('typing-input').focus();
+      if (tab === 'typing' && !document.getElementById('typing-card').classList.contains('hidden')) {
+        document.getElementById('typing-input').focus();
+      }
       if (saveResume) recordResumeState();
     }
 
@@ -3000,6 +3186,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         }
       }
       applySettingsToUI();
+      populatePosFilter();
       populateCategoryFilter();
       updateHeaderStats();
       applyFilters(false);
@@ -3090,7 +3277,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         initFlashcardDeck();
         recordResumeState();
       });
-      document.getElementById('fc-autospeak-btn').addEventListener('click', (e) => {
+      document.getElementById('fc-autospeak-btn').addEventListener('click', () => {
         store.settings.autoSpeak = !store.settings.autoSpeak;
         applySettingsToUI();
         scheduleCloudSave();
@@ -3100,8 +3287,13 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         scheduleCloudSave();
       });
 
-      // Keyboard Shortcuts (Flashcard)
+      // Keyboard Shortcuts (Modal Escape & Flashcard)
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && hasAnyModalOpen()) {
+          closeModals();
+          return;
+        }
+        if (hasAnyModalOpen()) return;
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
         if (currentTab !== 'flashcard') return;
         if (e.code === 'Space' || e.code === 'Enter') {
@@ -3176,13 +3368,14 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       // Typing Events
       document.getElementById('btn-typing-submit').addEventListener('click', checkTyping);
       document.getElementById('typing-input').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') checkTyping();
+        if (e.key === 'Enter' && !e.isComposing) checkTyping();
       });
       document.getElementById('btn-typing-hint').addEventListener('click', () => {
         const item = typingState.deck[typingState.index];
         if (!item) return;
         const box = document.getElementById('typing-hint-box');
-        box.textContent = `${item.word[0]}${'_'.repeat(item.word.length - 1)} (${item.word.length}文字)`;
+        const maskedHint = item.word[0] + item.word.slice(1).replace(/[^\s-]/g, '_');
+        box.textContent = `${maskedHint} (${item.word.length}文字)`;
         box.classList.remove('hidden');
       });
       document.getElementById('btn-typing-speak').addEventListener('click', () => {
@@ -3193,8 +3386,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         if (!item) return;
         document.getElementById('typing-input').value = item.word;
         const fb = document.getElementById('typing-feedback');
-        fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700');
-        fb.classList.add('bg-amber-50', 'text-amber-800', 'dark:bg-amber-950/50', 'dark:text-amber-300');
+        fb.className = 'p-3.5 rounded-xl text-sm font-bold mb-4 bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300';
         fb.textContent = `答え: ${item.word}`;
         typingState.answered = true;
       });
@@ -3255,6 +3447,12 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
 
       // Modals & Settings
       document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeModals));
+      ['modal-settings', 'modal-add', 'modal-csv', 'modal-reset'].forEach((id) => {
+        const modal = document.getElementById(id);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModals();
+        });
+      });
       document.getElementById('btn-settings-google').addEventListener('click', handleGoogleLogin);
       document.getElementById('btn-settings-logout').addEventListener('click', handleLogout);
       document.getElementById('settings-speed-select').addEventListener('change', (e) => {
@@ -3269,34 +3467,49 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         reader.onload = (ev) => {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (parsed.statuses) store.statuses = { ...store.statuses, ...parsed.statuses };
-            if (parsed.counts) store.counts = { ...store.counts, ...parsed.counts };
-            if (parsed.favorites) store.favorites = { ...store.favorites, ...parsed.favorites };
-            if (parsed.stats) store.stats = { ...store.stats, ...parsed.stats };
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              throw new Error('Invalid JSON structure');
+            }
+            if (parsed.statuses && typeof parsed.statuses === 'object') store.statuses = { ...store.statuses, ...parsed.statuses };
+            if (parsed.counts && typeof parsed.counts === 'object') store.counts = { ...store.counts, ...parsed.counts };
+            if (parsed.favorites && typeof parsed.favorites === 'object') store.favorites = { ...store.favorites, ...parsed.favorites };
+            if (parsed.stats && typeof parsed.stats === 'object') store.stats = { ...store.stats, ...parsed.stats };
             let added = 0;
             let skipped = 0;
-            const seenKeys = new Set(allWords.map((w) => normalizeWordKey(w.pos, w.word)));
+            const keyToId = new Map(allWords.map((w) => [normalizeWordKey(w.pos, w.word), w.id]));
+            const existingIds = new Set(allWords.map((w) => w.id));
             if (Array.isArray(parsed.customWords)) {
-              parsed.customWords.forEach((cw) => {
+              parsed.customWords.forEach((cw, idx) => {
                 if (!cw || !cw.word) return;
                 const pos = normalizePos(cw.pos || '名詞');
                 const word = String(cw.word || '').trim();
                 const key = normalizeWordKey(pos, word);
-                if (seenKeys.has(key)) {
+                if (keyToId.has(key)) {
+                  const keptId = keyToId.get(key);
+                  if (cw.id && cw.id !== keptId) {
+                    transferWordProgress(cw.id, keptId);
+                  }
                   skipped++;
                   return;
                 }
-                if (!store.customWords.some((x) => x.id === cw.id)) {
-                  store.customWords.push({ ...cw, pos, word });
-                  seenKeys.add(key);
-                  added++;
+                const origId = cw.id ? String(cw.id) : '';
+                const safeId = (origId.startsWith('c_') && !existingIds.has(origId))
+                  ? origId
+                  : `c_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+                if (origId && origId !== safeId) {
+                  transferWordProgress(origId, safeId);
                 }
+                store.customWords.push({ ...cw, id: safeId, pos, word });
+                keyToId.set(key, safeId);
+                existingIds.add(safeId);
+                added++;
               });
             }
             buildVocabulary();
+            populatePosFilter();
             populateCategoryFilter();
             updateHeaderStats();
-            applyFilters(false);
+            applyFiltersPreserveState(true);
             scheduleCloudSave();
             closeModals();
             const msg = skipped > 0
@@ -3317,9 +3530,10 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
 
       document.getElementById('btn-dedup-now').addEventListener('click', () => {
         buildVocabulary();
+        populatePosFilter();
         populateCategoryFilter();
         updateHeaderStats();
-        applyFilters(false);
+        applyFiltersPreserveState(true);
         updateGithubCsvUI();
         const { builtInRemoved, githubRemoved, customRemoved, removedWords } = lastDedupInfo;
         const totalRemoved = builtInRemoved + githubRemoved + customRemoved;
@@ -3369,9 +3583,10 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         const id = `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         store.customWords.push({ id, pos, category, word, ja, point, level: '', exEn: '', exJa: '' });
         buildVocabulary();
+        populatePosFilter();
         populateCategoryFilter();
         updateHeaderStats();
-        applyFilters(false);
+        applyFiltersPreserveState(true);
         scheduleCloudSave();
         e.target.reset();
         closeModals();
@@ -3402,13 +3617,18 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
               added++;
             }
           });
+          document.getElementById('csv-file-input').value = '';
+          if (added === 0 && skipped === 0) {
+            showToast('有効な単語行が見つかりませんでした（CSV形式を確認してください）', 'error');
+            return;
+          }
           buildVocabulary();
+          populatePosFilter();
           populateCategoryFilter();
           updateHeaderStats();
-          applyFilters(false);
+          applyFiltersPreserveState(true);
           scheduleCloudSave();
           closeModals();
-          document.getElementById('csv-file-input').value = '';
           const msg = skipped > 0
             ? `${added}語をインポートしました（重複${skipped}語を除外）`
             : `${added}語をインポートしました`;
@@ -3423,7 +3643,19 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         store.favorites = {};
         store.stats = { streak: 1, lastStudyDate: getTodayStr(), todayCount: 0, totalAnswered: 0 };
         store.customWords = [];
+        store.resume = {
+          tab: currentTab,
+          filters: { pos: 'all', level: 'all', category: 'all', status: 'all' },
+          fcWordId: 'n_1',
+          fcShuffle: false,
+          fcDir: 'en2ja',
+          updatedAt: Date.now(),
+        };
+        hasShownResumeBanner = true;
+        pendingResumeData = null;
+        document.getElementById('resume-banner').classList.add('hidden');
         buildVocabulary();
+        populatePosFilter();
         populateCategoryFilter();
         updateHeaderStats();
         applyFilters(false);
