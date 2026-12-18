@@ -622,6 +622,17 @@
           </div>
         </div>
 
+        <!-- Duplicate Word Check -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">重複単語チェック（追加分を自動削除）</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">
+            同じ「品詞＋英単語」が重複している場合、元の単語を残して後から追加された方を削除します。
+          </p>
+          <button id="btn-dedup-now" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">
+            🧹 今すぐ重複をチェック・削除
+          </button>
+        </div>
+
         <!-- Danger Zone -->
         <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
           <button id="btn-open-reset-modal" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-xs font-bold border border-rose-200 dark:border-rose-900 transition">
@@ -1283,25 +1294,39 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // =========================================================================
     // 3. BUILD 400 VOCABULARY WITH DISTINCT IDs (n_1..n_200, v_201..v_400)
     // =========================================================================
+    let lastDedupInfo = { builtInRemoved: 0, customRemoved: 0, removedWords: [] };
+
+    function normalizeWordKey(pos, word) {
+      const cleanPos = String(pos || '').trim();
+      const cleanWord = String(word || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      return `${cleanPos}|${cleanWord}`;
+    }
+
     function buildVocabulary() {
       const exMap = {};
       RAW_EXAMPLES.split('\n').forEach((line) => {
         if (!line.trim()) return;
         const [pos, word, level, exEn, exJa] = line.split('|');
-        exMap[`${pos}|${word.toLowerCase()}`] = { level, exEn, exJa };
+        if (!pos || !word) return;
+        exMap[normalizeWordKey(pos, word)] = {
+          level: String(level || '').trim(),
+          exEn: String(exEn || '').trim(),
+          exJa: String(exJa || '').trim(),
+        };
       });
 
       const nouns = RAW_NOUNS.split('\n').filter(Boolean).map((line, i) => {
         const [category, word, ja, point] = line.split('|');
-        const extra = exMap[`名詞|${word.toLowerCase()}`] || {};
+        const cleanWord = String(word || '').trim();
+        const extra = exMap[normalizeWordKey('名詞', cleanWord)] || {};
         return {
           id: `n_${i + 1}`,
           no: i + 1,
           pos: '名詞',
-          category,
-          word,
-          ja,
-          point: point || '',
+          category: String(category || '').trim(),
+          word: cleanWord,
+          ja: String(ja || '').trim(),
+          point: String(point || '').trim(),
           level: extra.level || '',
           exEn: extra.exEn || '',
           exJa: extra.exJa || '',
@@ -1310,22 +1335,68 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
 
       const verbs = RAW_VERBS.split('\n').filter(Boolean).map((line, i) => {
         const [category, word, ja, point] = line.split('|');
-        const extra = exMap[`動詞|${word.toLowerCase()}`] || {};
+        const cleanWord = String(word || '').trim();
+        const extra = exMap[normalizeWordKey('動詞', cleanWord)] || {};
         return {
           id: `v_${201 + i}`,
           no: 201 + i,
           pos: '動詞',
-          category,
-          word,
-          ja,
-          point: point || '',
+          category: String(category || '').trim(),
+          word: cleanWord,
+          ja: String(ja || '').trim(),
+          point: String(point || '').trim(),
           level: extra.level || '',
           exEn: extra.exEn || '',
           exJa: extra.exJa || '',
         };
       });
 
-      allWords = [...nouns, ...verbs, ...(store.customWords || [])];
+      // Keep the earlier (original) word and remove later (added) duplicates
+      const seenKeys = new Set();
+      const keptIds = new Set();
+      const uniqueBuiltIn = [];
+      const removedWords = [];
+      let builtInRemoved = 0;
+
+      [...nouns, ...verbs].forEach((w) => {
+        if (!w.word) return;
+        const key = normalizeWordKey(w.pos, w.word);
+        if (seenKeys.has(key)) {
+          builtInRemoved++;
+          removedWords.push(`${w.word}(${w.pos})`);
+        } else {
+          seenKeys.add(key);
+          keptIds.add(w.id);
+          uniqueBuiltIn.push(w);
+        }
+      });
+
+      const uniqueCustom = [];
+      let customRemoved = 0;
+      (store.customWords || []).forEach((cw) => {
+        if (!cw || !cw.word) return;
+        const cleanPos = String(cw.pos || '名詞').trim();
+        const cleanWord = String(cw.word || '').trim();
+        const key = normalizeWordKey(cleanPos, cleanWord);
+        if (seenKeys.has(key)) {
+          customRemoved++;
+          removedWords.push(`${cleanWord}(${cleanPos})`);
+          // Delete orphaned history only if the duplicate ID isn't kept elsewhere
+          if (cw.id && String(cw.id).startsWith('c_') && !keptIds.has(cw.id)) {
+            delete store.statuses[cw.id];
+            delete store.counts[cw.id];
+            delete store.favorites[cw.id];
+          }
+        } else {
+          seenKeys.add(key);
+          if (cw.id) keptIds.add(cw.id);
+          uniqueCustom.push({ ...cw, pos: cleanPos, word: cleanWord });
+        }
+      });
+
+      store.customWords = uniqueCustom;
+      lastDedupInfo = { builtInRemoved, customRemoved, removedWords };
+      allWords = [...uniqueBuiltIn, ...uniqueCustom];
     }
 
     // =========================================================================
@@ -1455,6 +1526,10 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
             updateHeaderStats();
             applyFilters(false);
             isRemoteUpdating = false;
+            if (lastDedupInfo.customRemoved > 0) {
+              scheduleCloudSave();
+              showToast(`重複していた追加単語${lastDedupInfo.customRemoved}語を自動で削除しました`);
+            }
           } else {
             // Initialize cloud doc with current state
             scheduleCloudSave();
@@ -2236,6 +2311,15 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     document.addEventListener('DOMContentLoaded', () => {
       loadFromLocalStorage();
       buildVocabulary();
+      if (lastDedupInfo.builtInRemoved > 0 || lastDedupInfo.customRemoved > 0) {
+        const totalRemoved = lastDedupInfo.builtInRemoved + lastDedupInfo.customRemoved;
+        const sample = lastDedupInfo.removedWords.slice(0, 3).join('、');
+        const suffix = totalRemoved > 3 ? ' ほか' : '';
+        showToast(`重複していた${totalRemoved}語（${sample}${suffix}）を自動で除外しました`);
+        if (lastDedupInfo.customRemoved > 0) {
+          saveToLocalStorage();
+        }
+      }
       applySettingsToUI();
       populateCategoryFilter();
       updateHeaderStats();
@@ -2510,9 +2594,24 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
             if (parsed.counts) store.counts = { ...store.counts, ...parsed.counts };
             if (parsed.favorites) store.favorites = { ...store.favorites, ...parsed.favorites };
             if (parsed.stats) store.stats = { ...store.stats, ...parsed.stats };
+            let added = 0;
+            let skipped = 0;
+            const seenKeys = new Set(allWords.map((w) => normalizeWordKey(w.pos, w.word)));
             if (Array.isArray(parsed.customWords)) {
               parsed.customWords.forEach((cw) => {
-                if (!store.customWords.some((x) => x.id === cw.id)) store.customWords.push(cw);
+                if (!cw || !cw.word) return;
+                const pos = String(cw.pos || '名詞').trim();
+                const word = String(cw.word || '').trim();
+                const key = normalizeWordKey(pos, word);
+                if (seenKeys.has(key)) {
+                  skipped++;
+                  return;
+                }
+                if (!store.customWords.some((x) => x.id === cw.id)) {
+                  store.customWords.push({ ...cw, pos, word });
+                  seenKeys.add(key);
+                  added++;
+                }
               });
             }
             buildVocabulary();
@@ -2521,13 +2620,32 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
             applyFilters(false);
             scheduleCloudSave();
             closeModals();
-            showToast('JSONバックアップを読み込みました！', 'success');
+            const msg = skipped > 0
+              ? `JSONを読み込みました（新規+${added}語／重複${skipped}語を除外）`
+              : `JSONバックアップを読み込みました！（新規+${added}語）`;
+            showToast(msg, 'success');
           } catch (err) {
             showToast('JSONファイルの形式が正しくありません', 'error');
           }
         };
         reader.readAsText(file, 'UTF-8');
         e.target.value = '';
+      });
+
+      document.getElementById('btn-dedup-now').addEventListener('click', () => {
+        buildVocabulary();
+        populateCategoryFilter();
+        updateHeaderStats();
+        applyFilters(false);
+        const totalRemoved = lastDedupInfo.builtInRemoved + lastDedupInfo.customRemoved;
+        if (totalRemoved > 0) {
+          scheduleCloudSave();
+          const sample = lastDedupInfo.removedWords.slice(0, 5).join('、');
+          const suffix = totalRemoved > 5 ? ' ほか' : '';
+          showToast(`重複${totalRemoved}語を削除しました（${sample}${suffix}）`, 'success');
+        } else {
+          showToast('重複している単語はありません', 'success');
+        }
       });
 
       document.getElementById('btn-open-add-modal').addEventListener('click', () => {
@@ -2549,6 +2667,14 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         const ja = document.getElementById('add-ja').value.trim();
         const point = document.getElementById('add-point').value.trim();
         if (!word || !ja) return;
+        const key = normalizeWordKey(pos, word);
+        if (allWords.some((w) => normalizeWordKey(w.pos, w.word) === key)) {
+          showToast(`「${word}（${pos}）」はすでに登録されているため、追加分を除外しました`, 'error');
+          const wordInput = document.getElementById('add-word');
+          wordInput.focus();
+          wordInput.select();
+          return;
+        }
         const id = `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         store.customWords.push({ id, pos, category, word, ja, point, level: '', exEn: '', exJa: '' });
         buildVocabulary();
@@ -2568,24 +2694,30 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         reader.onload = (ev) => {
           const text = ev.target.result.replace(/^\uFEFF/, '');
           const lines = text.split(/\r?\n/).filter((l) => l.trim());
+          const seenKeys = new Set(allWords.map((w) => normalizeWordKey(w.pos, w.word)));
           let added = 0;
+          let skipped = 0;
           lines.forEach((line, idx) => {
             const cols = parseCsvLine(line);
             if (idx === 0 && ['No.', 'Front', '単語'].includes(cols[0])) return;
             let pos = '名詞', category = 'CSVインポート', word = '', ja = '', point = '';
             if (cols.length >= 6) {
-              pos = cols[1] || '名詞'; category = cols[2] || 'CSVインポート';
-              word = cols[3]; ja = cols[4]; point = cols[5] || '';
+              pos = (cols[1] || '名詞').trim(); category = (cols[2] || 'CSVインポート').trim();
+              word = (cols[3] || '').trim(); ja = (cols[4] || '').trim(); point = (cols[5] || '').trim();
             } else if (cols.length >= 2) {
-              word = cols[0].replace(/\s*\[(名詞|動詞)\]\s*$/, '');
-              if (cols[0].includes('[動詞]')) pos = '動詞';
-              ja = cols[1].replace(/<[^>]+>/g, ' ');
-              point = cols[2] || '';
+              word = (cols[0] || '').replace(/\s*\[(名詞|動詞)\]\s*$/, '').trim();
+              if ((cols[0] || '').includes('[動詞]')) pos = '動詞';
+              ja = (cols[1] || '').replace(/<[^>]+>/g, ' ').trim();
+              point = (cols[2] || '').trim();
             }
             if (word && ja) {
-              const id = `c_${Date.now()}_${idx}`;
-              if (!allWords.some((w) => w.pos === pos && w.word.toLowerCase() === word.toLowerCase())) {
+              const key = normalizeWordKey(pos, word);
+              if (seenKeys.has(key)) {
+                skipped++;
+              } else {
+                const id = `c_${Date.now()}_${idx}`;
                 store.customWords.push({ id, pos, category, word, ja, point, level: '', exEn: '', exJa: '' });
+                seenKeys.add(key);
                 added++;
               }
             }
@@ -2596,7 +2728,11 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
           applyFilters(false);
           scheduleCloudSave();
           closeModals();
-          showToast(`${added}語をインポートしました`, 'success');
+          document.getElementById('csv-file-input').value = '';
+          const msg = skipped > 0
+            ? `${added}語をインポートしました（重複${skipped}語を除外）`
+            : `${added}語をインポートしました`;
+          showToast(msg, 'success');
         };
         reader.readAsText(file, 'UTF-8');
       });
