@@ -215,6 +215,17 @@
           </select>
         </div>
       </div>
+      <div class="grid grid-cols-2 gap-2 mt-2">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">学習セット開始番号</label>
+          <input id="filter-set-start" type="number" min="1" value="1" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">学習セット単語数（0で全件）</label>
+          <input id="filter-set-size" type="number" min="0" value="100" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">例：開始番号1・単語数100なら最初の100語、開始番号101・単語数100なら次の100語を、単語帳と4択クイズで共通して使えます。</p>
     </section>
 
     <!-- Desktop Mode Navigation Tabs -->
@@ -556,6 +567,10 @@
       </div>
 
       <div id="word-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="word-list-footer" class="hidden flex-col items-center gap-2 py-2">
+        <p id="word-list-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></p>
+        <button id="btn-word-list-more" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">もっと表示する</button>
+      </div>
     </section>
 
   </main>
@@ -1324,7 +1339,8 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     let fcState = { deck: [], index: 0, flipped: false, direction: 'en2ja', shuffle: false };
     let quizState = { count: 10, dir: 'en2ja', questions: [], index: 0, score: 0, wrongIds: [], answered: false };
     let typingState = { deck: [], index: 0, answered: false };
-    let listState = { search: '', hideJa: false, hideEn: false, hidePt: false };
+    const LIST_PAGE_SIZE = 60;
+    let listState = { search: '', hideJa: false, hideEn: false, hidePt: false, visibleCount: LIST_PAGE_SIZE, totalCount: 0 };
 
     // =========================================================================
     // 3. BUILD 400 VOCABULARY WITH DISTINCT IDs (n_1..n_200, v_201..v_400)
@@ -2598,6 +2614,12 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
         return true;
       });
 
+      const setStart = Math.max(1, Number(document.getElementById('filter-set-start')?.value || 1));
+      const setSize = Math.max(0, Number(document.getElementById('filter-set-size')?.value || 0));
+      if (setSize > 0) {
+        filteredWords = filteredWords.slice(setStart - 1, setStart - 1 + setSize);
+      }
+
       document.getElementById('filter-count-badge').textContent = `${filteredWords.length}語`;
       document.getElementById('quiz-avail-count').textContent = filteredWords.length;
     }
@@ -2606,7 +2628,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       computeFilteredWords();
       initFlashcardDeck();
       initTypingDeck();
-      renderWordList();
+      renderWordList({ reset: true });
 
       if (saveResume) {
         recordResumeState();
@@ -2680,6 +2702,8 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       document.getElementById('filter-level').value = 'all';
       document.getElementById('filter-category').value = 'all';
       document.getElementById('filter-status').value = 'all';
+      document.getElementById('filter-set-start').value = '1';
+      document.getElementById('filter-set-size').value = '100';
       applyFilters(true);
     }
 
@@ -3040,10 +3064,9 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
     // =========================================================================
     // 11. MODE 4: WORD LIST & RED SHEET (0.03s Tap Toggle)
     // =========================================================================
-    function renderWordList() {
-      const container = document.getElementById('word-list-container');
+    function getListItems() {
       const q = listState.search.trim().toLowerCase();
-      const items = filteredWords.filter((w) => {
+      return filteredWords.filter((w) => {
         if (!q) return true;
         return (
           w.word.toLowerCase().includes(q) ||
@@ -3052,19 +3075,34 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
           w.category.toLowerCase().includes(q)
         );
       });
+    }
 
-      if (items.length === 0) {
-        container.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500">一致する単語がありません。</div>`;
+    function updateWordListFooter(shownCount, totalCount) {
+      const footer = document.getElementById('word-list-footer');
+      const count = document.getElementById('word-list-count');
+      const moreBtn = document.getElementById('btn-word-list-more');
+      if (!footer || !count || !moreBtn) return;
+      if (totalCount === 0) {
+        footer.classList.add('hidden');
+        footer.classList.remove('flex');
         return;
       }
+      footer.classList.remove('hidden');
+      footer.classList.add('flex');
+      count.textContent = `${totalCount}語中 ${shownCount}語を表示中`;
+      const remaining = totalCount - shownCount;
+      moreBtn.classList.toggle('hidden', remaining <= 0);
+      if (remaining > 0) {
+        moreBtn.textContent = `もっと表示する（残り${remaining}語）`;
+      }
+    }
 
-      const enMask = listState.hideEn ? 'red-sheet-hidden' : '';
-      const jaMask = listState.hideJa ? 'red-sheet-hidden' : '';
-      const ptMask = listState.hidePt ? 'red-sheet-hidden' : '';
-
-      container.innerHTML = items.map((w) => {
+    function wordCardHtml(w) {
         const stInfo = getStatusBadgeInfo(getStatus(w.id));
         const isFav = !!store.favorites[w.id];
+        const enMask = listState.hideEn ? 'red-sheet-hidden' : '';
+        const jaMask = listState.hideJa ? 'red-sheet-hidden' : '';
+        const ptMask = listState.hidePt ? 'red-sheet-hidden' : '';
         return `
           <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col gap-2">
             <div class="flex items-start justify-between gap-2">
@@ -3095,7 +3133,43 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
               </details>` : ''}
           </div>
         `;
-      }).join('');
+    }
+
+    function renderWordList(options = {}) {
+      const container = document.getElementById('word-list-container');
+      if (options.reset) listState.visibleCount = LIST_PAGE_SIZE;
+      const items = getListItems();
+      listState.totalCount = items.length;
+      listState.visibleCount = Math.min(
+        Math.max(listState.visibleCount, LIST_PAGE_SIZE),
+        Math.max(items.length, LIST_PAGE_SIZE)
+      );
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500">一致する単語がありません。</div>`;
+        updateWordListFooter(0, 0);
+        return;
+      }
+
+      const visibleItems = items.slice(0, listState.visibleCount);
+      container.innerHTML = visibleItems.map(wordCardHtml).join('');
+      updateWordListFooter(visibleItems.length, items.length);
+    }
+
+    function loadMoreWordList() {
+      const container = document.getElementById('word-list-container');
+      const items = getListItems();
+      const startIndex = Math.min(listState.visibleCount, items.length);
+      const nextItems = items.slice(startIndex, startIndex + LIST_PAGE_SIZE);
+      if (nextItems.length === 0) {
+        updateWordListFooter(items.length, items.length);
+        return;
+      }
+      // Append only the next page so existing cards (and red-sheet state) stay untouched.
+      container.insertAdjacentHTML('beforeend', nextItems.map(wordCardHtml).join(''));
+      listState.visibleCount = startIndex + nextItems.length;
+      listState.totalCount = items.length;
+      updateWordListFooter(listState.visibleCount, items.length);
     }
 
     // =========================================================================
@@ -3225,7 +3299,7 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       });
 
       // Filters
-      ['filter-pos', 'filter-level', 'filter-category', 'filter-status'].forEach((id) => {
+      ['filter-pos', 'filter-level', 'filter-category', 'filter-status', 'filter-set-start', 'filter-set-size'].forEach((id) => {
         document.getElementById(id).addEventListener('change', () => applyFilters(true));
       });
       document.getElementById('btn-reset-filters').addEventListener('click', resetFilters);
@@ -3403,10 +3477,13 @@ IT・通信・書類・法規・その他重要語|transcript|成績証明書、
       });
 
       // List & Red Sheet Events (0.03s Tap Toggle)
+      let listSearchTimer = null;
       document.getElementById('list-search').addEventListener('input', (e) => {
         listState.search = e.target.value;
-        renderWordList();
+        window.clearTimeout(listSearchTimer);
+        listSearchTimer = window.setTimeout(() => renderWordList({ reset: true }), 120);
       });
+      document.getElementById('btn-word-list-more').addEventListener('click', loadMoreWordList);
       const setupSheetToggle = (btnId, key) => {
         document.getElementById(btnId).addEventListener('click', (e) => {
           listState[key] = !listState[key];
