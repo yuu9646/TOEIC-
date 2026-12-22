@@ -1,0 +1,1001 @@
+﻿No.,品詞,カテゴリ,単語,日本語訳,TOEIC頻出表現・語法ポイント
+1001,名詞,オフィス,workstation,ワークステーション、作業席,workstation setup（作業環境の設置）
+1002,名詞,オフィス,keyboard,キーボード、鍵盤,wireless keyboard（ワイヤレスキーボード）
+1003,名詞,オフィス,headset,ヘッドセット,wear a headset（ヘッドセットを着ける）
+1004,名詞,オフィス,mailbox,郵便受け、メールボックス,check one's mailbox（受信箱を確認する）
+1005,名詞,オフィス,partition,仕切り、間仕切り,office partition（オフィスの間仕切り）
+1006,名詞,オフィス,drawer,引き出し,desk drawer（机の引き出し）
+1007,名詞,オフィス,shelf,棚,top shelf（最上段の棚）
+1008,名詞,オフィス,ventilation,換気、通風,ventilation system（換気システム）
+1009,名詞,オフィス,lighting,照明,※不可算名詞／office lighting（オフィス照明）
+1010,名詞,オフィス,heating,暖房、加熱,heating system（暖房設備）
+1011,名詞,オフィス,janitor,清掃員、守衛,building janitor（建物の清掃・管理人）
+1012,名詞,オフィス,keycard,カードキー,swipe a keycard（カードキーをかざす）
+1013,名詞,オフィス,username,ユーザー名,enter a username（ユーザー名を入力する）
+1014,名詞,オフィス,login,ログイン、ログイン情報,login details（ログイン情報）
+1015,名詞,オフィス,spam,迷惑メール,※不可算名詞／spam filter（迷惑メールフィルター）
+1016,名詞,オフィス,circular,回覧、チラシ,company circular（社内回覧）
+1017,名詞,オフィス,calendar,カレンダー、日程表,company calendar（会社の予定表）
+1018,名詞,オフィス,planner,予定表、手帳、企画者,daily planner（日程手帳）
+1019,名詞,オフィス,notebook,ノート、ノートパソコン,take notes in a notebook（ノートにメモする）
+1020,名詞,オフィス,marker,マーカー、標識,whiteboard marker（ホワイトボード用マーカー）
+1021,名詞,オフィス,highlighter,蛍光ペン,highlight with a highlighter（蛍光ペンで線を引く）
+1022,名詞,オフィス,scissors,はさみ,※複数扱い／a pair of scissors（はさみ1丁）
+1023,名詞,オフィス,tape,テープ、録音テープ,adhesive tape（粘着テープ）
+1024,名詞,オフィス,paperclip,ゼムクリップ,attach with a paperclip（クリップで留める）
+1025,名詞,オフィス,staple,ステープルの針、主要品目,remove staples（針を外す）
+1026,名詞,オフィス,tray,トレー、受け皿,paper tray（用紙トレー）
+1027,名詞,オフィス,bin,容器、ごみ箱,recycling bin（リサイクル用ごみ箱）
+1028,名詞,オフィス,trash,ごみ、くず,※不可算名詞／take out the trash（ごみを出す）
+1029,名詞,オフィス,fax,ファクス,send a fax（ファクスを送る）
+1030,名詞,オフィス,switchboard,電話交換台,switchboard operator（電話交換手）
+1031,名詞,オフィス,secretary,秘書、書記,executive secretary（役員秘書）
+1032,名詞,オフィス,typist,タイピスト,data-entry typist（データ入力担当）
+1033,名詞,オフィス,messenger,配達員、伝令,bike messenger（自転車便配達員）
+1034,名詞,オフィス,errand,用事、使い走り,run errands（用事を済ませる）
+1035,名詞,オフィス,task,作業、課題、職務,complete a task（作業を完了する）
+1036,名詞,オフィス,responsibility,責任、職責,take responsibility for ~（〜の責任を負う）
+1037,名詞,会議,meeting,会議、会合,hold / attend a meeting（会議を開く／出席する）
+1038,名詞,会議,session,会議、集まり、時間帯,training session（研修会）
+1039,名詞,会議,gathering,集まり、会合,social gathering（懇親の集まり）
+1040,名詞,会議,summit,首脳会議、頂上,economic summit（経済サミット）
+1041,名詞,会議,presentation,発表、プレゼンテーション,give a presentation（発表を行う）
+1042,名詞,会議,talk,講話、話し合い,give a talk（講演する）
+1043,名詞,会議,discussion,議論、討論,group discussion（グループ討論）
+1044,名詞,会議,debate,討論、論争,heated debate（白熱した議論）
+1045,名詞,会議,dialogue,対話、話し合い,open dialogue（率直な対話）
+1046,名詞,会議,conversation,会話,phone conversation（電話での会話）
+1047,名詞,会議,consultation,相談、協議,in consultation with ~（〜と協議して）
+1048,名詞,会議,mediation,調停、仲介,mediation process（調停手続き）
+1049,名詞,会議,debriefing,報告会、事情聴取,post-project debriefing（事業後の報告会）
+1050,名詞,会議,training,研修、訓練,※不可算名詞／employee training（社員研修）
+1051,名詞,会議,coaching,コーチング、指導,leadership coaching（リーダーシップ指導）
+1052,名詞,会議,mentoring,指導、メンタリング,mentoring program（メンタリング制度）
+1053,名詞,会議,counseling,カウンセリング、相談,career counseling（キャリア相談）
+1054,名詞,会議,motion,動議、動き,propose a motion（動議を提出する）
+1055,名詞,会議,vote,投票、票,cast a vote（投票する）
+1056,名詞,会議,ballot,投票用紙、無記名投票,secret ballot（秘密投票）
+1057,名詞,会議,election,選挙,general election（総選挙）
+1058,名詞,会議,nomination,指名、推薦,nomination process（指名手続き）
+1059,名詞,会議,chairperson,議長、会長,committee chairperson（委員会の議長）
+1060,名詞,会議,moderator,司会者、調整役,panel moderator（パネル討論の司会者）
+1061,名詞,会議,facilitator,進行役、促進者,workshop facilitator（研修の進行役）
+1062,名詞,会議,presenter,発表者、司会者,keynote presenter（基調講演者）
+1063,名詞,会議,speaker,講演者、スピーカー,guest speaker（招待講演者）
+1064,名詞,会議,panelist,パネリスト、討論参加者,panelists discuss ~（パネリストが議論する）
+1065,名詞,会議,participant,参加者,conference participant（会議参加者）
+1066,名詞,会議,attendee,出席者、参加者,meeting attendees（会議出席者）
+1067,名詞,会議,observer,傍聴者、観察者,silent observer（傍聴者）
+1068,名詞,会議,sponsor,後援者、スポンサー,corporate sponsor（企業スポンサー）
+1069,名詞,会議,topic,話題、議題,discussion topic（議論のテーマ）
+1070,名詞,会議,subject,件名、主題、科目,email subject line（メールの件名）
+1071,名詞,会議,theme,テーマ、主題,conference theme（会議のテーマ）
+1072,名詞,会議,matter,事柄、問題,a matter of concern（懸念事項）
+1073,名詞,人事,hiring,採用,※不可算名詞／hiring process（採用手続き）
+1074,名詞,人事,unemployment,失業,※不可算名詞／unemployment rate（失業率）
+1075,名詞,人事,worker,労働者、従業員,factory worker（工場労働者）
+1076,名詞,人事,labor,労働、労働力,※不可算名詞／labor costs（人件費）
+1077,名詞,人事,manager,管理者、マネージャー,project manager（プロジェクト責任者）
+1078,名詞,人事,boss,上司,immediate boss（直属の上司）
+1079,名詞,人事,chief,長、責任者,editor-in-chief（編集長）
+1080,名詞,人事,head,長、責任者、頭,department head（部門長）
+1081,名詞,人事,leader,リーダー、指導者,team leader（チームリーダー）
+1082,名詞,人事,president,社長、会長、大統領,company president（社長）
+1083,名詞,人事,officer,役員、担当官,chief executive officer（最高経営責任者）
+1084,名詞,人事,owner,所有者、経営者,business owner（事業主）
+1085,名詞,人事,partner,共同経営者、取引先,business partner（取引先／提携先）
+1086,名詞,人事,teammate,チームメイト、同僚,support one's teammates（同僚を支える）
+1087,名詞,人事,mentee,指導を受ける人,mentor and mentee（指導者と被指導者）
+1088,名詞,人事,interviewer,面接官,ask the interviewer（面接官に尋ねる）
+1089,名詞,人事,interviewee,面接を受ける人,interviewee's background（応募者の経歴）
+1090,名詞,人事,newcomer,新人、新来者,welcome newcomers（新人を歓迎する）
+1091,名詞,人事,veteran,ベテラン、退役軍人,industry veteran（業界のベテラン）
+1092,名詞,人事,expert,専門家,industry expert（業界専門家）
+1093,名詞,人事,professional,専門家、専門職の人,marketing professional（マーケティング専門家）
+1094,名詞,人事,engineer,技術者、エンジニア,software engineer（ソフトウェア技術者）
+1095,名詞,人事,designer,デザイナー、設計者,graphic designer（グラフィックデザイナー）
+1096,名詞,人事,developer,開発者,software developer（ソフトウェア開発者）
+1097,名詞,人事,programmer,プログラマー,computer programmer（プログラマー）
+1098,名詞,人事,auditor,監査人,internal auditor（内部監査人）
+1099,名詞,人事,lawyer,弁護士,corporate lawyer（企業弁護士）
+1100,名詞,人事,agent,代理人、担当者,sales / travel agent（営業担当／旅行代理店員）
+1101,名詞,人事,dealer,販売業者、ディーラー,car dealer（自動車販売店）
+1102,名詞,人事,freelancer,フリーランサー,hire a freelancer（外部委託する）
+1103,名詞,人事,temp,臨時職員、派遣社員,hire temps（臨時職員を雇う）
+1104,名詞,人事,part-timer,パート従業員,work as a part-timer（パートで働く）
+1105,名詞,人事,post,職、投稿、郵便,apply for a post（職に応募する）
+1106,名詞,人事,role,役割、役職,play a role in ~（〜で役割を果たす）
+1107,名詞,人事,job,仕事、職種,job description（職務内容）
+1108,名詞,人事,career,経歴、職業人生,career path（キャリア形成の道筋）
+1109,名詞,財務,cost,費用、原価,production costs（製造原価）
+1110,名詞,財務,price,価格、値段,retail price（小売価格）
+1111,名詞,財務,value,価値、値,market value（市場価値）
+1112,名詞,財務,worth,価値、財産,net worth（純資産）
+1113,名詞,財務,cash,現金,※不可算名詞／pay in cash（現金で払う）
+1114,名詞,財務,dollar,ドル,U.S. dollars（米ドル）
+1115,名詞,財務,yen,円,Japanese yen（日本円）
+1116,名詞,財務,euro,ユーロ,euros（ユーロ）
+1117,名詞,財務,share,株式、分け前、占有率,market share（市場占有率）
+1118,名詞,財務,return,収益、返品、帰還,return on investment（投資収益）
+1119,名詞,財務,gain,利益、増加,capital gains（譲渡益）
+1120,名詞,財務,appreciation,価値上昇、感謝,currency appreciation（通貨高）
+1121,名詞,財務,deflation,デフレ、物価下落,※不可算名詞／deflation risk（デフレのリスク）
+1122,名詞,財務,depression,不況、うつ状態,economic depression（経済不況）
+1123,名詞,財務,sale,販売、セール、売上,on sale（セール中）／sales figures（売上数値）
+1124,名詞,財務,order,注文、順序、秩序,place an order（注文する）
+1125,名詞,財務,bank,銀行、土手,central bank（中央銀行）
+1126,名詞,財務,banker,銀行家、銀行員,investment banker（投資銀行家）
+1127,名詞,財務,teller,窓口係,bank teller（銀行窓口係）
+1128,名詞,財務,check,小切手、確認,write a check（小切手を切る）
+1129,名詞,財務,debit,借方、引き落とし,debit card（デビットカード）
+1130,名詞,財務,claim,請求、保険金請求、主張,file a claim（請求する）
+1131,名詞,財務,damages,損害賠償金,※複数形／pay damages（賠償金を払う）
+1132,名詞,財務,remittance,送金,wire remittance（電信送金）
+1133,名詞,財務,borrower,借り手、借入人,mortgage borrower（住宅ローン借入人）
+1134,名詞,財務,lender,貸し手、融資者,mortgage lender（住宅ローン融資者）
+1135,名詞,財務,guarantor,保証人,act as a guarantor（保証人になる）
+1136,名詞,財務,debtor,債務者,debtor's obligation（債務者の義務）
+1137,名詞,財務,liquidity,流動性、換金性,※不可算名詞／liquidity crisis（流動性危機）
+1138,名詞,財務,solvency,支払能力、健全性,financial solvency（財務の健全性）
+1139,名詞,財務,spending,支出、消費,※不可算名詞／consumer spending（個人消費）
+1140,名詞,財務,inflow,流入,cash inflow（現金流入）
+1141,名詞,財務,outflow,流出,cash outflow（現金流出）
+1142,名詞,財務,capitalization,時価総額、資本化,market capitalization（時価総額）
+1143,名詞,財務,stake,株式持分、利害関係,acquire a stake in ~（〜の持分を取得する）
+1144,名詞,財務,ownership,所有権、保有,※不可算名詞／majority ownership（過半数保有）
+1145,名詞,契約,arrangement,手配、取り決め,make arrangements（手配する）
+1146,名詞,契約,section,部門、節、区画,legal section（法務部門）
+1147,名詞,契約,paragraph,段落、項,contract paragraph（契約書の項）
+1148,名詞,契約,termination,解雇、終了、解約,termination notice（解約／解雇通知）
+1149,名詞,契約,right,権利、右,legal rights（法的権利）
+1150,名詞,契約,privilege,特権、特典,executive privilege（役員の特権）
+1151,名詞,契約,immunity,免責、免疫,※不可算名詞／diplomatic immunity（外交特権）
+1152,名詞,契約,indemnity,補償、免責,indemnity clause（補償条項）
+1153,名詞,契約,sanction,制裁、認可,economic sanctions（経済制裁）
+1154,名詞,契約,remedy,救済策、治療法,legal remedy（法的救済）
+1155,名詞,契約,trial,裁判、試行、試用,trial period（試用期間）
+1156,名詞,契約,court,法廷、裁判所,court ruling（裁判所の裁定）
+1157,名詞,契約,judge,裁判官、審査員,federal judge（連邦裁判官）
+1158,名詞,契約,jury,陪審員団,jury duty（陪審員の務め）
+1159,名詞,契約,verdict,評決、判断,reach a verdict（評決に達する）
+1160,名詞,契約,ruling,裁定、判決,court ruling（裁判所の判断）
+1161,名詞,契約,judgment,判決、判断,court judgment（裁判所の判決）
+1162,名詞,契約,counsel,法律顧問、助言,legal counsel（法律顧問）
+1163,名詞,契約,notary,公証人,notary public（公証人）
+1164,名詞,契約,seal,印鑑、封印,company seal（社印）
+1165,名詞,契約,stamp,切手、スタンプ,postage stamp（郵便切手）
+1166,名詞,契約,witness,証人、目撃者,key witness（重要証人）
+1167,名詞,契約,testimony,証言,※不可算名詞／give testimony（証言する）
+1168,名詞,契約,affidavit,宣誓供述書,sign an affidavit（宣誓供述書に署名する）
+1169,名詞,契約,oath,宣誓、誓い,take an oath（宣誓する）
+1170,名詞,契約,pledge,誓約、担保,make a pledge（誓約する）
+1171,名詞,契約,promise,約束,keep a promise（約束を守る）
+1172,名詞,契約,rent,家賃、賃貸料,monthly rent（月額家賃）
+1173,名詞,契約,title,題名、肩書き、所有権,job title（職名）／property title（不動産所有権）
+1174,名詞,契約,possession,所有、所持品,personal possessions（私物）
+1175,名詞,契約,custody,保管、監護、拘留,in custody（拘留中で）
+1176,名詞,契約,trust,信頼、信託,trust fund（信託基金）
+1177,名詞,契約,will,遺言、意志,last will（遺言書）
+1178,名詞,契約,estate,財産、不動産,estate planning（財産計画）
+1179,名詞,契約,inheritance,相続、遺産,receive an inheritance（遺産を受け取る）
+1180,名詞,契約,law,法律、法則,labor law（労働法）
+1181,名詞,経営,management,経営、管理,※不可算名詞／business management（経営管理）
+1182,名詞,経営,vision,展望、将来像、視力,company vision（会社の将来像）
+1183,名詞,経営,mission,使命、任務,company mission（会社の使命）
+1184,名詞,経営,organization,組織、団体,nonprofit organization（非営利団体）
+1185,名詞,経営,company,会社、仲間,parent company（親会社）
+1186,名詞,経営,firm,会社、事務所,law firm（法律事務所）
+1187,名詞,経営,business,事業、商売、業務,small business（小規模事業）
+1188,名詞,経営,unit,部門、単位、ユニット,business unit（事業部門）
+1189,名詞,経営,team,チーム、班,project team（プロジェクトチーム）
+1190,名詞,経営,rival,競合相手、ライバル,main rival（主な競合相手）
+1191,名詞,経営,partnership,共同経営、提携,strategic partnership（戦略的提携）
+1192,名詞,経営,takeover,買収、乗っ取り,hostile takeover（敵対的買収）
+1193,名詞,経営,invention,発明、発明品,new invention（新しい発明）
+1194,名詞,経営,development,開発、発展,※不可算名詞／product development（製品開発）
+1195,名詞,経営,research,研究、調査,※不可算名詞／market research（市場調査）
+1196,名詞,経営,analysis,分析、解析,data analysis（データ分析）
+1197,名詞,経営,study,研究、調査、勉強,case study（事例研究）
+1198,名詞,経営,plan,計画、企画,business plan（事業計画）
+1199,名詞,経営,operation,事業運営、操作、手術,daily operations（日常業務）
+1200,名詞,経営,production,生産、制作,※不可算名詞／mass production（大量生産）
+1201,名詞,経営,manufacturing,製造,※不可算名詞／manufacturing plant（製造工場）
+1202,名詞,経営,technology,技術、テクノロジー,※不可算名詞／information technology（情報技術）
+1203,名詞,経営,crisis,危機,financial crisis（金融危機）
+1204,名詞,経営,emergency,緊急事態,emergency plan（緊急時計画）
+1205,名詞,経営,disaster,災害、大惨事,natural disaster（自然災害）
+1206,名詞,経営,challenge,課題、挑戦,face a challenge（課題に直面する）
+1207,名詞,経営,threat,脅威、脅し,security threat（安全上の脅威）
+1208,名詞,経営,strength,強み、強さ,key strength（主な強み）
+1209,名詞,経営,weakness,弱み、弱点,major weakness（大きな弱点）
+1210,名詞,経営,program,プログラム、計画,training program（研修プログラム）
+1211,名詞,経営,project,事業、企画、課題,launch a project（事業を開始する）
+1212,名詞,経営,effort,努力、取り組み,joint effort（共同の取り組み）
+1213,名詞,経営,office,事務所、オフィス、役所,head office（本社）
+1214,名詞,経営,environment,環境、職場環境,work environment（職場環境）
+1215,名詞,経営,atmosphere,雰囲気、大気,relaxed atmosphere（くつろいだ雰囲気）
+1216,名詞,営業,marketing,マーケティング、販売促進,※不可算名詞／digital marketing（デジタル販促）
+1217,名詞,営業,advertising,広告、宣伝,※不可算名詞／online advertising（ネット広告）
+1218,名詞,営業,media,メディア、媒体,social media（ソーシャルメディア）
+1219,名詞,営業,press,報道機関、印刷機,press release（報道発表）
+1220,名詞,営業,release,発表、発売、解放,press release（報道発表）／product release（製品発売）
+1221,名詞,営業,fair,見本市、品評会,trade fair（見本市）
+1222,名詞,営業,expo,博覧会、展示会,industry expo（業界展示会）
+1223,名詞,営業,lead,見込み客、主導権、鉛,sales lead（営業見込み客）
+1224,名詞,営業,prospect,見込み客、見通し,sales prospect（見込み客）
+1225,名詞,営業,member,会員、構成員,staff member（職員）
+1226,名詞,営業,conversion,転換、成約、換算,conversion rate（成約率）
+1227,名詞,営業,churn,解約、離脱,※不可算名詞／customer churn（顧客離脱）
+1228,名詞,営業,impression,印象、広告表示回数,ad impressions（広告表示回数）
+1229,名詞,営業,click,クリック,click rate（クリック率）
+1230,名詞,営業,visitor,訪問者、来客,website visitors（サイト訪問者）
+1231,名詞,営業,tender,入札、申し出,submit a tender（入札する）
+1232,名詞,営業,service,サービス、接客、業務,customer service（顧客対応）
+1233,名詞,営業,support,支援、サポート,※不可算名詞／technical support（技術サポート）
+1234,名詞,営業,assistance,援助、支援,※不可算名詞／technical assistance（技術支援）
+1235,名詞,営業,advice,助言、忠告,※不可算名詞／financial advice（財務助言）
+1236,名詞,営業,guidance,指導、案内,※不可算名詞／career guidance（進路指導）
+1237,名詞,営業,registration,登録、受付,registration fee（登録料）
+1238,名詞,営業,signup,登録、申込,online signup（オンライン申込）
+1239,名詞,営業,wishlist,欲しいものリスト,add to a wishlist（リストに追加する）
+1240,名詞,営業,sweepstakes,懸賞、抽選,※複数形扱い／enter sweepstakes（懸賞に応募する）
+1241,名詞,営業,raffle,抽選、くじ,charity raffle（慈善抽選会）
+1242,名詞,営業,lottery,宝くじ、抽選,lottery ticket（宝くじ券）
+1243,名詞,営業,prize,賞品、賞,win a prize（賞品を獲得する）
+1244,名詞,営業,reward,報酬、報奨,employee rewards（従業員への報奨）
+1245,名詞,営業,territory,担当区域、領土,sales territory（営業担当区域）
+1246,名詞,営業,region,地域、地方,sales region（営業地域）
+1247,名詞,営業,area,地域、分野、面積,sales area（営業地域）
+1248,名詞,営業,zone,地帯、区域,delivery zone（配送区域）
+1249,名詞,営業,visit,訪問、滞在,site visit（現場訪問）
+1250,名詞,営業,call,電話、訪問、呼びかけ,sales call（営業電話／訪問）
+1251,名詞,物流,barcode,バーコード,scan a barcode（バーコードを読み取る）
+1252,名詞,物流,tracking,追跡、追跡情報,tracking number（追跡番号）
+1253,名詞,物流,recipient,受取人、受領者,intended recipient（本来の受取人）
+1254,名詞,物流,sender,送り主、差出人,sender's address（差出人の住所）
+1255,名詞,物流,postage,郵送料,※不可算／postage fee（郵送料）
+1256,名詞,物流,shelving,棚設備、棚板,※不可算／metal shelving（金属製の棚）
+1257,名詞,物流,rack,陳列棚、ラック,display rack（陳列棚）
+1258,名詞,物流,stack,積み重ね、山,a stack of boxes（箱の山）
+1259,名詞,物流,cushioning,緩衝材、クッション材,※不可算／protective cushioning（保護用緩衝材）
+1260,名詞,物流,handling,取り扱い、荷役,handling fee（取扱手数料）
+1261,名詞,物流,importer,輸入業者,major importer（大手輸入業者）
+1262,名詞,物流,exporter,輸出業者,leading exporter（主要な輸出業者）
+1263,名詞,物流,wholesaler,卸売業者,buy from a wholesaler（卸売業者から買う）
+1264,名詞,物流,consignee,荷受人,name of the consignee（荷受人名）
+1265,名詞,物流,waybill,運送状、貨物引換証,air waybill（航空貨物運送状）
+1266,名詞,物流,backorder,入荷待ち注文、取り寄せ注文,on backorder（入荷待ちで）
+1267,名詞,物流,replenishment,補充、補給,inventory replenishment（在庫補充）
+1268,名詞,物流,shrinkage,在庫の目減り、収縮,inventory shrinkage（在庫ロス）
+1269,名詞,物流,spoilage,腐敗、損耗,※不可算／food spoilage（食品の腐敗）
+1270,名詞,物流,refrigeration,冷蔵、冷凍保存,※不可算／refrigeration unit（冷蔵装置）
+1271,名詞,物流,freezer,冷凍庫,walk-in freezer（大型冷凍庫）
+1272,名詞,物流,crane,クレーン、起重機,overhead crane（天井クレーン）
+1273,名詞,物流,damage,損傷、損害,※不可算／shipping damage（輸送中の損傷）
+1274,名詞,製造,product,製品、商品,product line（製品ライン）
+1275,名詞,製造,workbench,作業台,wooden workbench（木製の作業台）
+1276,名詞,製造,tool,工具、道具,power tool（電動工具）
+1277,名詞,製造,machine,機械、装置,vending machine（自動販売機）
+1278,名詞,製造,part,部品、部分,spare part（予備部品）
+1279,名詞,製造,bolt,ボルト,tighten a bolt（ボルトを締める）
+1280,名詞,製造,screw,ねじ,loose screw（緩んだねじ）
+1281,名詞,製造,hammer,ハンマー、かなづち,hit with a hammer（ハンマーでたたく）
+1282,名詞,製造,drill,ドリル、訓練,fire drill（避難訓練）
+1283,名詞,製造,motor,モーター、原動機,electric motor（電動モーター）
+1284,名詞,製造,battery,電池、バッテリー,rechargeable battery（充電式電池）
+1285,名詞,製造,cable,ケーブル、電線,power cable（電源ケーブル）
+1286,名詞,製造,pipe,管、配管,water pipe（水道管）
+1287,名詞,製造,tank,タンク、槽,fuel tank（燃料タンク）
+1288,名詞,製造,pump,ポンプ,water pump（給水ポンプ）
+1289,名詞,製造,mold,金型、型,injection mold（射出成形用金型）
+1290,名詞,製造,welding,溶接,※不可算／welding equipment（溶接設備）
+1291,名詞,製造,alloy,合金,steel alloy（鋼合金）
+1292,名詞,製造,steel,鋼鉄、鉄鋼,※不可算／stainless steel（ステンレス鋼）
+1293,名詞,製造,aluminum,アルミニウム,※不可算／aluminum can（アルミ缶）
+1294,名詞,製造,plastic,プラスチック、ビニール,※不可算／plastic container（プラスチック容器）
+1295,名詞,製造,tolerance,公差、許容範囲、寛容,tight tolerance（厳しい公差）
+1296,名詞,製造,safety,安全、安全性,※不可算／safety glasses（保護眼鏡）
+1297,名詞,IT,computer,コンピューター,computer screen（パソコンの画面）
+1298,名詞,IT,mouse,マウス、ねずみ,computer mouse（パソコン用マウス）
+1299,名詞,IT,screen,画面、スクリーン,touch screen（タッチスクリーン）
+1300,名詞,IT,tablet,タブレット端末、錠剤,tablet computer（タブレット端末）
+1301,名詞,IT,smartphone,スマートフォン,smartphone app（スマホアプリ）
+1302,名詞,IT,webcam,ウェブカメラ,built-in webcam（内蔵ウェブカメラ）
+1303,名詞,IT,router,ルーター,wireless router（無線ルーター）
+1304,名詞,IT,charger,充電器,phone charger（携帯電話の充電器）
+1305,名詞,IT,adapter,アダプター、変換器,power adapter（電源アダプター）
+1306,名詞,IT,file,ファイル、書類,attach a file（ファイルを添付する）
+1307,名詞,IT,internet,インターネット,※the internet／internet access（ネット接続）
+1308,名詞,IT,website,ウェブサイト,official website（公式ウェブサイト）
+1309,名詞,IT,webpage,ウェブページ,visit a webpage（ウェブページを見る）
+1310,名詞,IT,email,電子メール,send an email（メールを送る）
+1311,名詞,IT,message,伝言、メッセージ,leave a message（伝言を残す）
+1312,名詞,IT,version,版、バージョン,latest version（最新版）
+1313,名詞,IT,download,ダウンロード、ダウンロードしたもの,free download（無料ダウンロード）
+1314,名詞,IT,upload,アップロード,file upload（ファイルのアップロード）
+1315,名詞,IT,cloud,クラウド、雲,cloud storage（クラウドストレージ）
+1316,名詞,施設,room,部屋、余地,meeting room（会議室）
+1317,名詞,施設,floor,床、階,on the second floor（2階に）
+1318,名詞,施設,wall,壁、塀,hang on the wall（壁に掛ける）
+1319,名詞,施設,roof,屋根,rooftop terrace（屋上テラス）
+1320,名詞,施設,door,ドア、扉,front door（玄関ドア）
+1321,名詞,施設,window,窓、窓口,by the window（窓のそばに）
+1322,名詞,施設,stairs,階段,※複数形／go up the stairs（階段を上がる）
+1323,名詞,施設,exit,出口、退場,emergency exit（非常口）
+1324,名詞,施設,restroom,トイレ、洗面所,public restroom（公衆トイレ）
+1325,名詞,施設,kitchen,台所、厨房,commercial kitchen（業務用厨房）
+1326,名詞,施設,garage,車庫、修理工場,parking garage（立体駐車場）
+1327,名詞,施設,garden,庭、庭園,rooftop garden（屋上庭園）
+1328,名詞,施設,park,公園,national park（国立公園）
+1329,名詞,施設,gym,体育館、ジム,go to the gym（ジムに行く）
+1330,名詞,施設,pool,プール、共同資金,swimming pool（水泳プール）
+1331,名詞,施設,library,図書館、蔵書,public library（公共図書館）
+1332,名詞,施設,museum,博物館、美術館,history museum（歴史博物館）
+1333,名詞,施設,theater,劇場、映画館,movie theater（映画館）
+1334,名詞,施設,stadium,競技場、スタジアム,baseball stadium（野球場）
+1335,名詞,施設,school,学校,elementary school（小学校）
+1336,名詞,施設,university,大学,graduate from university（大学を卒業する）
+1337,名詞,施設,campus,キャンパス、構内,on campus（キャンパス内で）
+1338,名詞,施設,apartment,アパート、マンションの一室,apartment building（集合住宅）
+1339,名詞,施設,arena,競技場、アリーナ,indoor arena（屋内競技場）
+1340,名詞,交通,vehicle,車両、乗り物,electric vehicle（電気自動車）
+1341,名詞,交通,bicycle,自転車,ride a bicycle（自転車に乗る）
+1342,名詞,交通,motorcycle,オートバイ,motorcycle helmet（バイク用ヘルメット）
+1343,名詞,交通,taxi,タクシー,take a taxi（タクシーに乗る）
+1344,名詞,交通,subway,地下鉄,subway station（地下鉄の駅）
+1345,名詞,交通,station,駅、放送局,train station（鉄道駅）
+1346,名詞,交通,ticket,切符、入場券,one-way ticket（片道切符）
+1347,名詞,交通,driver,運転手、ドライバー,bus driver（バス運転手）
+1348,名詞,交通,seat,座席、席,window seat（窓側の席）
+1349,名詞,交通,road,道路、道,main road（幹線道路）
+1350,名詞,交通,street,通り、街路,across the street（通りの向かいに）
+1351,名詞,交通,bridge,橋,cross a bridge（橋を渡る）
+1352,名詞,交通,tunnel,トンネル,railway tunnel（鉄道トンネル）
+1353,名詞,交通,visa,ビザ、査証,apply for a visa（ビザを申請する）
+1354,名詞,交通,parking,駐車、駐車場,※不可算／free parking（無料駐車場）
+1355,名詞,交通,sign,標識、看板、兆候,road sign（道路標識）
+1356,名詞,交通,signal,信号、合図,traffic signal（交通信号）
+1357,名詞,交通,accident,事故、偶然,traffic accident（交通事故）
+1358,名詞,交通,collision,衝突,head-on collision（正面衝突）
+1359,名詞,交通,brake,ブレーキ,apply the brakes（ブレーキをかける）
+1360,名詞,交通,tire,タイヤ,flat tire（パンクしたタイヤ）
+1361,名詞,交通,wheel,車輪、ハンドル,steering wheel（ハンドル）
+1362,名詞,交通,aircraft,航空機,※単複同形／commercial aircraft（民間航空機）
+1363,名詞,交通,boat,船、ボート,tour boat（観光船）
+1364,名詞,交通,rail,鉄道、レール,by rail（鉄道で）
+1365,名詞,宿泊,hotel,ホテル,luxury hotel（高級ホテル）
+1366,名詞,宿泊,resort,リゾート、保養地,beach resort（ビーチリゾート）
+1367,名詞,宿泊,hostel,ホステル、簡易宿泊所,youth hostel（ユースホステル）
+1368,名詞,宿泊,inn,宿屋、旅館,country inn（田舎の宿）
+1369,名詞,宿泊,pillow,枕,extra pillow（予備の枕）
+1370,名詞,宿泊,blanket,毛布,electric blanket（電気毛布）
+1371,名詞,宿泊,towel,タオル,bath towel（バスタオル）
+1372,名詞,宿泊,shampoo,シャンプー,※不可算／bottle of shampoo（シャンプーのボトル）
+1373,名詞,宿泊,soap,石けん,bar of soap（石けん1個）
+1374,名詞,宿泊,laundry,洗濯、洗濯物,laundry service（ランドリーサービス）
+1375,名詞,宿泊,housekeeping,客室清掃係、家事,※不可算／housekeeping staff（清掃スタッフ）
+1376,名詞,宿泊,porter,ポーター、荷物運搬係,hotel porter（ホテルのポーター）
+1377,名詞,宿泊,ballroom,大広間、舞踏室,hotel ballroom（ホテルの大広間）
+1378,名詞,宿泊,spa,スパ、温泉保養地,spa treatment（スパの施術）
+1379,名詞,宿泊,sauna,サウナ,use the sauna（サウナを利用する）
+1380,名詞,宿泊,beach,浜辺、砂浜,sandy beach（砂浜）
+1381,名詞,宿泊,view,眺め、景色、見解,ocean view（海の眺め）
+1382,名詞,宿泊,key,鍵、キー、要点,room key（部屋の鍵）
+1383,名詞,宿泊,bathrobe,バスローブ,wear a bathrobe（バスローブを着る）
+1384,名詞,宿泊,minibar,ミニバー,minibar charge（ミニバーの料金）
+1385,名詞,飲食,restaurant,レストラン、飲食店,Italian restaurant（イタリア料理店）
+1386,名詞,飲食,cafe,カフェ、喫茶店,outdoor cafe（屋外カフェ）
+1387,名詞,飲食,bakery,パン屋、ベーカリー,local bakery（地元のパン屋）
+1388,名詞,飲食,dish,料理、皿,main dish（主菜）
+1389,名詞,飲食,meal,食事,three meals a day（1日3食）
+1390,名詞,飲食,breakfast,朝食,complimentary breakfast（無料の朝食）
+1391,名詞,飲食,snack,軽食、おやつ,healthy snack（健康的な軽食）
+1392,名詞,飲食,appetizer,前菜,order an appetizer（前菜を注文する）
+1393,名詞,飲食,entree,主菜、メインディッシュ,※米／choice of entree（主菜の選択）
+1394,名詞,飲食,dessert,デザート,dessert menu（デザートメニュー）
+1395,名詞,飲食,coffee,コーヒー,cup of coffee（コーヒー1杯）
+1396,名詞,飲食,wine,ワイン,wine list（ワインリスト）
+1397,名詞,飲食,soup,スープ、汁物,tomato soup（トマトスープ）
+1398,名詞,飲食,salad,サラダ,green salad（グリーンサラダ）
+1399,名詞,飲食,recipe,レシピ、作り方,follow a recipe（レシピに従う）
+1400,名詞,飲食,chef,料理長、シェフ,head chef（料理長）
+1401,名詞,飲食,waiter,ウェイター、給仕係,call the waiter（ウェイターを呼ぶ）
+1402,名詞,飲食,bartender,バーテンダー,hotel bartender（ホテルのバーテンダー）
+1403,名詞,飲食,buffet,ビュッフェ、バイキング,breakfast buffet（朝食ビュッフェ）
+1404,名詞,飲食,napkin,ナプキン,paper napkin（紙ナプキン）
+1405,名詞,飲食,fork,フォーク,knife and fork（ナイフとフォーク）
+1406,名詞,飲食,knife,ナイフ、包丁,※複数形 knives／kitchen knife（包丁）
+1407,名詞,飲食,plate,皿、一皿分,dinner plate（食事用の皿）
+1408,名詞,飲食,tip,チップ、助言、先端,leave a tip（チップを置く）
+1409,名詞,小売,mall,ショッピングモール,shopping mall（ショッピングモール）
+1410,名詞,小売,supermarket,スーパーマーケット,local supermarket（地元のスーパー）
+1411,名詞,小売,bookstore,書店、本屋,online bookstore（オンライン書店）
+1412,名詞,小売,mannequin,マネキン,store mannequin（店頭のマネキン）
+1413,名詞,小売,accessory,付属品、アクセサリー,fashion accessories（ファッション小物）
+1414,名詞,小売,jewelry,宝石類、宝飾品,※不可算／jewelry store（宝飾店）
+1415,名詞,小売,wallet,財布,leather wallet（革の財布）
+1416,名詞,小売,purse,ハンドバッグ、財布,※米はハンドバッグ／shoulder purse
+1417,名詞,小売,gift,贈り物、ギフト,gift card（ギフトカード）
+1418,名詞,小売,tag,値札、タグ,price tag（値札）
+1419,名詞,小売,basket,かご、バスケット,shopping basket（買い物かご）
+1420,名詞,小売,scarf,スカーフ、マフラー,wear a scarf（スカーフを巻く）
+1421,名詞,小売,clothing,衣類,※不可算／clothing store（衣料品店）
+1422,名詞,小売,fashion,流行、ファッション,fashion industry（ファッション業界）
+1423,名詞,小売,size,大きさ、サイズ,shoe size（靴のサイズ）
+1424,名詞,小売,watch,腕時計,wristwatchとも／wear a watch
+1425,名詞,小売,bag,かばん、袋,shopping bag（買い物袋）
+1426,名詞,小売,hat,帽子,wear a hat（帽子をかぶる）
+1427,名詞,小売,coat,コート、上着,winter coat（冬用コート）
+1428,名詞,小売,jacket,上着、ジャケット,leather jacket（革ジャケット）
+1429,名詞,小売,dress,ワンピース、ドレス、衣服,evening dress（イブニングドレス）
+1430,名詞,小売,suit,スーツ、一式,business suit（ビジネススーツ）
+1431,名詞,小売,shoe,靴,pair of shoes（靴1足）
+1432,名詞,医療,hospital,病院,general hospital（総合病院）
+1433,名詞,医療,doctor,医師、博士,see a doctor（医師の診察を受ける）
+1434,名詞,医療,nurse,看護師,registered nurse（正看護師）
+1435,名詞,医療,patient,患者,outpatient（外来患者）
+1436,名詞,医療,treatment,治療、処置、扱い,medical treatment（医療処置）
+1437,名詞,医療,surgery,外科手術,undergo surgery（手術を受ける）
+1438,名詞,医療,ambulance,救急車,call an ambulance（救急車を呼ぶ）
+1439,名詞,医療,pill,錠剤、丸薬,take a pill（薬を飲む）
+1440,名詞,医療,dosage,用量、服用量,recommended dosage（推奨用量）
+1441,名詞,医療,vaccine,ワクチン,flu vaccine（インフルエンザワクチン）
+1442,名詞,医療,injection,注射,give an injection（注射をする）
+1443,名詞,医療,fever,発熱、熱,high fever（高熱）
+1444,名詞,医療,infection,感染、感染症,viral infection（ウイルス感染）
+1445,名詞,医療,injury,けが、損傷,serious injury（重傷）
+1446,名詞,医療,premium,保険料、割増金,monthly premium（月額保険料）
+1447,名詞,医療,wellness,健康、ウェルネス,※不可算／wellness program（健康増進プログラム）
+1448,名詞,医療,fitness,体力、健康状態,※不可算／fitness center（フィットネスセンター）
+1449,名詞,医療,diet,食事、食生活、減量食,balanced diet（バランスの取れた食事）
+1450,名詞,環境,nature,自然、本質,※不可算／in nature（自然の中で）
+1451,名詞,環境,rain,雨,※不可算／heavy rain（大雨）
+1452,名詞,環境,snow,雪,※不可算／snow removal（除雪）
+1453,名詞,環境,wind,風,strong wind（強風）
+1454,名詞,環境,storm,嵐、暴風雨,winter storm（冬の嵐）
+1455,名詞,環境,flood,洪水、氾濫,flood damage（洪水被害）
+1456,名詞,環境,earthquake,地震,earthquake damage（地震被害）
+1457,名詞,環境,wildfire,山火事、野火,wildfire smoke（山火事の煙）
+1458,名詞,環境,forest,森林、森,rain forest（熱帯雨林）
+1459,名詞,環境,tree,木、樹木,plant a tree（木を植える）
+1460,名詞,環境,soil,土、土壌,※不可算／soil quality（土壌の質）
+1461,名詞,環境,ocean,大洋、海,Pacific Ocean（太平洋）
+1462,名詞,環境,river,川、河川,river bank（川岸）
+1463,名詞,環境,energy,エネルギー、活力,※不可算／renewable energy（再生可能エネルギー）
+1464,名詞,環境,electricity,電気、電力,※不可算／electricity bill（電気料金）
+1465,名詞,環境,carbon,炭素,※不可算／carbon emissions（炭素排出）
+1466,名詞,環境,habitat,生息地、生育環境,natural habitat（自然の生息地）
+1467,名詞,環境,wildlife,野生生物,※不可算／wildlife protection（野生生物保護）
+1468,名詞,環境,species,種、種類,※単複同形／endangered species（絶滅危惧種）
+1469,名詞,日常,umbrella,傘,open an umbrella（傘を開く）
+1470,名詞,日常,holiday,祝日、休日、休暇,national holiday（国民の祝日）
+1471,名詞,日常,vacation,休暇、長期休暇,※米／on vacation（休暇中で）
+1472,名詞,日常,birthday,誕生日,birthday party（誕生日パーティー）
+1473,名詞,日常,neighbor,近所の人、隣人,next-door neighbor（隣の家の人）
+1474,名詞,日常,pet,ペット,pet owner（ペットの飼い主）
+1475,名詞,日常,camera,カメラ,digital camera（デジタルカメラ）
+1476,名詞,日常,newspaper,新聞,daily newspaper（日刊紙）
+1477,名詞,日常,magazine,雑誌,monthly magazine（月刊誌）
+1478,名詞,日常,mirror,鏡,look in the mirror（鏡を見る）
+1479,名詞,日常,clock,時計、置き時計,wall clock（壁掛け時計）
+1480,名詞,日常,sofa,ソファー,leather sofa（革張りソファー）
+1481,名詞,日常,money,お金、資金,※不可算／save money（お金を貯める）
+1482,名詞,物流,throughput,一定期間の処理量・取扱量,increase warehouse throughput
+1483,名詞,物流,transshipment,積み替え輸送,transshipment port
+1484,名詞,製造,calibration,較正・調整,calibration certificate
+1485,名詞,製造,workmanship,技能・仕上がりの質,quality workmanship
+1486,名詞,IT,firmware,ファームウェア,firmware update
+1487,名詞,IT,latency,遅延・応答待ち時間,low latency
+1488,名詞,施設,atrium,吹き抜けのホール,building atrium
+1489,名詞,施設,stairwell,階段室,emergency stairwell
+1490,名詞,交通,concourse,コンコース・中央ホール,airport concourse
+1491,名詞,交通,roundabout,環状交差点・ロータリー,at the roundabout
+1492,名詞,宿泊,wardrobe,洋服ダンス・ワードローブ,in the wardrobe
+1493,名詞,飲食,cutlery,ナイフ・フォーク・スプーン類,set out the cutlery
+1494,名詞,飲食,garnish,付け合わせ・料理の飾り,with a parsley garnish
+1495,名詞,小売,markdown,値下げ・値下げ幅,a 20% markdown
+1496,名詞,小売,footfall,来店者数・通行量,increase footfall
+1497,名詞,医療,outpatient,外来患者,outpatient clinic
+1498,名詞,医療,bandage,包帯,apply a bandage
+1499,名詞,環境,compost,堆肥,compost bin
+1500,名詞,日常,keychain,キーホルダー,attach it to a keychain
+1501,動詞,会議,convene,会議を招集する・開く,convene a meeting（会議を開く）
+1502,動詞,会議,chair,議長・司会を務める,chair the meeting（会議の議長を務める）
+1503,動詞,会議,preside,主宰する,preside over the meeting（会議を主宰する）
+1504,動詞,会議,moderate,司会・進行を務める,moderate a panel discussion（討論会の進行を務める）
+1505,動詞,会議,discuss,議論する・話し合う,discuss A with 人（×discuss about A）
+1506,動詞,会議,propose,提案する,propose -ing／propose that SV
+1507,動詞,会議,deliberate,慎重に検討する,deliberate over the issue（問題を熟考する）
+1508,動詞,会議,brainstorm,アイデアを出し合う,brainstorm ideas（アイデアを出し合う）
+1509,動詞,会議,brief,簡潔に説明する,brief 人 on 事（人に事を簡潔に説明する）
+1510,動詞,会議,debrief,報告を受ける・反省会をする,debrief the team after the event
+1511,動詞,会議,recap,要約して振り返る,recap the main points（要点を振り返る）
+1512,動詞,会議,circulate,回覧する・配布する,circulate a memo to staff
+1513,動詞,会議,meet,会う・満たす,meet with 人／meet requirements（要件を満たす）
+1514,動詞,会議,confer,協議する,confer with colleagues（同僚と協議する）
+1515,動詞,会議,contribute,貢献する・意見を出す,contribute to the discussion
+1516,動詞,会議,introduce,紹介する・導入する,introduce a speaker／introduce a new system
+1517,動詞,会議,question,質問する・疑問視する,question the decision（決定に疑問を呈する）
+1518,動詞,会議,object,反対する,object to the plan（計画に反対する）
+1519,動詞,会議,oppose,反対する,oppose the merger（合併に反対する）
+1520,動詞,会議,reach,達する・連絡を取る,reach an agreement／reach 人 by phone
+1521,動詞,会議,agree,同意する,agree with 人／agree to 条件／agree on 事
+1522,動詞,会議,decide,決定する,decide on A／decide to do
+1523,動詞,会議,interrupt,遮る・中断する,interrupt the speaker（話し手を遮る）
+1524,動詞,会議,prepare,準備する,prepare for 会議／prepare a report
+1525,動詞,会議,set,設定する・定める,set a deadline／set goals
+1526,動詞,会議,direct,指示する・向ける,direct questions to 人
+1527,動詞,会議,mediate,仲裁・調停する,mediate a dispute（紛争を調停する）
+1528,動詞,会議,finalize,最終決定する,finalize the agenda／finalize details
+1529,動詞,会議,record,記録する,record the minutes（議事録を取る）
+1530,動詞,連絡,respond,返答する・対応する,respond to an email／respond promptly
+1531,動詞,連絡,send,送る,send A to 人
+1532,動詞,連絡,receive,受け取る,receive a reply（返信を受け取る）
+1533,動詞,連絡,edit,編集する,edit a document（文書を編集する）
+1534,動詞,連絡,proofread,校正する,proofread the draft（原稿を校正する）
+1535,動詞,連絡,update,更新する・最新情報を知らせる,update 人 on 事
+1536,動詞,連絡,apologize,謝罪する,apologize for 事／apologize to 人
+1537,動詞,連絡,welcome,歓迎する,welcome 人 to 場所
+1538,動詞,連絡,explain,説明する,explain A to 人（×explain 人 A）
+1539,動詞,連絡,describe,説明する・描写する,describe A as B（AをBと説明する）
+1540,動詞,連絡,state,述べる,state that SV（〜と述べる）
+1541,動詞,連絡,declare,宣言する・申告する,declare that SV／declare bankruptcy
+1542,動詞,連絡,ask,尋ねる・依頼する,ask 人 for 事／ask 人 to do
+1543,動詞,連絡,answer,答える・応答する,answer questions／answer the phone
+1544,動詞,連絡,retrieve,取り出す・検索する,retrieve data（データを取り出す）
+1545,動詞,連絡,correct,訂正する,correct an error（誤りを訂正する）
+1546,動詞,連絡,translate,翻訳する,translate A into Japanese
+1547,動詞,連絡,interpret,通訳する・解釈する,interpret for 人／interpret the results
+1548,動詞,連絡,cite,引用する,cite a source（出典を引用する）
+1549,動詞,連絡,suggest,提案する・示唆する,suggest -ing／suggest that SV
+1550,動詞,連絡,warn,警告する,warn 人 about 事／warn 人 not to do
+1551,動詞,連絡,alert,知らせる・警戒させる,alert 人 to 事
+1552,動詞,連絡,prompt,促す,prompt 人 to do
+1553,動詞,連絡,urge,強く促す,urge 人 to do
+1554,動詞,連絡,accept,受け入れる・引き受ける,accept an offer／accept responsibility
+1555,動詞,連絡,refuse,断る・拒否する,refuse to do（〜することを断る）
+1556,動詞,連絡,communicate,連絡を取り合う・伝える,communicate with 人
+1557,動詞,連絡,express,表現する・表明する,express concern／express interest in 〜
+1558,動詞,連絡,require,要求する・必要とする,require 人 to do／be required to do
+1559,動詞,連絡,reject,却下する・拒否する,reject a proposal／reject an application
+1560,動詞,連絡,complain,苦情を言う,complain about 事／complain to 人
+1561,動詞,人事,train,訓練する・研修する,train new employees／train 人 to do
+1562,動詞,人事,coach,指導する,coach staff（スタッフを指導する）
+1563,動詞,人事,demote,降格させる,be demoted to 役職
+1564,動詞,人事,reassign,配置転換する,reassign 人 to 部署
+1565,動詞,人事,outsource,外注する,outsource work to 業者
+1566,動詞,人事,downsize,規模を縮小する・人員を削減する,downsize the workforce
+1567,動詞,人事,fire,解雇する,fire an employee（従業員を解雇する）
+1568,動詞,人事,suspend,一時停止する・停職させる,suspend 人 from duty
+1569,動詞,人事,reinstate,復職させる・復活させる,reinstate an employee
+1570,動詞,人事,rehire,再雇用する,rehire former employees
+1571,動詞,人事,shortlist,最終候補に残す,shortlist candidates（候補者を絞る）
+1572,動詞,人事,onboard,新入社員を受け入れる・研修する,onboard new hires
+1573,動詞,人事,orient,慣れさせる・方向づける,orient new employees
+1574,動詞,人事,enroll,登録する・入会する,enroll in a course（講座に登録する）
+1575,動詞,人事,certify,認定する・証明する,certify 人 as 資格
+1576,動詞,人事,recognize,認める・表彰する,recognize 人 for achievement
+1577,動詞,人事,praise,称賛する,praise 人 for 事
+1578,動詞,人事,discipline,懲戒する・訓練する,discipline an employee
+1579,動詞,人事,empower,権限を与える,empower employees to do
+1580,動詞,人事,grade,評価する・等級づける,grade performance（業績を評価する）
+1581,動詞,人事,rank,順位づける・位置づける,rank 人 as 〜／rank among 〜
+1582,動詞,人事,develop,育成する・開発する,develop skills／develop a product
+1583,動詞,人事,advance,前進する・昇進する,advance one's career／advance to 役職
+1584,動詞,人事,progress,進歩する・進展する,progress toward 目標
+1585,動詞,人事,succeed,成功する・後任になる,succeed in -ing／succeed 人 as 役職
+1586,動詞,人事,cover,代わりを務める・対象とする,cover for 人／cover shifts
+1587,動詞,人事,quit,辞める,quit one's job（仕事を辞める）
+1588,動詞,人事,cooperate,協力する,cooperate with 人
+1589,動詞,人事,apply,応募する・適用する,apply for a position／apply to 人・事
+1590,動詞,人事,graduate,卒業する,graduate from 大学
+1591,動詞,人事,seek,求める・探す,seek employment／seek advice
+1592,動詞,人事,pursue,追求する・目指す,pursue a career（キャリアを追求する）
+1593,動詞,人事,perform,実行する・果たす,perform duties／perform well
+1594,動詞,人事,fulfill,果たす・満たす,fulfill responsibilities／fulfill an order
+1595,動詞,人事,handle,扱う・対処する,handle complaints／handle a task
+1596,動詞,人事,entitle,資格・権利を与える,be entitled to 名詞・do
+1597,動詞,経営,strategize,戦略を立てる,strategize for growth
+1598,動詞,経営,restructure,再編する,restructure the organization
+1599,動詞,経営,diversify,多角化する,diversify the business／diversify into 新分野
+1600,動詞,経営,outperform,業績で上回る,outperform competitors（競合を上回る）
+1601,動詞,経営,dominate,支配する・優位を占める,dominate the market（市場を支配する）
+1602,動詞,経営,penetrate,参入する・浸透する,penetrate a new market
+1603,動詞,経営,enter,参入する・入る,enter a market／enter into an agreement
+1604,動詞,経営,innovate,革新する,innovate to stay competitive
+1605,動詞,経営,maximize,最大化する,maximize profits／maximize efficiency
+1606,動詞,経営,design,設計する・デザインする,design a product／design a system
+1607,動詞,経営,create,創造する・作る,create jobs／create value
+1608,動詞,経営,build,築く・構築する,build a brand／build relationships
+1609,動詞,経営,grow,成長する・増やす,grow sales／grow by 割合
+1610,動詞,経営,shrink,縮小する,the market shrank（市場が縮小した）
+1611,動詞,経営,recover,回復する・取り戻す,recover from a downturn／recover losses
+1612,動詞,経営,soar,急騰する・急増する,prices soared（価格が急騰した）
+1613,動詞,経営,plummet,急落する,sales plummeted（売上が急落した）
+1614,動詞,経営,fall,下落する・下がる,fall by 割合／fall to 数値
+1615,動詞,経営,rise,上昇する,rise by 割合／rise to 数値
+1616,動詞,経営,increase,増加する・増やす,increase by 割合／increase sales
+1617,動詞,経営,scale,拡大する・規模を調整する,scale up operations（事業を拡大する）
+1618,動詞,経営,divest,売却する・処分する,divest assets（資産を売却する）
+1619,動詞,経営,dispose,処分する,dispose of 資産・廃棄物
+1620,動詞,経営,liquidate,清算する・現金化する,liquidate assets（資産を現金化する）
+1621,動詞,経営,run,経営する・運営する,run a business（事業を経営する）
+1622,動詞,経営,govern,統治する・管理する,govern the company
+1623,動詞,経営,regulate,規制する,regulate the industry（業界を規制する）
+1624,動詞,経営,modernize,近代化する,modernize facilities（設備を近代化する）
+1625,動詞,経営,standardize,標準化する,standardize procedures（手順を標準化する）
+1626,動詞,経営,customize,カスタマイズする・特注する,customize a product for 顧客
+1627,動詞,経営,predict,予測する,predict growth（成長を予測する）
+1628,動詞,経営,measure,測定する,measure performance（業績を測定する）
+1629,動詞,経営,track,追跡する・把握する,track progress／track sales
+1630,動詞,経営,attain,達成する・得る,attain a goal（目標を達成する）
+1631,動詞,経営,secure,確保する,secure funding／secure a contract
+1632,動詞,経営,obtain,得る・入手する,obtain approval／obtain a license
+1633,動詞,経営,fail,失敗する,fail to do（〜し損なう）
+1634,動詞,営業,sell,売る,sell A to 人／sell out（売り切れる）
+1635,動詞,営業,buy,買う,buy A from 人／buy in bulk（まとめ買いする）
+1636,動詞,営業,market,売り込む・販売する,market a product to 顧客層
+1637,動詞,営業,solicit,勧誘する・求める,solicit feedback／solicit orders
+1638,動詞,営業,canvass,勧誘して回る,canvass potential customers
+1639,動詞,営業,upsell,上位商品を勧める,upsell customers to 上位プラン
+1640,動詞,営業,cross-sell,関連商品を勧める,cross-sell related products
+1641,動詞,営業,close,成約する・閉める,close a deal／close a sale
+1642,動詞,営業,win,獲得する・勝つ,win a contract／win new customers
+1643,動詞,営業,lose,失う,lose customers／lose money
+1644,動詞,営業,reorder,再注文する,reorder supplies（備品を再注文する）
+1645,動詞,営業,restock,補充する・再入荷する,restock shelves（棚に補充する）
+1646,動詞,営業,publicize,宣伝する・公表する,publicize an event
+1647,動詞,営業,unveil,発表する・公開する,unveil a new model
+1648,動詞,営業,package,包装する・パッケージ化する,package products／package a service
+1649,動詞,営業,wrap,包む・包装する,wrap a gift／wrap up a deal（取引をまとめる）
+1650,動詞,営業,donate,寄付する,donate money to 団体
+1651,動詞,営業,downgrade,格下げする・下位プランに変更する,downgrade a plan
+1652,動詞,営業,undercut,値下げして競合を下回る,undercut competitors' prices
+1653,動詞,営業,outsell,売り勝つ・より売れる,outsell rival products
+1654,動詞,営業,overcharge,過大に請求する,overcharge 人 for 事
+1655,動詞,営業,prepay,前払いする,prepay for services
+1656,動詞,営業,browse,閲覧する・見て回る,browse products online
+1657,動詞,営業,shop,買い物する,shop online／shop for 事
+1658,動詞,営業,choose,選ぶ,choose A over B／choose to do
+1659,動詞,営業,prefer,好む・優先する,prefer A to B／prefer to do
+1660,動詞,営業,consume,消費する,consume energy／consume goods
+1661,動詞,営業,join,加入する・参加する,join a loyalty program
+1662,動詞,財務,spend,使う・費やす,spend money on 事／spend 時間 -ing
+1663,動詞,財務,save,貯める・節約する,save money／save on costs
+1664,動詞,財務,borrow,借りる,borrow money from 銀行
+1665,動詞,財務,lend,貸す,lend 人 金額／lend A to 人
+1666,動詞,財務,calculate,計算する,calculate the total cost
+1667,動詞,財務,withhold,源泉徴収する・差し控える,withhold taxes from pay
+1668,動詞,財務,remit,送金する,remit payment to 人
+1669,動詞,財務,reconcile,照合する・調整する,reconcile accounts（口座を照合する）
+1670,動詞,財務,disclose,開示する,disclose financial information
+1671,動詞,財務,repay,返済する,repay a loan（融資を返済する）
+1672,動詞,財務,default,債務不履行になる,default on a loan
+1673,動詞,財務,insure,保険をかける,insure property against 損害
+1674,動詞,財務,underwrite,引き受ける・保証する,underwrite a loan／underwrite shares
+1675,動詞,財務,depreciate,減価償却する・価値が下がる,assets depreciate over time
+1676,動詞,財務,appreciate,価値が上がる・感謝する,property appreciated／appreciate 人's help
+1677,動詞,財務,levy,課す・徴収する,levy a tax on 事
+1678,動詞,財務,capitalize,資本化する・活用する,capitalize on an opportunity
+1679,動詞,財務,amortize,償却する・分割返済する,amortize a loan over 期間
+1680,動詞,財務,accrue,発生する・計上する,interest accrues（利息が発生する）
+1681,動詞,財務,defer,繰り延べる・延期する,defer payment（支払いを繰り延べる）
+1682,動詞,財務,collect,回収する・集める,collect payment／collect data
+1683,動詞,財務,absorb,吸収する・負担する,absorb costs（費用を負担する）
+1684,動詞,財務,offset,相殺する,offset losses with profits
+1685,動詞,財務,wire,電信送金する,wire funds to 口座
+1686,動詞,財務,trade,取引する,trade stocks／trade with 企業
+1687,動詞,財務,speculate,投機する・推測する,speculate in stocks／speculate about 事
+1688,動詞,財務,mature,満期になる・成熟する,bonds mature in 年
+1689,動詞,契約,amend,修正する・改正する,amend the terms（条件を修正する）
+1690,動詞,契約,violate,違反する,violate regulations／violate the terms
+1691,動詞,契約,bind,拘束する・義務づける,be bound by the agreement
+1692,動詞,契約,obligate,義務づける,be obligated to do
+1693,動詞,契約,subcontract,下請けに出す,subcontract work to 業者
+1694,動詞,契約,arbitrate,仲裁する,arbitrate a dispute（紛争を仲裁する）
+1695,動詞,契約,litigate,訴訟する,litigate a claim
+1696,動詞,契約,sue,訴える,sue 人 for 損害
+1697,動詞,契約,expire,期限が切れる・満了する,the contract expires on 日付
+1698,動詞,契約,stipulate,規定する,stipulate that SV／as stipulated in 契約
+1699,動詞,契約,define,定義する・明確にする,define the terms（用語を定義する）
+1700,動詞,契約,ratify,批准する・承認する,ratify an agreement
+1701,動詞,契約,validate,有効にする・検証する,validate a ticket／validate data
+1702,動詞,契約,revoke,取り消す・無効にする,revoke a license（許可を取り消す）
+1703,動詞,契約,rescind,解除する・取り消す,rescind a contract
+1704,動詞,契約,indemnify,補償する,indemnify 人 against 損害
+1705,動詞,契約,commit,約束する・関与する,commit to 名詞・-ing／commit oneself to 〜
+1706,動詞,契約,undertake,引き受ける・着手する,undertake a project／undertake to do
+1707,動詞,契約,assume,引き受ける・想定する,assume responsibility／assume that SV
+1708,動詞,契約,concede,譲歩する・認める,concede a point／concede defeat
+1709,動詞,契約,penalize,罰する・不利に扱う,penalize 人 for 違反
+1710,動詞,契約,abide,従う・守る,abide by the rules（規則に従う）
+1711,動詞,契約,adhere,固守する・従う,adhere to guidelines
+1712,動詞,契約,conform,適合する・従う,conform to standards
+1713,動詞,契約,observe,遵守する・観察する,observe regulations（規則を遵守する）
+1714,動詞,契約,infringe,侵害する,infringe on rights／infringe a patent
+1715,動詞,製造・物流,produce,製造する、生産する,produce goods（製品を生産する）
+1716,動詞,製造・物流,fabricate,製作する、組み立てる,fabricate metal parts（金属部品を製作する）
+1717,動詞,製造・物流,weld,溶接する,weld steel pipes（鋼管を溶接する）
+1718,動詞,製造・物流,refine,精製する,refine crude oil（原油を精製する）
+1719,動詞,製造・物流,pack,詰める、梱包する,pack items in a box（箱に品物を詰める）
+1720,動詞,製造・物流,sort,分類する、仕分ける,sort mail by department（部署別に仕分ける）
+1721,動詞,製造・物流,unload,荷を下ろす,unload cargo from a truck（トラックから荷を下ろす）
+1722,動詞,製造・物流,lift,持ち上げる,lift heavy boxes（重い箱を持ち上げる）
+1723,動詞,製造・物流,carry,運ぶ、携帯する,carry luggage（荷物を運ぶ）
+1724,動詞,製造・物流,convey,運ぶ、伝える,convey a message（伝言を伝える）
+1725,動詞,製造・物流,replenish,補給する、補充する,replenish inventory（在庫を補充する）
+1726,動詞,製造・物流,count,数える,count inventory（在庫を数える）
+1727,動詞,製造・物流,weigh,重さを量る,weigh luggage（荷物の重さを量る）
+1728,動詞,製造・物流,test,試験する、検査する,test product quality（製品品質を検査する）
+1729,動詞,製造・物流,calibrate,校正する、調整する,calibrate equipment（機器を校正する）
+1730,動詞,製造・物流,disassemble,分解する,disassemble a machine（機械を分解する）
+1731,動詞,製造・物流,fasten,締める、固定する,fasten a seat belt（シートベルトを締める）
+1732,動詞,製造・物流,tighten,締める,tighten a screw（ねじを締める）
+1733,動詞,製造・物流,loosen,緩める,loosen a bolt（ボルトを緩める）
+1734,動詞,製造・物流,detach,取り外す,detach a cable（ケーブルを取り外す）
+1735,動詞,製造・物流,connect,接続する、つなぐ,connect A to B／connect to the network
+1736,動詞,製造・物流,disconnect,接続を切る、切断する,disconnect the power supply（電源を切る）
+1737,動詞,製造・物流,mount,取り付ける、据え付ける,mount a monitor on the wall（壁に取り付ける）
+1738,動詞,製造・物流,lubricate,潤滑油を差す,lubricate moving parts（可動部に油を差す）
+1739,動詞,製造・物流,polish,磨く,polish the surface（表面を磨く）
+1740,動詞,製造・物流,trim,切り整える,trim excess material（余分な材料を切り取る）
+1741,動詞,製造・物流,fold,折る、折りたたむ,fold a brochure（パンフレットを折る）
+1742,動詞,製造・物流,pour,注ぐ,pour water into a glass（グラスに水を注ぐ）
+1743,動詞,製造・物流,blend,混ぜ合わせる,blend ingredients（材料を混ぜ合わせる）
+1744,動詞,製造・物流,sift,ふるいにかける,sift flour（小麦粉をふるう）
+1745,動詞,製造・物流,cool,冷やす、冷める,let it cool（冷ます）／cool down
+1746,動詞,製造・物流,heat,加熱する、暖める,heat up a meal（食事を温める）
+1747,動詞,IT・通信,uninstall,アンインストールする,uninstall software（ソフトを削除する）
+1748,動詞,IT・通信,configure,設定する,configure settings（設定を行う）
+1749,動詞,IT・通信,restart,再起動する,restart a computer（パソコンを再起動する）
+1750,動詞,IT・通信,scroll,スクロールする,scroll down（下にスクロールする）
+1751,動詞,IT・通信,type,入力する、タイプする,type a password（パスワードを入力する）
+1752,動詞,IT・通信,print,印刷する,print a document（書類を印刷する）
+1753,動詞,IT・通信,scan,スキャンする,scan a barcode（バーコードを読み取る）
+1754,動詞,IT・通信,paste,貼り付ける,copy and paste（コピー＆ペースト）
+1755,動詞,IT・通信,delete,削除する,delete a file（ファイルを削除する）
+1756,動詞,IT・通信,encrypt,暗号化する,encrypt data（データを暗号化する）
+1757,動詞,IT・通信,protect,保護する,protect personal information（個人情報を保護する）
+1758,動詞,IT・通信,search,検索する、探す,search for information（情報を探す）
+1759,動詞,IT・通信,synchronize,同期する,synchronize devices（機器を同期する）
+1760,動詞,IT・通信,debug,デバッグする,debug software（ソフトの不具合を直す）
+1761,動詞,IT・通信,deploy,展開する、配備する,deploy software／deploy staff
+1762,動詞,IT・通信,migrate,移行する,migrate to a new system（新システムへ移行する）
+1763,動詞,IT・通信,integrate,統合する,integrate A into B（AをBに統合する）
+1764,動詞,IT・通信,digitize,デジタル化する,digitize records（記録をデジタル化する）
+1765,動詞,IT・通信,convert,変換する,convert A into B（AをBに変換する）
+1766,動詞,IT・通信,compress,圧縮する,compress a file（ファイルを圧縮する）
+1767,動詞,IT・通信,highlight,強調表示する,highlight key points（要点を強調する）
+1768,動詞,IT・通信,format,書式設定する,format a document（書類の書式を整える）
+1769,動詞,IT・通信,troubleshoot,問題を解決する,troubleshoot a network problem（問題に対処する）
+1770,動詞,IT・通信,crash,故障する、衝突する,the system crashes（システムが落ちる）
+1771,動詞,IT・通信,stream,ストリーミング配信する,stream video（動画を配信・視聴する）
+1772,動詞,施設・設備,demolish,解体する、取り壊す,demolish an old building（古い建物を取り壊す）
+1773,動詞,施設・設備,clean,掃除する、きれいにする,clean the office（事務所を掃除する）
+1774,動詞,施設・設備,sweep,掃く,sweep the floor（床を掃く）
+1775,動詞,施設・設備,mop,モップで拭く,mop the floor（床をモップで拭く）
+1776,動詞,施設・設備,vacuum,掃除機をかける,vacuum the carpet（カーペットに掃除機をかける）
+1777,動詞,施設・設備,dust,ほこりを払う,dust shelves（棚のほこりを払う）
+1778,動詞,施設・設備,wipe,拭く,wipe a table（テーブルを拭く）
+1779,動詞,施設・設備,wash,洗う,wash dishes／wash hands
+1780,動詞,施設・設備,paint,塗装する、描く,paint walls（壁を塗る）
+1781,動詞,施設・設備,furnish,家具を備える,furnish an office（事務所に家具を備える）
+1782,動詞,施設・設備,decorate,装飾する,decorate a lobby（ロビーを飾る）
+1783,動詞,施設・設備,illuminate,照らす,illuminate a room（部屋を照らす）
+1784,動詞,施設・設備,ventilate,換気する,ventilate a room（部屋を換気する）
+1785,動詞,施設・設備,lock,施錠する,lock the door（ドアに鍵をかける）
+1786,動詞,施設・設備,unlock,解錠する,unlock a door（ドアの鍵を開ける）
+1787,動詞,施設・設備,open,開く、開店する,open at 9 a.m.（午前9時に開店する）
+1788,動詞,施設・設備,shut,閉める,shut down operations（操業を停止する）
+1789,動詞,施設・設備,guard,警備する、守る,guard the entrance（入口を警備する）
+1790,動詞,施設・設備,patrol,巡回する,patrol the premises（敷地内を巡回する）
+1791,動詞,施設・設備,fix,修理する、固定する,fix a leak（漏れを修理する）
+1792,動詞,施設・設備,leak,漏れる,leak water（水が漏れる）
+1793,動詞,施設・設備,clog,詰まらせる,clog a drain（排水口を詰まらせる）
+1794,動詞,施設・設備,flush,水を流す,flush a toilet（トイレの水を流す）
+1795,動詞,施設・設備,drain,排水する,drain water（水を排水する）
+1796,動詞,施設・設備,pave,舗装する,pave a road（道路を舗装する）
+1797,動詞,施設・設備,mow,芝を刈る,mow the lawn（芝生を刈る）
+1798,動詞,施設・設備,prune,剪定する,prune trees（木を剪定する）
+1799,動詞,施設・設備,water,水をやる,water plants（植物に水をやる）
+1800,動詞,施設・設備,enlarge,拡大する,enlarge a facility（施設を拡大する）
+1801,動詞,施設・設備,remodel,改装する,remodel a kitchen（台所を改装する）
+1802,動詞,施設・設備,occupy,占有する、占める,occupy an office（事務所を占める）
+1803,動詞,施設・設備,vacate,明け渡す,vacate the premises（建物を明け渡す）
+1804,動詞,施設・設備,reside,居住する,reside in Tokyo（東京に住む）
+1805,動詞,交通・移動,travel,旅行する,travel on business（出張する）
+1806,動詞,交通・移動,depart,出発する,depart from Tokyo／depart for Osaka
+1807,動詞,交通・移動,arrive,到着する,arrive at the airport（空港に着く）
+1808,動詞,交通・移動,embark,乗船する、始める,embark on a project（事業に着手する）
+1809,動詞,交通・移動,disembark,降りる,disembark from a plane（飛行機を降りる）
+1810,動詞,交通・移動,fly,飛ぶ、飛行機で行く,fly to New York（ニューヨークへ飛ぶ）
+1811,動詞,交通・移動,drive,運転する,drive a car（車を運転する）
+1812,動詞,交通・移動,ride,乗る,ride a bus／ride a bicycle
+1813,動詞,交通・移動,accelerate,加速する,accelerate growth（成長を加速させる）
+1814,動詞,交通・移動,steer,操縦する、向ける,steer a vehicle（車両を操縦する）
+1815,動詞,交通・移動,navigate,進む、操作する,navigate a website（サイト内を移動する）
+1816,動詞,交通・移動,reroute,経路を変更する,reroute traffic（交通を迂回させる）
+1817,動詞,交通・移動,cross,横断する,cross the street（通りを渡る）
+1818,動詞,交通・移動,overtake,追い越す,overtake a car（車を追い越す）
+1819,動詞,交通・移動,proceed,進む、続ける,proceed to checkout／proceed with a plan
+1820,動詞,交通・移動,tour,見学する、旅行する,tour a factory（工場を見学する）
+1821,動詞,交通・移動,walk,歩く,walk to the station（駅まで歩く）
+1822,動詞,交通・移動,cycle,自転車に乗る,cycle to work（自転車で通勤する）
+1823,動詞,交通・移動,sail,航行する、出航する,sail across the bay（湾を渡る）
+1824,動詞,交通・移動,land,着陸する、上陸する,land at an airport（空港に着陸する）
+1825,動詞,交通・移動,approach,近づく、取り組む,approach a problem（問題に取り組む）
+1826,動詞,交通・移動,follow,従う、ついていく,follow instructions（指示に従う）
+1827,動詞,交通・移動,turn,曲がる、回す,turn left at the corner（角を左折する）
+1828,動詞,交通・移動,reverse,後退する、覆す,reverse a decision（決定を覆す）
+1829,動詞,交通・移動,tow,牽引する,tow a vehicle（車両を牽引する）
+1830,動詞,交通・移動,refuel,給油する,refuel an aircraft（航空機に給油する）
+1831,動詞,交通・移動,book,予約する,book a flight／book a room
+1832,動詞,日常・生活,dine,食事する,dine out（外食する）
+1833,動詞,日常・生活,cook,料理する,cook dinner（夕食を作る）
+1834,動詞,日常・生活,bake,焼く,bake bread（パンを焼く）
+1835,動詞,日常・生活,boil,茹でる、沸騰する,boil water（水を沸かす）
+1836,動詞,日常・生活,taste,味がする、味見する,taste delicious（おいしい味がする）
+1837,動詞,日常・生活,wake,目覚める、起こす,wake up early（早く起きる）
+1838,動詞,日常・生活,rest,休む,rest for a while（しばらく休む）
+1839,動詞,日常・生活,relax,くつろぐ,relax at home（家でくつろぐ）
+1840,動詞,日常・生活,exercise,運動する,exercise regularly（定期的に運動する）
+1841,動詞,日常・生活,stretch,伸ばす、ストレッチする,stretch before exercising（運動前に伸ばす）
+1842,動詞,日常・生活,shower,シャワーを浴びる,take a shower（シャワーを浴びる）
+1843,動詞,日常・生活,wear,着ている,wear a uniform（制服を着ている）
+1844,動詞,日常・生活,pay,支払う,pay for lunch／pay a bill
+1845,動詞,日常・生活,bring,持ってくる,bring documents to a meeting（会議に書類を持参する）
+1846,動詞,日常・生活,help,助ける,help 人 do／help 人 with ~
+1847,動詞,日常・生活,listen,聞く,listen to music（音楽を聞く）
+1848,動詞,日常・生活,learn,学ぶ,learn how to do（やり方を学ぶ）
+1849,動詞,日常・生活,teach,教える,teach 人 how to do（人にやり方を教える）
+1850,動詞,日常・生活,practice,練習する,practice speaking（話す練習をする）
+1851,動詞,日常・生活,remember,覚えている、思い出す,remember to do（忘れずにする）／remember -ing（したことを覚えている）
+1852,動詞,日常・生活,forget,忘れる,forget to do（し忘れる）
+1853,動詞,日常・生活,wait,待つ,wait for a bus（バスを待つ）
+1854,動詞,日常・生活,greet,挨拶する,greet guests（客を迎える）
+1855,動詞,日常・生活,thank,感謝する,thank 人 for ~（〜について感謝する）
+1856,動詞,日常・生活,celebrate,祝う,celebrate an anniversary（記念日を祝う）
+1857,動詞,日常・生活,enjoy,楽しむ,enjoy -ing（〜するのを楽しむ）
+1858,動詞,日常・生活,find,見つける,find a solution（解決策を見つける）
+1859,動詞,分析・改善・変化,compute,計算する,compute the total（合計を計算する）
+1860,動詞,分析・改善・変化,investigate,調査する,investigate a complaint（苦情を調査する）
+1861,動詞,分析・改善・変化,consider,検討する、みなす,consider -ing（〜を検討する）
+1862,動詞,分析・改善・変化,stabilize,安定させる、安定する,stabilize prices（価格を安定させる）
+1863,動詞,分析・改善・変化,vary,異なる、変化する,vary by location（場所によって異なる）
+1864,動詞,分析・改善・変化,change,変える、変わる,change A into B／change one's mind
+1865,動詞,分析・改善・変化,alter,変更する,alter a plan（計画を変更する）
+1866,動詞,分析・改善・変化,switch,切り替える,switch to a new system（新システムに切り替える）
+1867,動詞,分析・改善・変化,evolve,進化する、発展する,evolve over time（時とともに発展する）
+1868,動詞,分析・改善・変化,deteriorate,悪化する,conditions deteriorate（状況が悪化する）
+1869,動詞,分析・改善・変化,worsen,悪化させる、悪化する,worsen the situation（状況を悪化させる）
+1870,動詞,分析・改善・変化,solve,解決する,solve a problem（問題を解決する）
+1871,動詞,分析・改善・変化,tackle,取り組む,tackle an issue（課題に取り組む）
+1872,動詞,分析・改善・変化,simplify,簡素化する,simplify procedures（手順を簡素化する）
+1873,動詞,分析・改善・変化,strengthen,強化する,strengthen security（セキュリティを強化する）
+1874,動詞,分析・改善・変化,weaken,弱める、弱まる,weaken demand（需要を弱める）
+1875,動詞,分析・改善・変化,extend,延長する、伸ばす,extend a deadline（期限を延長する）
+1876,動詞,分析・改善・変化,shorten,短縮する,shorten delivery time（配送時間を短縮する）
+1877,動詞,分析・改善・変化,lengthen,長くする,lengthen a contract period（契約期間を長くする）
+1878,動詞,分析・改善・変化,widen,広げる,widen the gap（差を広げる）
+1879,動詞,分析・改善・変化,narrow,狭める、絞る,narrow down options（選択肢を絞る）
+1880,動詞,分析・改善・変化,deepen,深める,deepen understanding（理解を深める）
+1881,動詞,分析・改善・変化,broaden,広げる,broaden one's experience（経験を広げる）
+1882,動詞,分析・改善・変化,slow,遅くする、鈍る,slow down growth（成長を鈍らせる）
+1883,動詞,分析・改善・変化,cause,引き起こす,cause delays（遅延を引き起こす）
+1884,動詞,分析・改善・変化,affect,影響する,affect sales（売上に影響する）※effectは名詞
+1885,動詞,分析・改善・変化,influence,影響する,influence decisions（決定に影響する）
+1886,動詞,分析・改善・変化,result,結果として生じる,result in ~（〜という結果になる）／result from ~
+1887,動詞,分析・改善・変化,depend,依存する、次第である,depend on ~（〜次第である）
+1888,動詞,分析・改善・変化,reveal,明らかにする,reveal results（結果を明らかにする）
+1889,動詞,分析・改善・変化,prove,証明する、判明する,prove effective（効果的だと判明する）
+1890,動詞,分析・改善・変化,differ,異なる,differ from ~（〜と異なる）
+1891,動詞,会議,reconvene,再び招集する・再開する,reconvene the meeting（会議を再開する）
+1892,動詞,会議,abstain,棄権する・控える,abstain from voting（投票を棄権する）
+1893,動詞,会議,dissent,反対意見を述べる,dissent from a decision（決定に反対する）
+1894,動詞,会議,concur,同意する,concur with the proposal（提案に同意する）
+1895,動詞,会議,interject,口を挟む・差し挟む,interject a comment（コメントを差し挟む）
+1896,動詞,会議,poll,意見調査をする,poll employees（従業員の意見を調査する）
+1897,動詞,会議,huddle,短時間集まって相談する,huddle with the team（チームで短く相談する）
+1898,動詞,会議,second,動議に賛成する,second a motion（動議に賛成する）
+1899,動詞,連絡,compose,作成する・書く,compose an email（メールを作成する）
+1900,動詞,連絡,text,テキストメッセージを送る,text a client（顧客にメッセージを送る）
+1901,動詞,連絡,relay,中継する・伝える,relay a message to the team（チームに伝言を伝える）
+1902,動詞,連絡,disseminate,広める・周知する,disseminate information（情報を周知する）
+1903,動詞,連絡,transcribe,文字起こしする,transcribe the minutes（議事録を文字起こしする）
+1904,動詞,連絡,annotate,注釈を付ける,annotate a document（文書に注釈を付ける）
+1905,動詞,連絡,liaise,連絡調整する,liaise with the department（部署と連絡調整する）
+1906,動詞,連絡,reconfirm,再確認する,reconfirm a reservation（予約を再確認する）
+1907,動詞,人事,backfill,欠員を補充する,backfill a vacancy（欠員を補充する）
+1908,動詞,人事,upskill,技能を向上させる,upskill employees（従業員の技能を高める）
+1909,動詞,人事,reskill,新しい技能を習得させる,reskill the workforce（従業員に新技能を習得させる）
+1910,動詞,人事,reprimand,叱責する・注意する,reprimand an employee for lateness（遅刻で従業員を注意する）
+1911,動詞,人事,vest,権利が確定する,benefits vest after three years（給付の権利が3年後に確定する）
+1912,動詞,人事,offboard,退職手続きを行う,offboard a departing employee（退職者の手続きを行う）
+1913,動詞,人事,headhunt,引き抜く・ヘッドハンティングする,headhunt an executive（幹部を引き抜く）
+1914,動詞,人事,vet,審査する・精査する,vet candidates（候補者を審査する）
+1915,動詞,経営,formulate,策定する,formulate a strategy（戦略を策定する）
+1916,動詞,経営,devise,考案する,devise a plan（計画を考案する）
+1917,動詞,経営,centralize,中央集権化する・集約する,centralize operations（業務を集約する）
+1918,動詞,経営,decentralize,分散化する,decentralize decision-making（意思決定を分散化する）
+1919,動詞,経営,rebrand,ブランドを変更する,rebrand a product（製品のブランドを変更する）
+1920,動詞,経営,reposition,位置付けを変更する,reposition the brand（ブランドの位置付けを変える）
+1921,動詞,経営,pivot,方向転換する,pivot to online sales（オンライン販売へ方向転換する）
+1922,動詞,経営,rationalize,合理化する,rationalize operations（業務を合理化する）
+1923,動詞,営業,demo,実演する・デモを行う,demo new software（新ソフトのデモを行う）
+1924,動詞,営業,cold-call,飛び込みで電話営業する,cold-call prospects（見込み客に飛び込み電話をする）
+1925,動詞,営業,haggle,値段交渉をする,haggle over the price（価格を交渉する）
+1926,動詞,営業,barter,物々交換する,barter goods for services（商品とサービスを交換する）
+1927,動詞,営業,differentiate,差別化する,differentiate a product from competitors（製品を競合と差別化する）
+1928,動詞,営業,monetize,収益化する,monetize content（コンテンツを収益化する）
+1929,動詞,営業,commercialize,商品化する,commercialize new technology（新技術を商品化する）
+1930,動詞,営業,tout,宣伝する・売り込む,tout the benefits（利点を宣伝する）
+1931,動詞,財務,itemize,項目別に明細を示す,itemize expenses（経費を項目別に示す）
+1932,動詞,財務,tally,集計する,tally the costs（費用を集計する）
+1933,動詞,財務,refinance,借り換える,refinance a loan（ローンを借り換える）
+1934,動詞,財務,disburse,支払う・支出する,disburse funds（資金を支出する）
+1935,動詞,財務,foreclose,抵当権を実行する,foreclose on a property（不動産の抵当権を実行する）
+1936,動詞,財務,overpay,払い過ぎる,overpay a supplier（業者に払い過ぎる）
+1937,動詞,財務,forfeit,没収される・失う,forfeit a deposit（保証金を失う）
+1938,動詞,契約,enforce,執行する・強制する,enforce a contract（契約を執行する）
+1939,動詞,契約,countersign,連署する・副署する,countersign an agreement（契約書に連署する）
+1940,動詞,契約,initial,頭文字で署名する,initial each page（各ページに頭文字で署名する）
+1941,動詞,契約,notarize,公証する,notarize a document（文書を公証する）
+1942,動詞,契約,nullify,無効にする,nullify a contract（契約を無効にする）
+1943,動詞,契約,invalidate,無効にする,invalidate a clause（条項を無効にする）
+1944,動詞,契約,uphold,支持する・維持する,uphold an agreement（合意を維持する）
+1945,動詞,契約,redline,修正案を赤入れする,redline a draft contract（契約書案に赤入れする）
+1946,動詞,製造,solder,はんだ付けする,solder wires together（ワイヤーをはんだ付けする）
+1947,動詞,製造,forge,鍛造する；偽造する,forge steel／a signature（鋼を鍛造する／署名を偽造する）
+1948,動詞,製造,cast,鋳造する；投げる,cast iron parts；過去形・過去分詞もcast
+1949,動詞,製造,grind,研削する；挽く,grind coffee beans；過去形・過去分詞はground
+1950,動詞,製造,weave,織る,weave fabric；wove／woven
+1951,動詞,製造,stitch,縫う,stitch a seam（継ぎ目を縫う）
+1952,動詞,製造,dye,染める,dye fabric blue；dyed／dyeing
+1953,動詞,製造,laminate,ラミネート加工する；積層する,a laminated sheet（ラミネート加工したシート）
+1954,動詞,物流,palletize,パレットに積む,palletize cartons for shipment
+1955,動詞,物流,shelve,棚に置く；棚上げする,shelve books／a plan
+1956,動詞,物流,transship,積み替える,transship cargo at a port
+1957,動詞,物流,shrinkwrap,シュリンクラップで包装する,shrinkwrapped packages
+1958,動詞,物流,unpack,荷解きする,unpack a suitcase／boxes
+1959,動詞,物流,repack,詰め直す,repack damaged goods
+1960,動詞,IT,decrypt,復号する,decrypt a file／message
+1961,動詞,IT,compile,コンパイルする；まとめる,compile code／a report
+1962,動詞,IT,authenticate,認証する,authenticate a user／identity
+1963,動詞,IT,decompress,解凍する,decompress a ZIP file
+1964,動詞,IT,virtualize,仮想化する,virtualize a server
+1965,動詞,IT,cache,キャッシュに保存する,cache data for faster access
+1966,動詞,IT,rename,名前を変更する,rename a file
+1967,動詞,施設,refurbish,改装する；一新する,refurbish an office／hotel
+1968,動詞,施設,erect,建てる；設置する,erect a building／sign
+1969,動詞,施設,insulate,断熱する；絶縁する,insulate walls／wires
+1970,動詞,施設,fumigate,燻蒸消毒する,fumigate a warehouse
+1971,動詞,施設,sanitize,衛生処理する,sanitize equipment／surfaces
+1972,動詞,施設,disinfect,消毒する,disinfect a room／hands
+1973,動詞,施設,repaint,塗り直す,repaint the walls
+1974,動詞,交通,decelerate,減速する,decelerate before a curve
+1975,動詞,交通,moor,係留する,moor a boat to a dock
+1976,動詞,交通,anchor,錨を下ろす；固定する,anchor a ship；be anchored
+1977,動詞,交通,hail,（タクシーを）呼ぶ,hail a taxi／cab
+1978,動詞,交通,carpool,相乗りする,carpool to work
+1979,動詞,交通,alight,降りる,alight from a train／bus（格式ばった表現）
+1980,動詞,日常,shave,剃る,shave one's beard
+1981,動詞,日常,fry,油で揚げる；炒める,fry an egg；fried rice
+1982,動詞,日常,stir,かき混ぜる,stir the soup
+1983,動詞,日常,chop,刻む,chop onions into small pieces
+1984,動詞,日常,peel,皮をむく；はがす,peel a potato；peel a label off
+1985,動詞,日常,iron,アイロンをかける,iron a shirt
+1986,動詞,日常,sew,縫う,sew a button on；sewed／sewn
+1987,動詞,分析,classify,分類する,classify A as B／into groups
+1988,動詞,分析,categorize,カテゴリに分ける,categorize items by type
+1989,動詞,分析,deduce,推論する,deduce that ... from ...
+1990,動詞,分析,infer,推測する,infer A from B
+1991,動詞,分析,tabulate,表にまとめる,tabulate survey results
+1992,動詞,分析,correlate,相関する；関連付ける,correlate with；be correlated with
+1993,動詞,改善,mend,修理する；直す,mend a fence／clothes
+1994,動詞,改善,reinforce,補強する；強化する,reinforce a wall／policy
+1995,動詞,改善,rectify,是正する；修正する,rectify an error／problem
+1996,動詞,改善,revamp,一新する；改良する,revamp a website／system
+1997,動詞,変化,transition,移行する,transition to a new system／from A to B
+1998,動詞,変化,diminish,減少する；減らす,diminish in size；diminished returns
+1999,動詞,変化,escalate,激化する；拡大する,escalate into a conflict；escalating costs
+2000,動詞,変化,intensify,強まる；強める,intensify efforts／competition
